@@ -1,0 +1,5 @@
+model,dataset,our_accuracy,published_accuracy,difference,within_3_points,published_benchmark,source
+Qwen2.5-1.5B-Instruct,gsm8k,74.91,73.2,1.71,True,GSM8K,https://qwenlm.github.io/blog/qwen2.5-llm/
+Qwen2.5-7B-Instruct,gsm8k,91.74,91.6,0.14,True,GSM8K,https://qwenlm.github.io/blog/qwen2.5-llm/
+Qwen2.5-1.5B-Instruct,math500,54.8,55.2,-0.4,True,MATH,https://qwenlm.github.io/blog/qwen2.5-llm/
+Qwen2.5-7B-Instruct,math500,76.4,75.5,0.9,True,MATH,https://qwenlm.github.io/blog/qwen2.5-llm/

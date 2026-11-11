@@ -1,0 +1,5 @@
+model,dataset,accuracy,mean_gen_tokens,n
+Qwen2.5-1.5B-Instruct,gsm8k,74.91,311.4,1319
+Qwen2.5-7B-Instruct,gsm8k,91.74,292.2,1319
+Qwen2.5-1.5B-Instruct,math500,54.8,610.8,500
+Qwen2.5-7B-Instruct,math500,76.4,623.9,500
