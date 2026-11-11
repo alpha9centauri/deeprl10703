@@ -1,0 +1,24 @@
+# Direct dependencies, pinned to the exact versions these results were produced
+# with. Everything else (numpy, pyarrow, the CUDA runtime wheels, ...) is resolved
+# transitively by pip from these.
+#
+# vllm is pinned to 0.19.1 on purpose. The machine these runs were done on has
+# NVIDIA driver 530.30.02 (CUDA 12.1). vllm >= 0.20 requires torch >= 2.11, whose
+# wheels are CUDA 13 builds and need driver >= 580, so they cannot run there.
+# 0.19.1 is the newest release that still pins a CUDA 12 torch (2.10.0, with
+# nvidia-cuda-runtime-cu12 12.8.90), which driver 530 supports under CUDA 12.x
+# minor version compatibility. On a newer driver you can relax this pin, but the
+# generations may then differ slightly: vllm's batched greedy decoding is not
+# bit-for-bit reproducible across versions or batch compositions.
+#
+# Install:
+#   conda create -y -n deeprl10703 python=3.10
+#   conda activate deeprl10703
+#   pip install -r requirements.txt
+
+vllm==0.19.1
+torch==2.10.0
+transformers==5.20.2
+datasets==5.1.0
+math-verify==0.9.0
+pandas==2.3.3

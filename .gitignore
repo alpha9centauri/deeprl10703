@@ -1,0 +1,16 @@
+# Hugging Face model/dataset cache: large, re-downloadable, never committed
+hf_cache/
+.cache/
+
+# Model weights, if any are ever written next to the code
+*.safetensors
+*.bin
+*.pt
+
+# Smoke-test outputs: throwaway runs over a handful of questions, not results
+results/baselines/raw/smoke-*
+results/baselines/scored/smoke-*
+
+__pycache__/
+*.pyc
+*.tmp
