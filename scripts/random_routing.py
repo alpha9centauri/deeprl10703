@@ -1,60 +1,27 @@
-"""Baseline: random cost-matched routing. CPU only.
+"""Week 4: random cost-matched routing, the control a learned router has to beat.
 
-The control every learned router has to beat. A router that sends a p-fraction of
-questions to the expensive model at random, with no signal at all, traces a
-straight line on the cost-accuracy plane. Any router whose operating point sits on
-or below that line has learned nothing of value: the same accuracy was available by
-flipping a coin.
+Escalating a random p-fraction with no signal at all traces a straight line on the
+cost-accuracy plane. Two variants, because when the decision is made changes what
+it costs:
 
-Two variants, and the distinction is the whole point:
+    blind     decided before anything is generated
+              cost = (1-p) * small_tokens + p * big_tokens * c_b
+    posthoc   decided once the small answer exists, the protocol routers.py runs
+              cost = small_tokens       + p * big_tokens * c_b
 
-  blind     the decision is made BEFORE anything is generated, so a question sent
-            to the big model never pays for small tokens:
-                cost = (1-p) * small_tokens + p * c_b * big_tokens
-            The line runs from `small alone` to `big alone` and is the strictly
-            stronger control. This is the line the project's routers must beat to
-            justify generating the small answer before deciding at all.
+Blind is the stronger control, running from small alone to big alone, and beating
+it is what justifies generating the small answer before deciding at all. Post-hoc
+lines are also traced to each handoff cut; there is no blind line to a cut, since a
+blind router would pay for the prefix only and that is not how the runs were costed.
 
-  posthoc   the decision is made AFTER the small model has finished, which is the
-            protocol the project's routers actually run under (PREREG_week2.md:
-            every small token is charged, discarded or not):
-                cost = small_tokens + p * c_b * big_tokens
-            The line runs from `small alone` to small+big. Beating this only shows
-            a router beats coin-flipping within its own protocol.
+Accuracy and cost are both linear in p, so these are exact expectations, not
+simulations. `realization_sd` is the SD of one run's accuracy with each question's
+coin flipped independently.
 
-Both lines are computed as exact expectations. Accuracy and cost are each linear in
-p, so there is no sampling noise to average away:
-
-    acc(p)  = (1-p) * acc_A  + p * acc_B
-    cost(p) = (1-p) * cost_A + p * cost_B
-
-`realization_sd` is separate and is reported because it matters: it is the standard
-deviation of the accuracy a single random-routing run would actually show, with
-each question's coin flipped independently. It is the noise floor below which no
-claimed win over random routing means anything.
-
-Post-hoc lines are also traced to each handoff cut. There is deliberately no blind
-line to a handoff cut: a blind router committing to a handoff up front would pay
-only for the small prefix, which is a different cost accounting than the recorded
-runs use, and inventing it here would not be comparable to anything else in the
-repo.
-
-Operating points alone would be a misleading test. The Week 2 operating-point rule
-is "cheapest point within 1 accuracy point of big alone", which drags every router
-into the top-right corner of the plane, where the random line has already arrived
-and there is no room left to win. So each router's whole cross-fitted CURVE is also
-compared against the line, point by point, and the best gap over the curve is
-reported. A router that beats the line anywhere is useful at that budget even if
-its chosen operating point is not.
-
-Outputs:
-  tables/w4_random_routing.csv    the lines, swept over p for each c_b
-  tables/w4_router_vs_random.csv  every router operating point and every
-                                  majority-vote point against the blind line at
-                                  equal cost, plus each router curve's best point
-  tables/w4_curve_vs_random.csv   every router curve point against the line --
-                                  the table that says whether any routing built so
-                                  far has earned its keep at any budget
+Operating points are compared against the line, and so is every point of each
+router's cross-fitted curve. The curve matters because the Week 2 operating-point
+rule picks the cheapest point matching big-alone accuracy, which lands in the corner
+where the line has already arrived, so operating points alone understate the routers.
 """
 import sys
 from pathlib import Path
@@ -70,8 +37,8 @@ PS = np.arange(0, 101, 5) / 100.0
 
 
 def line(acc_a, cost_a, acc_b, cost_b, ok_a, ok_b, p):
-    """Exact expected accuracy/cost of routing a p-fraction from A to B."""
-    q = (1 - p) * ok_a + p * ok_b                  # per-question success prob
+    """Expected accuracy, expected cost and one-run SD at mixing fraction p."""
+    q = (1 - p) * ok_a + p * ok_b                      # per-question success prob
     sd = 100.0 * np.sqrt(np.sum(q * (1 - q))) / len(q)
     return ((1 - p) * acc_a + p * acc_b,
             (1 - p) * cost_a + p * cost_b,
@@ -79,7 +46,7 @@ def line(acc_a, cost_a, acc_b, cost_b, ok_a, ok_b, p):
 
 
 def acc_at_cost(c, acc_a, cost_a, acc_b, cost_b):
-    """Where the line sits at cost `c`. Returns (accuracy, p, in_range)."""
+    """Where the line sits at cost `c`, as (accuracy, p, p is within [0, 1])."""
     if cost_b == cost_a:
         return acc_a, 0.0, False
     p = (c - cost_a) / (cost_b - cost_a)
@@ -106,7 +73,6 @@ def main():
 
         for c_b in C_BS:
             cost = costs(df, c_b)
-            # endpoint systems
             ok_small = okm["small"].to_numpy().astype(float)
             ok_big = okm["big"].to_numpy().astype(float)
             acc_small = 100.0 * ok_small.mean()
@@ -118,8 +84,8 @@ def main():
             endpoints[(ds, c_b)] = (acc_small, cost_small, acc_big,
                                     cost_big_alone, cost_big_posthoc)
 
-            ends = [("blind", "small -> big", ok_big, acc_big, cost_big_alone)]
-            ends += [("posthoc", "small -> big", ok_big, acc_big, cost_big_posthoc)]
+            ends = [("blind", "small -> big", ok_big, acc_big, cost_big_alone),
+                    ("posthoc", "small -> big", ok_big, acc_big, cost_big_posthoc)]
             for c in CUTS:
                 okh = okm[f"h{c}"].to_numpy().astype(float)
                 ends.append(("posthoc", f"small -> handoff {c}%", okh,
@@ -127,18 +93,18 @@ def main():
 
             for variant, pair, ok_b, acc_b, cost_b in ends:
                 for p in PS:
-                    a, c_, sd = line(acc_small, cost_small, acc_b, cost_b,
-                                     ok_small, ok_b, p)
+                    acc, cst, sd = line(acc_small, cost_small, acc_b, cost_b,
+                                        ok_small, ok_b, p)
                     line_rows.append({
                         "dataset": ds, "c_b": c_b, "variant": variant, "pair": pair,
-                        "p": round(float(p), 2), "accuracy": round(a, 2),
-                        "mean_cost": round(c_, 1), "realization_sd": round(sd, 3),
+                        "p": round(float(p), 2), "accuracy": round(acc, 2),
+                        "mean_cost": round(cst, 1), "realization_sd": round(sd, 3),
                         "n": n,
                     })
 
-            # ---- every candidate system against the blind line at equal cost
+            # ------------------------------- operating points against the line
             blind = (acc_small, cost_small, acc_big, cost_big_alone)
-            posth = (acc_small, cost_small, acc_big, cost_big_posthoc)
+            posthoc = (acc_small, cost_small, acc_big, cost_big_posthoc)
 
             cands = [(r.router, r.accuracy, r.mean_cost, "router")
                      for _, r in ops[(ops.dataset == ds) & (ops.c_b == c_b)].iterrows()
@@ -148,49 +114,50 @@ def main():
                           for _, r in votes[votes.dataset == ds].iterrows()]
 
             for name, acc, mc, kind in cands:
-                ba, bp, bin_ = acc_at_cost(mc, *blind)
-                pa, pp, pin_ = acc_at_cost(mc, *posth)
-                gap = acc - ba
-                verdict = ("beats blind random" if bin_ and gap > 0 else
-                           "LOSES to blind random" if bin_ else
-                           "dearer than big alone" if bp > 1 else
+                rand_acc, rand_p, on_line = acc_at_cost(mc, *blind)
+                post_acc, _, on_posthoc = acc_at_cost(mc, *posthoc)
+                gap = acc - rand_acc
+                verdict = ("beats blind random" if on_line and gap > 0 else
+                           "LOSES to blind random" if on_line else
+                           "dearer than big alone" if rand_p > 1 else
                            "cheaper than small alone")
                 cmp_rows.append({
                     "dataset": ds, "c_b": c_b, "kind": kind, "system": name,
                     "accuracy": round(acc, 2), "mean_cost": round(mc, 1),
-                    "blind_random_acc_at_same_cost": round(ba, 2) if bin_ else None,
-                    "gap_vs_blind": round(gap, 2) if bin_ else None,
-                    "blind_p": round(bp, 3),
-                    "posthoc_random_acc_at_same_cost": round(pa, 2) if pin_ else None,
-                    "gap_vs_posthoc": round(acc - pa, 2) if pin_ else None,
+                    "blind_random_acc_at_same_cost":
+                        round(rand_acc, 2) if on_line else None,
+                    "gap_vs_blind": round(gap, 2) if on_line else None,
+                    "blind_p": round(rand_p, 3),
+                    "posthoc_random_acc_at_same_cost":
+                        round(post_acc, 2) if on_posthoc else None,
+                    "gap_vs_posthoc": round(acc - post_acc, 2) if on_posthoc else None,
                     "verdict": verdict,
                 })
 
-    # ---- each router's whole cross-fitted curve against the blind line
+    # ----------------------------------- whole router curves against the line
     curves = pd.read_csv(TABLES / "w2_router_curves.csv")
     for (ds, router, c_b), g in curves.groupby(["dataset", "router", "c_b"],
                                                sort=False):
         acc_s, cost_s, acc_b, cost_ba, _ = endpoints[(ds, float(c_b))]
         blind = (acc_s, cost_s, acc_b, cost_ba)
         for _, r in g.iterrows():
-            ba, bp, bin_ = acc_at_cost(r.mean_cost, *blind)
+            rand_acc, rand_p, on_line = acc_at_cost(r.mean_cost, *blind)
             curve_rows.append({
                 "dataset": ds, "c_b": c_b, "router": router, "param": r.param,
                 "accuracy": round(r.accuracy, 2), "mean_cost": round(r.mean_cost, 1),
-                "blind_random_acc_at_same_cost": round(ba, 2),
-                "gap_vs_blind": round(r.accuracy - ba, 2),
-                "blind_p": round(bp, 3), "in_range": bin_,
+                "blind_random_acc_at_same_cost": round(rand_acc, 2),
+                "gap_vs_blind": round(r.accuracy - rand_acc, 2),
+                "blind_p": round(rand_p, 3), "in_range": on_line,
             })
     curve_df = pd.DataFrame(curve_rows)
     curve_df.to_csv(TABLES / "w4_curve_vs_random.csv", index=False)
 
-    # best point on each curve, folded into the comparison table
     for (ds, router, c_b), g in curve_df.groupby(["dataset", "router", "c_b"],
                                                  sort=False):
-        gi = g[g.in_range]
-        if gi.empty:
+        g = g[g.in_range]
+        if g.empty:
             continue
-        b = gi.loc[gi.gap_vs_blind.idxmax()]
+        b = g.loc[g.gap_vs_blind.idxmax()]
         cmp_rows.append({
             "dataset": ds, "c_b": c_b, "kind": "router curve (best point)",
             "system": f"{router} @ param={b.param}",
@@ -206,9 +173,8 @@ def main():
     pd.DataFrame(line_rows).to_csv(TABLES / "w4_random_routing.csv", index=False)
     cmp_df = pd.DataFrame(cmp_rows)
     cmp_df.to_csv(TABLES / "w4_router_vs_random.csv", index=False)
-    print(f"wrote {TABLES / 'w4_random_routing.csv'}")
-    print(f"wrote {TABLES / 'w4_router_vs_random.csv'}")
-    print(f"wrote {TABLES / 'w4_curve_vs_random.csv'}")
+    for f in ("w4_random_routing", "w4_router_vs_random", "w4_curve_vs_random"):
+        print(f"wrote {TABLES/f}.csv")
 
     for ds in DATASETS:
         g = cmp_df[(cmp_df.dataset == ds) & (cmp_df.c_b == 5.0)]

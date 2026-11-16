@@ -1,26 +1,17 @@
 """Week 3 plots: does truncated sample agreement buy anything? CPU only.
 
-Reads tables/w3_trunc_agreement_auc.csv (written by trunc_agreement.py) plus the
-committed Week 2b reference points.
+Reads tables/w3_trunc_agreement_auc.csv plus the committed Week 2b reference points.
+Two panels per dataset: AUC against mean extra-token cost, with the full-sample
+agreement points and the free log-prob AUC as the two things a cheap point has to
+beat; then AUC against the fraction of samples finished within N, which is the
+mechanism behind the first panel.
 
-Two panels per dataset:
-  (a) AUC against mean extra-token cost - the deliverable curve, with the
-      full-sample agreement points and the FREE log-prob AUC as the two things a
-      cheap point would have to beat.
-  (b) AUC against the fraction of samples that have finished within N - the
-      mechanism, which is what explains panel (a).
-
-Colors are slots 1-3 of the data-viz reference categorical palette, re-validated
-before use with that skill's validator:
-  slots 1-3, --mode light --pairs all, surface #fcfcfb : ALL CHECKS PASS
-  (CVD worst all-pairs dE 9.2 deutan; normal-vision worst dE 24.0; contrast on
-   #1baf7a is 2.74:1, flagged "relief required" and relieved here by a direct
-   label on every coloured series plus the table view in
-   tables/w3_trunc_agreement_auc.csv)
-Six definitions exceed the three-slot cap, so the three carrying the argument take
-the colour slots and the other three are thin neutral lines with their own direct
-labels - identity never rests on colour alone. Light surface only: these are PNGs
-for a report, not a theme-aware page.
+Palette is slots 1-3 of the data-viz reference categorical set, validated light-mode
+all-pairs before use. Six definitions exceed the three-slot cap, so the three
+carrying the argument take the colours and the rest are neutral lines; every series
+is directly labelled, so identity never rests on colour alone, which also relieves
+the low-contrast flag on the green. Light surface only -- these are report PNGs, not
+a theme-aware page.
 """
 import sys
 from pathlib import Path

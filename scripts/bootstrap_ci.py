@@ -1,41 +1,30 @@
-"""Paired bootstrap confidence intervals and a power analysis. CPU only.
+"""Week 4: paired bootstrap intervals and a McNemar power analysis. CPU only.
 
-Every accuracy in this repo has so far been a bare point estimate. On GSM8K's 1319
-questions one question is 0.076 points, so differences of a point or two have been
-getting discussed as though they were real. This script puts an interval on each
-number and says which gaps survive.
+Every accuracy in this repo had been a bare point estimate, and on GSM8K one
+question is 0.076 points, so one- and two-point gaps were being read as real.
 
-The bootstrap is PAIRED, and that is the whole reason it is worth running: all
-systems are evaluated on the same questions, so resampling questions (not systems)
-and differencing within each resample cancels the shared question-difficulty
-variance. A naive comparison of two independent CIs is far too conservative here --
-overlapping intervals routinely hide a difference that is in fact significant,
-because the systems succeed and fail on largely the same questions.
+The bootstrap is paired, which is the point of it. All systems run on the same
+questions, so resampling questions and differencing inside each resample cancels
+the shared question-difficulty variance; comparing two independent intervals
+instead is far too conservative, because these systems fail on largely the same
+questions. B = 10000 resamples, one index matrix shared by every system, percentile
+intervals at 2.5 / 97.5.
 
-  B = 10000 resamples of question indices, with replacement
-  one index matrix, shared by every system, so all differences are paired
-  percentile intervals at 2.5 / 97.5
+Covered: the five fixed strategies and the hindsight ceiling, the Week 2 routers at
+their cross-fitted operating points, and the vote points from selfconsistency.py.
+Router choices are recomputed by calling routers.py's own helpers, so nothing there
+has to change. c_b = 5 throughout; it moves the routers' choices but not the fixed
+strategies' accuracies.
 
-Systems covered: the five fixed strategies and the hindsight ceiling, the Week 2
-routers at their cross-fitted operating points (recomputed here by calling
-routers.router1 / routers.router2 directly, so nothing in routers.py changes), and
-the majority-vote points from selfconsistency.py. c_b = 5 throughout, the project
-default; the routers' choices depend on c_b, the fixed strategies' accuracies do not.
-
-The power analysis uses the McNemar normal approximation for paired binary
-outcomes. Only DISCORDANT questions -- where the two systems disagree -- carry
-information about which is better, so the sample size needed to resolve a
-difference of delta depends on the discordance rate p_d:
+Power uses the normal approximation for paired binary outcomes. Only discordant
+questions carry information about which system is better, so the size needed to
+resolve a difference of delta scales with the discordance rate p_d:
 
     n >= (z_0.975 + z_0.80)^2 * p_d / delta^2 = 7.849 * p_d / delta^2
 
-reported for delta = 1 accuracy point. A pair that agrees on almost every question
-needs few questions to separate; a pair that disagrees constantly needs many.
-
-Outputs:
-  tables/w4_bootstrap_ci.csv     per-system accuracy with CI
-  tables/w4_bootstrap_pairs.csv  every pair: paired difference, CI, significance
-  tables/w4_power.csv            discordance and required n per pair
+reported at delta = 1 accuracy point. Two systems that fail together separate
+cheaply; two unrelated ones do not, which is why this has to be read per pair
+rather than averaged over all of them.
 """
 import sys
 from pathlib import Path
@@ -65,12 +54,9 @@ def router_specs():
             ("Router 1b (mean logprob -> h25)", "mean_logprob", "h25")]
 
 
-# --------------------------------------------------------------------------
-# Per-question choices at an arbitrary point on a router's cross-fitted curve.
-# These mirror the curve branches of routers.router1 / routers.router2 exactly;
-# main() asserts the recomputed accuracy matches tables/w2_router_curves.csv, so
-# a drift from routers.py fails loudly instead of quietly changing a number.
-# --------------------------------------------------------------------------
+# Per-question choices anywhere on a router's cross-fitted curve. These mirror the
+# curve branches of routers.router1/router2; curve_gap_cis checks the recomputed
+# accuracy against w2_router_curves.csv so drift from routers.py fails loudly.
 def r1_choices_at(df, score_col, alt, p):
     s = df[score_col].to_numpy()
     inA = halves(df)
@@ -98,10 +84,9 @@ def r2_choices_at(df, c_b, lam, norm):
 def curve_gap_cis(ds, df, idx):
     """Bootstrap CI on each router curve's best gap over the blind random line.
 
-    The line is not a fixed reference: its two endpoints are accuracies and costs
-    measured on the same questions, so they are resampled inside every bootstrap
-    replicate along with the router's own accuracy. That makes the interval a
-    paired one on the gap itself, which is the quantity actually claimed.
+    The line is not a fixed reference -- its endpoints are measured on the same
+    questions, so they are resampled in every replicate alongside the router's own
+    accuracy, making this an interval on the gap itself.
     """
     okm, cost = ok(df), costs(df, C_B)
     ok_small = okm["small"].to_numpy().astype(float)
@@ -134,7 +119,6 @@ def curve_gap_cis(ds, df, idx):
         ok_r = np.array([float(okm.iloc[i][ch[i]]) for i in range(len(df))])
         c_r = np.array([cost.iloc[i][ch[i]] for i in range(len(df))], float)
 
-        # self-check against the committed curve
         want = ref[(ref.router == router) &
                    (np.isclose(ref.param.astype(float), float(param)))]
         if want.empty:
@@ -177,13 +161,10 @@ def systems_for(ds):
     df = load(ds).sort_values("id").reset_index(drop=True)
     okm, cost = ok(df), costs(df, C_B)
 
-    # The Week 1 strategies are charged under analyze.costs, which bills a handoff
-    # only for the small PREFIX actually generated (small_tokens_before_cut). The
-    # Week 2 routers are charged under routers.costs, which bills the FULL small
-    # answer because the router only decides once it has seen it. Both are correct
-    # for their own protocol and both are in the repo, so each row records which
-    # one priced it; handoff and ceiling costs here therefore match
-    # tables/strategy_points.csv rather than tables/w2_operating_points.csv.
+    # Two cost rules coexist, each right for its own protocol: analyze.costs bills a
+    # handoff for the small prefix only, routers.costs bills the full small answer
+    # because the router decides after seeing it. Every row records which priced it,
+    # so handoff and ceiling costs here match strategy_points.csv, not the w2 tables.
     adf = analyze.per_dataset(ds).sort_values("id").reset_index(drop=True)
     if adf["id"].tolist() != df["id"].tolist():
         raise SystemExit(f"{ds}: analyze and routers views are not aligned on id")
@@ -249,14 +230,13 @@ def main():
         n = len(df)
         names = list(sysd)
         rng = np.random.default_rng(BOOT_SEED)
-        idx = rng.integers(0, n, size=(B, n))     # one matrix, shared -> paired
+        idx = rng.integers(0, n, size=(B, n))        # shared, so diffs are paired
 
         print(f"\n{ds}: {n} questions, {len(names)} systems, B={B}, "
               f"one question = {100.0 / n:.3f} points")
 
         gap_rows += curve_gap_cis(ds, df, idx)
 
-        # per-resample accuracy for every system, computed once
         boot = {}
         for name in names:
             correct = sysd[name][0]
@@ -280,11 +260,10 @@ def main():
         for i, a in enumerate(names):
             for bname in names[i + 1:]:
                 ca, cb = sysd[a][0], sysd[bname][0]
-                d = boot[a] - boot[bname]                  # paired differences
+                d = boot[a] - boot[bname]
                 lo, hi = np.percentile(d, [100 * ALPHA / 2, 100 * (1 - ALPHA / 2)])
                 obs = 100.0 * (ca.mean() - cb.mean())
                 sig = bool(lo > 0 or hi < 0)
-                # McNemar discordance and required n
                 n01 = int(np.sum((ca == 0) & (cb == 1)))
                 n10 = int(np.sum((ca == 1) & (cb == 0)))
                 p_d = (n01 + n10) / n

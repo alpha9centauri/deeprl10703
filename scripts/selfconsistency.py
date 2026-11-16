@@ -1,36 +1,26 @@
-"""Baseline: small-model self-consistency (majority vote). CPU only.
+"""Week 4: small-model self-consistency (majority vote). CPU only.
 
-The standard test-time-compute baseline, and the one this project has never
-measured even though the data for it has been sitting in
-results/raw/small-samples4-*.jsonl since Week 2b. It answers the question that
-decides whether routing is worth building at all: can the small model simply be
-sampled k times and voted to where the big model already is?
+The standard test-time-compute baseline, built from the four samples per question
+already in results/raw/small-samples4-*.jsonl. It settles whether routing is worth
+building at all: can the small model just be sampled k times and voted up to where
+the big one already is?
 
-Two variants, because the system has the greedy answer either way:
+    vote@k         majority over the first k samples
+                   cost = those k samples' tokens
+    greedy+vote@k  majority over the greedy answer plus the first k samples
+                   cost = greedy tokens + those k samples' tokens
 
-  vote@k         majority over the first k sampled answers only
-                 cost = sum of those k samples' tokens
-  greedy+vote@k  majority over the greedy answer plus the first k samples
-                 cost = greedy tokens + those k samples' tokens
+Votes cluster by equivalence rather than string equality, so 0.5 and \\frac{1}{2}
+land together. A sample whose answer will not extract abstains, and a question where
+every voter abstains counts wrong. Ties go to the earliest voter, which makes vote@2
+identical to vote@1 and greedy+vote@1 identical to small alone -- both are checks
+that the counting is right, not findings.
 
-Two extractors, so the result does not rest on one parsing choice:
-
-  math_verify    math-verify's own extraction over the whole sample text. This is
-                 exactly score.py's rule, so the greedy re-score reproduces the
-                 committed `correct` field and voters are the same objects the
-                 scorer sees. The headline rows.
-  boxed_strict   the final \\boxed{...} by regex, the rule used in Week 3. Stricter;
-                 disagrees with the shipped scorer on 5/1319 GSM8K and 2/500
-                 MATH-500 greedy answers, reported as a robustness check.
-
-Votes are clustered by equivalence rather than string equality, so \\frac{1}{2} and
-0.5 land in the same cluster. A sample whose answer does not extract abstains; if
-every voter abstains the question counts wrong. Ties go to the cluster whose
-earliest member came first, which is deterministic and never consults the gold
-answer.
-
-No big-model tokens are spent here, so these points are pure small-model compute
-and c_b does not enter.
+Headline rows extract with math-verify over the whole text, which is score.py's
+rule, so the greedy re-score reproduces the committed `correct` field and main()
+aborts if it does not. A stricter final-\\boxed{} regex is reported alongside as a
+robustness check; it disagrees with the shipped scorer on 5 GSM8K and 2 MATH-500
+greedy answers. No big-model tokens are spent, so c_b does not enter.
 """
 import sys
 from pathlib import Path
@@ -48,7 +38,6 @@ VARIANTS = ("vote@k", "greedy+vote@k")
 EXTRACTORS = ("math_verify", "boxed_strict")
 
 
-# ------------------------------------------------------------------ extractors
 def mv_parse(text):
     """score.py's extraction: math-verify over the whole text. Falsy = abstain."""
     try:
@@ -59,16 +48,14 @@ def mv_parse(text):
 
 
 def mv_same(a, b):
-    """Symmetric equivalence of two parsed answers."""
-    try:
-        if verify(a, b):
-            return True
-    except Exception:
-        pass
-    try:
-        return bool(verify(b, a))
-    except Exception:
-        return False
+    """Equivalence of two parsed answers, tried both ways since verify is ordered."""
+    for x, y in ((a, b), (b, a)):
+        try:
+            if verify(x, y):
+                return True
+        except Exception:
+            pass
+    return False
 
 
 def mv_correct(ans, gold_parsed):
@@ -94,13 +81,8 @@ def bx_correct(ans, gold, cache):
     return cache[key]
 
 
-# -------------------------------------------------------------------- the vote
 def majority(answers, same):
-    """Largest equivalence cluster among `answers`; None if all abstain.
-
-    `same(a, b)` decides equivalence. Ties break to the earliest first member, so
-    the result is deterministic and independent of dict ordering.
-    """
+    """Largest cluster under `same`; None if every answer abstains."""
     clusters = []                      # [[representative, count, first_index]]
     for i, a in enumerate(answers):
         if a is None:
@@ -145,7 +127,6 @@ def main():
                 },
             }
 
-        # sanity: each extractor's greedy re-score vs the committed verdict
         checks = {}
         for ex in EXTRACTORS:
             if ex == "math_verify":
@@ -183,7 +164,6 @@ def main():
                         ok += right
                         cost += c
                         if ex == "math_verify":
-                            # per-question record, for bootstrap_ci.py
                             per_q.append({"dataset": ds, "id": qid, "method": method,
                                           "correct": int(bool(right)), "cost": c})
                     rows.append({
@@ -223,7 +203,6 @@ def main():
             print(f"  {x.method:16s} {x.accuracy:6.2f} at {x.mean_cost:7.1f}   "
                   f"{verdict:24s} (vs small alone {x.accuracy - small.accuracy:+6.2f})")
 
-    # the headline: does any vote point reach big-alone accuracy at any price?
     print("\n=== does small-model voting ever reach big-alone accuracy? ===")
     for ds in DATASETS:
         big = ref[(ref.dataset == ds) & (ref.strategy == "big alone")].iloc[0]

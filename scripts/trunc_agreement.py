@@ -1,38 +1,34 @@
 """Week 3: does sample agreement survive truncating the samples to N tokens?
 
-CPU only. Works entirely from results/raw/small-samples4-*.jsonl, which holds the
-4 sampled answers per question as full text with a recorded token count each.
+CPU only, from results/raw/small-samples4-*.jsonl, which holds the 4 sampled
+answers per question as full text with a token count each.
 
-Agreement is the best predictor this project has of "the Week 1 greedy small answer
-is right" (AUC 0.8666-0.9412), but each sample is charged in full, so a router
-using it starts above most budgets. The question is whether a truncated sample
-still carries the signal.
+Agreement is the best predictor this project has of "the greedy small answer is
+right" (AUC 0.8666-0.9412), but every sample is charged in full, so a router using
+it starts above most budgets. Truncating saved text faithfully simulates generating
+with max_tokens = N, since a prefix does not depend on the cap, and the cost charged
+is what a real system would pay: sum over the k samples of min(N, sample length).
 
-Truncating saved text is a faithful simulation of generating with max_tokens = N:
-decoding is autoregressive, so a prefix does not depend on the cap. The cost
-charged here is therefore the cost a real system would pay,
-sum over the k samples of min(N, sample length).
-
-A truncated sample has usually not reached its \\boxed{} answer, so agreement has
-to be redefined. Five scores, all fixed in PREREG_week3.md before this ran:
+A truncated sample has usually not reached its \\boxed{} answer, so agreement needs
+redefining. Five scores, all fixed in PREREG_week3.md before this ran:
 
   boxed_strict    the shipped definition on truncated text; the control
   last_number     the last numeric literal in the prefix vs the greedy answer
   pairwise_self   do the k prefixes agree with EACH OTHER (never sees greedy)
   prefix_overlap  token 5-gram Jaccard against the greedy answer's own prefix
   length_only     fraction of the k samples that finished within N; uses no
-                  agreement information at all, and is here because truncation
-                  makes "did this finish" an implicit feature and finishing early
+                  agreement information, and is here because truncation makes
+                  "did this finish" an implicit feature and finishing early
                   correlates with being right
 
-Amendment 1 adds two more, because the small model opens with an enumerated plan
-so `last_number` mostly picks up a list marker ("1.", "Step 1:") at small N:
+Amendment 1 adds two more, because the model opens with an enumerated plan and so
+`last_number` mostly picks up a list marker ("1.", "Step 1:") at small N:
 
-  last_equals_number   the last number directly following an `=` sign, which in
-                       chain-of-thought arithmetic is where a computed result goes
-  pairwise_self_equals pairwise_self using that same `=` extractor
+  last_equals_number   the last number following an `=`, which in chain-of-thought
+                       arithmetic is where a computed result goes
+  pairwise_self_equals pairwise_self using that same extractor
 
-AUC is threshold-free, so nothing here is fitted and nothing needs cross-fitting.
+AUC is threshold-free, so nothing here is fitted or needs cross-fitting.
 """
 import itertools
 import re
