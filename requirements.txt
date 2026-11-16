@@ -11,6 +11,9 @@
 #   conda activate deeprl10703
 #   pip install -r requirements.txt
 #
+# Use a dedicated environment, not a shared one. See the antlr4 note below: a
+# single wrong transitive version silently changes the agreement results.
+#
 # transformers is here for the tokenizer only, used by scripts/features.py and
 # scripts/consistency_check_w2.py. Loading a tokenizer downloads ~10 MB, not the
 # 3 GB of model weights.
@@ -26,11 +29,29 @@ transformers==5.20.2
 # the source datasets. The question sets are committed, so this is optional.
 datasets==5.1.0
 
-# Version provenance, so nobody has to guess later:
-#   pandas, math-verify, transformers and datasets are the exact versions the
-#   Week 1 baselines were produced with.
-#   numpy, scikit-learn and matplotlib carry floors rather than pins: the Week 2
-#   and Week 2b handoff package shipped no requirements file, so the versions
-#   behind those tables were never recorded. What validates a given combination
-#   is the reproduction check in the README ("Checking your environment"), which
-#   regenerates the shipped tables and diffs them.
+# ---------------------------------------------------------------------------
+# Answer-equivalence stack, pinned deliberately.
+#
+# math-verify decides whether two answers are mathematically equal, which is what
+# every accuracy and every agreement number in this repo rests on. It does that
+# through latex2sympy2_extended -> antlr4 -> sympy, and pinning math-verify alone
+# does NOT pin those.
+#
+# antlr4-python3-runtime is the one that bites. On 4.9.3, ANTLR mis-parses some
+# \boxed{} expressions that 4.13.2 handles, so roughly 21 of 5276 sample-answer
+# comparisons on GSM8K come out non-equivalent when they should match. That is
+# enough to move the Week 2b agreement tables (about 0.0025 AUC) while leaving
+# every accuracy-against-gold number untouched, so it fails quietly rather than
+# loudly.
+#
+# The trap: omegaconf pins antlr4-python3-runtime==4.9.*, so any environment that
+# has omegaconf in it — Hydra projects, many RL setups — will hold the version
+# that produces wrong agreement numbers. That is why this needs its own env.
+#
+# Verified: with these four pinned, all 26 tables rebuild byte for byte on
+# python 3.10 + pandas 2.3.3 + numpy 2.2.6 + scikit-learn 1.7.2, AND on
+# python 3.13 + pandas 3.0 + numpy 2.4 + scikit-learn 1.8. So the floors above
+# are safe, and this block is what actually determines the numbers.
+antlr4-python3-runtime==4.13.2
+latex2sympy2_extended==1.11.0
+sympy==1.14.0

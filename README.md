@@ -234,39 +234,55 @@ export HF_HOME=/path/with/space/hf_cache
 ## Rebuilding the analysis
 
 Scripts resolve paths relative to the repo root, so they run in place from
-anywhere. They overwrite files in `tables/`, so snapshot it first if you want the
-originals to diff against:
+anywhere. They overwrite `tables/`, `results/features/` and `plots/`, all of which
+are committed — so `git diff` is the check, and `git checkout -- tables/` is the
+undo. No need to snapshot anything by hand.
 
-```bash
-cp -r tables tables_shipped
-```
-
-Order matters, because some scripts read tables that others write — `analyze.py`
+Order matters: `features.py` writes the features `routers.py` reads, `analyze.py`
 produces `strategy_points.csv`, `routers.py` produces the Week 2 curves, and
-`budget_readout.py` reads both plus `router3.py`'s curves:
+`budget_readout.py` reads both plus `router3.py`'s curves. This is the whole chain,
+in a working order:
 
 ```bash
 python scripts/summarize_baselines.py
+python scripts/features.py
 python scripts/analyze.py
 python scripts/routers.py
 python scripts/router3.py
 python scripts/budget_readout.py
 python scripts/ceiling_breakdown.py
 python scripts/run_noise.py
+python scripts/consistency_check_w2.py
 python scripts/week2_summary.py
 python scripts/week2b_summary.py
-python scripts/plots.py && python scripts/plots_week2.py && python scripts/plots_week2b.py
+python scripts/plots.py && python scripts/plots_week2.py && python scripts/plots_week2b.py && python scripts/plot_grpo.py
+```
+
+Then confirm nothing moved. `tables/` should be completely unchanged; only the
+PNGs in `plots/` are expected to differ, because matplotlib output is not
+byte-reproducible:
+
+```bash
+git status --short tables/ results/features/
 ```
 
 ### Checking your environment
 
-Rebuilding the full chain on a different machine reproduces **20 of the 26 tables
-byte for byte**, including every Week 1 and Week 2 table, and reproduces
-`results/features/*.csv` to within 2e-16 (floating-point last-bit noise). The six
-that move are all Week 2b agreement tables, and all for one reason, so this is the
-expected result rather than a problem:
+In the environment `requirements.txt` describes, rebuilding the full chain
+reproduces **all 26 tables byte for byte**, and `results/features/*.csv` too.
+Verified on 2026-11-16 on macOS arm64, python 3.10.22, pandas 2.3.3, numpy 2.2.6,
+scikit-learn 1.7.2, math-verify 0.9.0. So a table that comes out different is your
+change, not a path or environment problem — with one exception, worth knowing before
+it costs you a day.
 
-| Table | Largest change |
+**The one dependency that silently changes the numbers.** `math-verify` decides
+whether two answers are mathematically equal, and it works through
+`latex2sympy2_extended` → `antlr4` → `sympy`. Pinning `math-verify` does not pin
+those. On `antlr4-python3-runtime` **4.9.3**, ANTLR mis-parses some `\boxed{}`
+expressions that **4.13.2** handles, so about 21 of 5,276 sample-answer comparisons
+on GSM8K come out non-equivalent when they should match. The effect:
+
+| Table | Change under antlr4 4.9.3 |
 |---|---|
 | `w2b_agreement_auc.csv` | 0.0025 AUC (GSM8K k=4: 0.9093 → 0.9068) |
 | `w2b_agreement_stats.csv` | 0.004 mean agreement |
@@ -275,34 +291,52 @@ expected result rather than a problem:
 | `w2b_router3_curves.csv` | 20.8 mean cost |
 | `w2b_router3_operating_points.csv` | 0.23 accuracy points, 109.2 mean cost |
 
-**Why.** `math-verify` is pinned, but its transitive dependencies are not, and
-answer equivalence shifts slightly with the `sympy` / `latex2sympy2_extended`
-versions underneath it. Re-scoring every saved generation against its **gold**
-answer reproduces all four Week 1 accuracies with **zero** flips in 3,638 answers,
-so this does not touch the headline numbers. It only affects **answer-against-answer**
-equivalence — a sample's answer against the greedy answer — where both sides are
-free-form model text. On GSM8K roughly 21 of 5,276 sample-greedy pairs change
-verdict.
+`requirements.txt` now pins `antlr4-python3-runtime`, `latex2sympy2_extended` and
+`sympy` for this reason.
 
-**What that does and does not mean.** 39 of the 42 Router 3 operating points keep
-identical accuracy, and the largest accuracy change anywhere is 0.23 points, well
-inside the 1.60-point run-to-run noise already measured on MATH-500. The 109.2 cost
-change is not 109 units of error: the cross-fitted operating point picks a threshold
-by discrete argmin, so a handful of flipped pairs can tip which threshold wins and
-change the routing mix in one step, and that shift is then multiplied by `c_b = 10`.
+**Why it fails quietly.** It only affects **answer-against-answer** equivalence — a
+sample's answer against the greedy answer, where both sides are free-form model
+text. Scoring an answer against the **gold** answer is unaffected: re-scoring every
+saved generation reproduces all four Week 1 accuracies with **zero** flips in 3,638
+answers. So the headline numbers look perfect while the agreement tables drift.
+
+**The trap.** `omegaconf` pins `antlr4-python3-runtime==4.9.*`, so any environment
+with omegaconf in it — Hydra projects, many RL setups — holds the version that
+produces wrong agreement numbers. Use the dedicated `deeprl10703` environment rather
+than installing these packages into an existing one.
+
+**What else does not matter.** Everything other than that stack is irrelevant to the
+committed numbers: the full chain also reproduces all 26 tables byte for byte on
+python 3.13 with pandas 3.0, numpy 2.4 and scikit-learn 1.8, once antlr4 is 4.13.2.
+Only `results/features/*.csv` moves there, by 2e-16 — floating-point last-bit noise.
+That is why the non-equivalence packages carry version floors rather than pins.
+
+**Reading a drift, if you get one.** 39 of the 42 Router 3 operating points keep
+identical accuracy even under the bad antlr4, and the largest accuracy change
+anywhere is 0.23 points, well inside the 1.60-point run-to-run noise already
+measured on MATH-500. The 109.2 cost change is not 109 units of error: the
+cross-fitted operating point picks a threshold by discrete argmin, so a handful of
+flipped pairs can tip which threshold wins and change the routing mix in one step,
+and that shift is then multiplied by `c_b = 10`.
 
 Plots are a separate matter: matplotlib PNG output is not byte-reproducible across
 versions, so regenerated plots always differ as files even when they are visually
 identical. Do not read a plot diff as a result changing.
 
-So: a difference of this size and shape in the Week 2b agreement tables is your
-environment, not your change. A difference in any other table, or a changed
-accuracy anywhere, is worth investigating. The tables committed here are the ones
-produced in the environment the pre-registered predictions were scored against, and
-should stay the results of record.
+**The sklearn warnings are noise.** A full run prints around a thousand
+`RuntimeWarning: overflow / divide by zero / invalid value encountered in matmul`
+lines from `sklearn/utils/extmath.py`, raised inside the logistic solver's line
+search in `routers.py`, `router3.py` and `budget_readout.py`. They are not a data
+or fitting problem: the features are finite and already standardised inside
+`fit_models` (max |z| is 13.7), every fit converges in about 14 of its 2000 allowed
+iterations with no `ConvergenceWarning` and coefficients around 1, and the tables
+come out bit-identical. Silence them with `python -W ignore::RuntimeWarning` if they
+get in the way; do not "fix" them by changing the model, which would change the
+committed Router 2 numbers.
 
-If you need exact agreement numbers, pin the stack underneath `math-verify`
-(`sympy`, `latex2sympy2_extended`, `antlr4-python3-runtime`) and record the versions.
+The tables committed here are the ones produced in the environment the
+pre-registered predictions were scored against, and should stay the results of
+record.
 
 ### Note on paths, if you are comparing against the handover package
 
