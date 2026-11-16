@@ -32,6 +32,12 @@ Pools, and why each test set comes from where it does:
             test is the remaining 4,500 test questions -- the real test
             distribution, and a superset of the MATH-500 the old results use.
 
+MATH train and dev are apportioned to the joint level x subject mix of MATH test
+rather than to their own pool's, which runs harder (30.7% Level 5 against test's
+26.4%). A threshold picked on dev should face the mix test will present, and since
+train and dev are ours to draw, matching them is free. GSM8K has no such metadata
+and needs none: its splits are random draws from one pool.
+
 The two original sets are kept frozen and unused here. They stay the anchor for
 comparing against published numbers, which the new splits cannot do.
 
@@ -112,47 +118,73 @@ def check_math_extractor():
     print(f"gold extractor reproduces all {len(m500)} MATH-500 answers exactly")
 
 
-def assign(rows, sizes, rng, force_train=(), strata=None):
-    """Split `rows` into named groups, keeping duplicate questions together.
+def allocate(target, n):
+    """Largest-remainder apportionment of n rows over cells at the target shares."""
+    raw = {k: n * share for k, share in target.items()}
+    out = {k: int(v) for k, v in raw.items()}
+    order = sorted(raw, key=lambda k: (-(raw[k] - out[k]), str(k)))
+    for k in order[:n - sum(out.values())]:
+        out[k] += 1
+    return out
+
+
+def mix(rows, key):
+    c = {}
+    for r in rows:
+        c[key(r)] = c.get(key(r), 0) + 1
+    return {k: v / len(rows) for k, v in c.items()}
+
+
+def assign(rows, sizes, rng, force_train=(), strata=None, target=None):
+    """Split `rows` into the named groups plus a leftover `rest`.
 
     Exact-duplicate question text is assigned as one unit, so the same question
     never lands on both sides of a fit. `force_train` ids are pinned to train
     whatever the draw, which is how the Week 2b GRPO questions stay in train.
-    `strata` is a key function; each stratum is split in the same proportions so
-    the level mix does not drift between splits. Rounding each stratum's share
-    independently can land a split a row or two off its nominal size, which is
-    why MATH train comes out at 2501 rather than 2500.
+
+    `strata` is a key function and `target` the share each stratum should take,
+    defaulting to the pool's own shares. Passing the *test* split's shares is how
+    MATH train and dev are matched to the mix a threshold will actually face,
+    rather than to the train pool they happen to be drawn from; a stratum the
+    target does not mention gets nothing and falls through to `rest`. Each
+    split's cell counts are apportioned by largest remainder, so the totals come
+    out exactly as asked.
     """
     by_text = {}
     for r in rows:
         by_text.setdefault(r["question"].strip(), []).append(r)
     groups = list(by_text.values())
 
-    forced = {g_i for g_i, g in enumerate(groups)
-              if any(r["id"] in set(force_train) for r in g)}
+    pinned = set(force_train)
+    forced = {i for i, g in enumerate(groups) if any(r["id"] in pinned for r in g)}
 
-    out = {name: [] for name in list(sizes) + ["test"]}
-    buckets = {}
-    for g_i, g in enumerate(groups):
-        key = strata(g[0]) if strata else None
-        buckets.setdefault(key, []).append(g_i)
+    cells = {}
+    for i, g in enumerate(groups):
+        cells.setdefault(strata(g[0]) if strata else None, []).append(i)
 
-    total = len(groups)
-    for key in sorted(buckets, key=str):
-        idx = buckets[key]
-        share = len(idx) / total
+    if target is None:
+        target = mix(rows, strata) if strata else {None: 1.0}
+    quota = {name: allocate(target, n) for name, n in sizes.items()}
+
+    out = {name: [] for name in list(sizes) + ["rest"]}
+    for key in sorted(cells, key=str):
+        idx = cells[key]
         rng.shuffle(idx)
-        # forced groups first, so they land in train
+        # forced groups first, so they land in train, which is filled first
         idx.sort(key=lambda i: i not in forced)
         at = 0
-        for name, n in sizes.items():
-            want = int(round(n * share))
-            take = idx[at:at + want]
-            at += want
-            for i in take:
-                out[name].extend(groups[i])
+        for name in sizes:
+            want = quota[name].get(key, 0)
+            took = 0
+            while at < len(idx) and took < want:
+                out[name].extend(groups[idx[at]])
+                took += len(groups[idx[at]])
+                at += 1
+            if took < want:
+                raise SystemExit(f"stratum {key!r} holds {took} rows for {name} "
+                                 f"but the test mix asks for {want}")
         for i in idx[at:]:
-            out["test"].extend(groups[i])
+            out["rest"].extend(groups[i])
     return out
 
 
@@ -168,6 +200,7 @@ def main():
     pool = gsm8k_pool()
     rng = np.random.default_rng(SPLIT_SEED)
     g = assign(pool, SIZES["gsm8k"], rng, force_train=pinned)
+    g["test"] = g.pop("rest")
 
     # ----------------------------------------------------------------- MATH
     mtrain = math_pool("train")
@@ -176,9 +209,12 @@ def main():
             load_dataset("HuggingFaceH4/MATH-500", split="test")}
     held = [r for r in mtest if r["question"].strip() not in m500]
     rng = np.random.default_rng(SPLIT_SEED)
-    m = assign(mtrain, SIZES["math"], rng, strata=lambda r: r["level"])
+    # train and dev are matched to test's level x subject mix, not the train
+    # pool's: a threshold chosen on dev should face the mix test will present
+    cell = lambda r: (r["level"], r["subject"])
+    m = assign(mtrain, SIZES["math"], rng, strata=cell, target=mix(held, cell))
     # MATH test is the whole remaining test pool, not a draw from train
-    m_reserve = m.pop("test")
+    m_reserve = m.pop("rest")
     m["test"] = held
 
     for name, splits, extra in (("gsm8k", g, {}),
@@ -222,18 +258,23 @@ def main():
             raise SystemExit(f"MATH {sp} overlaps the frozen MATH-500 set")
 
     print()
-    for name, splits in (("gsm8k", g), ("math", m)):
-        lv = {}
-        for sp, rows in splits.items():
-            c = {}
-            for r in rows:
-                c[r["level"]] = c.get(r["level"], 0) + 1
-            lv[sp] = {k: round(100.0 * v / len(rows), 1) for k, v in
-                      sorted(c.items(), key=lambda kv: str(kv[0]))}
-        if any(k is not None for sp in lv for k in lv[sp]):
-            print(f"{name} level mix by split (%):")
-            for sp, c in lv.items():
-                print(f"  {sp:5s} {c}")
+    for label, key in (("level", lambda r: r["level"]),
+                       ("subject", lambda r: r["subject"])):
+        if all(key(r) is None for r in m["test"]):
+            continue
+        shares = {sp: mix(rows, key) for sp, rows in m.items()}
+        print(f"MATH {label} mix by split (%):")
+        for k in sorted(shares["test"], key=str):
+            row = "  ".join(f"{sp} {100 * shares[sp].get(k, 0.0):5.2f}"
+                            for sp in ("train", "dev", "test"))
+            print(f"  {str(k):12s} {row}")
+        off = max(abs(shares[sp].get(k, 0.0) - shares["test"][k])
+                  for sp in ("train", "dev") for k in shares["test"])
+        print(f"  largest train/dev deviation from test: {100 * off:.2f} points")
+        if off > 0.005:
+            raise SystemExit(f"MATH {label} mix drifts {100 * off:.2f} points "
+                             f"from test; a dev threshold would be tuned against "
+                             f"the wrong mix")
 
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"\nwrote {OUT / 'manifest.json'}")

@@ -3,6 +3,11 @@
 Fixed on 2026-11-16, before any model was run on the new splits. Everything from
 Week 5 on follows this. Weeks 1–4 predate it and are described at the end.
 
+MATH `train` and `dev` were re-drawn the same day, before any generation, to match
+MATH `test`'s level and subject mix; the first draw took the train pool's own mix.
+No other split changed. That window is now shut — once stage 1 runs, a re-draw
+means discarding outputs, so these ids are final.
+
 ## The three splits
 
 Built by `scripts/make_splits.py` into `data/splits/`, seed `10703`, recorded in
@@ -35,10 +40,7 @@ Weeks 1–4 was separable.
 | Dataset | train | dev | test | test resolves 1 point up to |
 |---|---|---|---|---|
 | GSM8K | 2,500 | 1,500 | 3,473 | `p_d` ≤ 0.044 |
-| MATH | 2,501 | 1,500 | 4,500 | `p_d` ≤ 0.057 |
-
-MATH train is 2,501 rather than 2,500 because each level's share is rounded
-independently; nothing depends on the exact figure.
+| MATH | 2,500 | 1,500 | 4,500 | `p_d` ≤ 0.057 |
 
 GSM8K `test` covers every GSM8K comparison measured so far, including ceiling vs
 big alone at 0.041. MATH `test` covers router vs big alone (0.054) but not ceiling
@@ -54,7 +56,11 @@ prompts per step draws 2,000.
   split. The canonical 1,319-question test split is too small for a powered claim
   and has been examined repeatedly across Weeks 1–4, so it is not reused as test
   here. GSM8K train and test are built the same way, so drawing test from the
-  train pool costs nothing, but it is a deviation worth stating plainly.
+  train pool should cost nothing, but that is an assumption, so it is measured
+  rather than asserted — see the checks below and the pre-registered pool check.
+  The canonical split also cannot serve as test for any routing claim: Week 2
+  cross-fitted router thresholds on its two halves, so every one of its 1,319
+  questions has already had a threshold fit using its outcome.
 - **MATH** — `train` and `dev` are drawn from the 7,500-question MATH train split;
   3,500 questions are left unused as reserve. `test` is the 4,500 MATH *test*
   questions that are not in MATH-500. All 500 MATH-500 questions are in the MATH
@@ -80,27 +86,47 @@ every run and aborts if it stops holding.
   split, the same as MATH-500; only 0.36–0.87% of answers exceed MATH-500's
   longest (53 characters). MATH-500 holding no long answers is a 500-draw
   artifact, not a different distribution, so the new MATH `test` stays comparable.
-- **One question has `level: "Level ?"`** in the source data. It sits in MATH
-  train and is left alone.
+- **The GSM8K train pool matches the canonical test split.** Six covariates,
+  7,473 pool questions against 1,319 canonical, standardised difference in
+  brackets: question words 45.09 vs 46.25 (0.07), numbers in the question 3.33 vs
+  3.44 (0.07), solution steps 3.17 vs 3.25 (0.05), solution lines 3.58 vs 3.66
+  (0.04), question characters 234.5 vs 239.9 (0.05), log10 gold answer 1.79 vs
+  1.76 (-0.03). A two-sample KS test reaches p = 0.04 on question words and on
+  numbers in the question, but at these sample sizes it resolves differences this
+  small as a matter of course: every D is ≤ 0.042. The canonical split is a shade
+  longer and more numeric; nothing in it is a different distribution.
+- **Two questions have `level: "Level ?"`** in the source data. Neither appears in
+  the MATH test pool, so the level-matched draw gives them no share and both stay
+  in reserve.
 
-## A difference between dev and test worth remembering
+## MATH train and dev are matched to test, not to their own pool
 
-MATH `train` and `dev` are stratified on level and match each other closely, but
-`test` is the natural MATH test pool rather than a draw from train, and its level
-mix differs:
+MATH `test` is the natural MATH test pool rather than a draw from train, and the
+two pools differ: the train pool runs 30.7% Level 5 against test's 26.4%, and
+carries more Geometry (11.6% vs 9.7%) and less Prealgebra (16.1% vs 17.5%).
 
-| Split | Level 1 | Level 5 |
-|---|---|---|
-| train | 7.5% | 30.7% |
-| dev | 7.5% | 30.7% |
-| test | 8.8% | 26.4% |
+Drawing `train` and `dev` at the train pool's own mix would mean selecting every
+threshold on `dev` against a mix harder than the one it then faces on `test`. So
+both are apportioned to **test's joint level x subject mix** instead, over all 35
+cells, by largest remainder. Every cell has the headroom for it; the tightest is
+Level 1 Geometry at 41 available against 32 needed.
 
-So `dev` is slightly harder than `test`. This is inherent to how MATH's own
-train and test splits were built, not an artefact of this draw, but it means a
-threshold selected on `dev` is selected against a marginally harder mix than it
-will face. Expect `test` accuracy a little above `dev` for that reason alone, and
-do not read the difference as overfitting. GSM8K carries no level metadata, so
-nothing analogous applies there.
+| Split | Level 1 | Level 5 | Geometry | Prealgebra |
+|---|---|---|---|---|
+| train | 8.80% | 26.44% | 9.72% | 17.56% |
+| dev | 8.73% | 26.47% | 9.73% | 17.53% |
+| test | 8.76% | 26.44% | 9.73% | 17.53% |
+
+The build script enforces this: no marginal of `train` or `dev` may sit more than
+0.5 points from test's, and it aborts rather than warns. Measured, the largest
+deviation is 0.05 points on level and 0.11 on subject.
+
+This costs nothing. `train` and `dev` are ours to draw, matching them is free, and
+3,496 train-pool questions are left in reserve. It also means `dev` and `test`
+accuracies are directly comparable, so a gap between them is evidence about
+overfitting rather than about the level mix. GSM8K carries no level or subject
+metadata, so nothing analogous is possible there; both its splits are plain random
+draws from one pool, which is why its `dev` and `test` match by construction.
 
 ## Guarantees the build script enforces
 
@@ -113,7 +139,8 @@ It fails rather than warns on any of these:
   uncontaminated and its 68 → 69 eval movement remains interpretable
 - no GSM8K split overlaps the canonical 1,319-question test set
 - no MATH split overlaps MATH-500
-- MATH `train`/`dev` preserve the level mix, stratified on `level`
+- MATH `train`/`dev` sit within 0.5 points of MATH `test` on every level
+  share and every subject share
 
 ## Frozen reference sets
 
@@ -141,6 +168,30 @@ Stage 2 adds the handoff and routing baselines. Stage 3 is only needed if the
 agreement direction is revisited. These are estimates, not measurements — the
 first real run should be timed and these replaced.
 
+## The GSM8K pool check, pre-registered
+
+Drawing GSM8K `test` from the train pool is the one deviation in this protocol.
+The covariate evidence above says the pools are interchangeable, but covariates
+are not accuracy, so the claim gets tested on accuracy as soon as stage 1 lands.
+Fixed now, before the numbers exist:
+
+- **What is compared.** Small-alone and big-alone accuracy on the new GSM8K `test`
+  (3,473) against the Week 1 numbers on the canonical 1,319 — 74.91% and 91.74%.
+  Unpaired two-sample z, since the question sets are disjoint.
+- **What it costs.** Nothing. The canonical numbers already exist and were never
+  selected on; small-alone and big-alone are forward passes with no threshold, so
+  reusing them here spends neither GPU time nor a test read.
+- **What it can resolve.** SE of the difference is 1.40 points for small and 0.89
+  for big, so the 95% bounds are ±2.75 and ±1.75. Run-to-run generation noise on
+  GSM8K is 0.08 points and does not widen them.
+- **The decision rule.** If both differences fall inside those bounds, the report
+  states the deviation is bounded at ~2.8 points and GSM8K results stand as
+  written. If either falls outside, the write-up reports GSM8K as a train-pool
+  result and drops any claim that it carries over to the canonical split.
+- **What this does not do.** It cannot prove the pools identical. It bounds the
+  shift at the resolution available and pairs that bound with covariates an order
+  of magnitude smaller than the bound, which is as far as the data goes.
+
 ## Reporting rules
 
 1. Every accuracy carries a 95% paired bootstrap interval (`bootstrap_ci.py`).
@@ -161,6 +212,9 @@ first real run should be timed and these replaced.
 7. Run-to-run generation noise was 1.60 points on MATH-500 and 0.08 on GSM8K
    (`w2_run_noise.csv`). It must be re-measured on the new splits before any
    sub-2-point claim on MATH.
+8. Every GSM8K result carries the pool check's outcome, stated once, so a reader
+   knows the test questions came from the train pool and knows what that was
+   measured to cost.
 
 ## What this supersedes
 
