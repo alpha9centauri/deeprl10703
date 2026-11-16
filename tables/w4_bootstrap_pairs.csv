@@ -1,0 +1,343 @@
+dataset,system_a,system_b,acc_a,acc_b,diff,ci_low,ci_high,significant_at_05,paired_sd,n,B,boot_seed
+gsm8k,small alone,handoff 25%,74.91,89.54,-14.63,-16.76,-12.51,True,1.088,1319,10000,20261116
+gsm8k,small alone,handoff 50%,74.91,85.67,-10.77,-12.66,-8.95,True,0.964,1319,10000,20261116
+gsm8k,small alone,handoff 75%,74.91,81.58,-6.67,-8.19,-5.16,True,0.76,1319,10000,20261116
+gsm8k,small alone,big alone,74.91,91.74,-16.83,-19.18,-14.56,True,1.172,1319,10000,20261116
+gsm8k,small alone,best-case ceiling,74.91,95.83,-20.92,-23.13,-18.73,True,1.128,1319,10000,20261116
+gsm8k,small alone,Router 1a (boxed logprob -> big),74.91,90.9,-16.0,-18.27,-13.8,True,1.142,1319,10000,20261116
+gsm8k,small alone,Router 1b (boxed logprob -> h25),74.91,89.46,-14.56,-16.68,-12.43,True,1.086,1319,10000,20261116
+gsm8k,small alone,Router 1a (mean logprob -> big),74.91,90.45,-15.54,-17.82,-13.34,True,1.133,1319,10000,20261116
+gsm8k,small alone,Router 1b (mean logprob -> h25),74.91,89.23,-14.33,-16.45,-12.21,True,1.08,1319,10000,20261116
+gsm8k,small alone,Router 2 (supervised),74.91,91.21,-16.3,-18.5,-14.1,True,1.118,1319,10000,20261116
+gsm8k,small alone,vote: greedy+vote@1,74.91,74.91,0.0,0.0,0.0,False,0.0,1319,10000,20261116
+gsm8k,small alone,vote: greedy+vote@2,74.91,78.24,-3.34,-4.62,-2.12,True,0.621,1319,10000,20261116
+gsm8k,small alone,vote: greedy+vote@3,74.91,79.08,-4.17,-5.61,-2.81,True,0.729,1319,10000,20261116
+gsm8k,small alone,vote: greedy+vote@4,74.91,80.29,-5.38,-6.9,-3.94,True,0.762,1319,10000,20261116
+gsm8k,small alone,vote: vote@1,74.91,71.49,3.41,1.14,5.76,True,1.196,1319,10000,20261116
+gsm8k,small alone,vote: vote@2,74.91,71.49,3.41,1.14,5.76,True,1.196,1319,10000,20261116
+gsm8k,small alone,vote: vote@3,74.91,77.26,-2.35,-4.32,-0.3,True,1.033,1319,10000,20261116
+gsm8k,small alone,vote: vote@4,74.91,79.08,-4.17,-6.22,-2.05,True,1.064,1319,10000,20261116
+gsm8k,handoff 25%,handoff 50%,89.54,85.67,3.87,2.35,5.38,True,0.782,1319,10000,20261116
+gsm8k,handoff 25%,handoff 75%,89.54,81.58,7.96,6.07,9.78,True,0.945,1319,10000,20261116
+gsm8k,handoff 25%,big alone,89.54,91.74,-2.2,-3.71,-0.76,True,0.756,1319,10000,20261116
+gsm8k,handoff 25%,best-case ceiling,89.54,95.83,-6.29,-7.66,-5.0,True,0.671,1319,10000,20261116
+gsm8k,handoff 25%,Router 1a (boxed logprob -> big),89.54,90.9,-1.36,-2.96,0.15,False,0.782,1319,10000,20261116
+gsm8k,handoff 25%,Router 1b (boxed logprob -> h25),89.54,89.46,0.08,0.0,0.23,False,0.075,1319,10000,20261116
+gsm8k,handoff 25%,Router 1a (mean logprob -> big),89.54,90.45,-0.91,-2.5,0.61,False,0.776,1319,10000,20261116
+gsm8k,handoff 25%,Router 1b (mean logprob -> h25),89.54,89.23,0.3,0.08,0.61,True,0.152,1319,10000,20261116
+gsm8k,handoff 25%,Router 2 (supervised),89.54,91.21,-1.67,-2.96,-0.45,True,0.635,1319,10000,20261116
+gsm8k,handoff 25%,vote: greedy+vote@1,89.54,74.91,14.63,12.51,16.76,True,1.088,1319,10000,20261116
+gsm8k,handoff 25%,vote: greedy+vote@2,89.54,78.24,11.3,9.17,13.34,True,1.064,1319,10000,20261116
+gsm8k,handoff 25%,vote: greedy+vote@3,89.54,79.08,10.46,8.42,12.43,True,1.03,1319,10000,20261116
+gsm8k,handoff 25%,vote: greedy+vote@4,89.54,80.29,9.25,7.28,11.22,True,1.014,1319,10000,20261116
+gsm8k,handoff 25%,vote: vote@1,89.54,71.49,18.04,15.77,20.39,True,1.191,1319,10000,20261116
+gsm8k,handoff 25%,vote: vote@2,89.54,71.49,18.04,15.77,20.39,True,1.191,1319,10000,20261116
+gsm8k,handoff 25%,vote: vote@3,89.54,77.26,12.28,10.24,14.4,True,1.075,1319,10000,20261116
+gsm8k,handoff 25%,vote: vote@4,89.54,79.08,10.46,8.42,12.51,True,1.046,1319,10000,20261116
+gsm8k,handoff 50%,handoff 75%,85.67,81.58,4.09,2.65,5.53,True,0.735,1319,10000,20261116
+gsm8k,handoff 50%,big alone,85.67,91.74,-6.07,-7.88,-4.4,True,0.893,1319,10000,20261116
+gsm8k,handoff 50%,best-case ceiling,85.67,95.83,-10.16,-11.83,-8.57,True,0.826,1319,10000,20261116
+gsm8k,handoff 50%,Router 1a (boxed logprob -> big),85.67,90.9,-5.23,-7.05,-3.49,True,0.902,1319,10000,20261116
+gsm8k,handoff 50%,Router 1b (boxed logprob -> h25),85.67,89.46,-3.79,-5.31,-2.27,True,0.78,1319,10000,20261116
+gsm8k,handoff 50%,Router 1a (mean logprob -> big),85.67,90.45,-4.78,-6.6,-3.03,True,0.908,1319,10000,20261116
+gsm8k,handoff 50%,Router 1b (mean logprob -> h25),85.67,89.23,-3.56,-5.16,-2.05,True,0.796,1319,10000,20261116
+gsm8k,handoff 50%,Router 2 (supervised),85.67,91.21,-5.53,-7.28,-3.94,True,0.839,1319,10000,20261116
+gsm8k,handoff 50%,vote: greedy+vote@1,85.67,74.91,10.77,8.95,12.66,True,0.964,1319,10000,20261116
+gsm8k,handoff 50%,vote: greedy+vote@2,85.67,78.24,7.43,5.53,9.33,True,0.979,1319,10000,20261116
+gsm8k,handoff 50%,vote: greedy+vote@3,85.67,79.08,6.6,4.78,8.42,True,0.943,1319,10000,20261116
+gsm8k,handoff 50%,vote: greedy+vote@4,85.67,80.29,5.38,3.56,7.28,True,0.956,1319,10000,20261116
+gsm8k,handoff 50%,vote: vote@1,85.67,71.49,14.18,11.9,16.53,True,1.18,1319,10000,20261116
+gsm8k,handoff 50%,vote: vote@2,85.67,71.49,14.18,11.9,16.53,True,1.18,1319,10000,20261116
+gsm8k,handoff 50%,vote: vote@3,85.67,77.26,8.42,6.37,10.46,True,1.043,1319,10000,20261116
+gsm8k,handoff 50%,vote: vote@4,85.67,79.08,6.6,4.62,8.64,True,1.025,1319,10000,20261116
+gsm8k,handoff 75%,big alone,81.58,91.74,-10.16,-12.13,-8.19,True,1.015,1319,10000,20261116
+gsm8k,handoff 75%,best-case ceiling,81.58,95.83,-14.25,-16.15,-12.36,True,0.96,1319,10000,20261116
+gsm8k,handoff 75%,Router 1a (boxed logprob -> big),81.58,90.9,-9.33,-11.3,-7.35,True,1.017,1319,10000,20261116
+gsm8k,handoff 75%,Router 1b (boxed logprob -> h25),81.58,89.46,-7.88,-9.7,-5.99,True,0.943,1319,10000,20261116
+gsm8k,handoff 75%,Router 1a (mean logprob -> big),81.58,90.45,-8.87,-10.84,-6.9,True,1.002,1319,10000,20261116
+gsm8k,handoff 75%,Router 1b (mean logprob -> h25),81.58,89.23,-7.66,-9.48,-5.76,True,0.947,1319,10000,20261116
+gsm8k,handoff 75%,Router 2 (supervised),81.58,91.21,-9.63,-11.45,-7.73,True,0.945,1319,10000,20261116
+gsm8k,handoff 75%,vote: greedy+vote@1,81.58,74.91,6.67,5.16,8.19,True,0.76,1319,10000,20261116
+gsm8k,handoff 75%,vote: greedy+vote@2,81.58,78.24,3.34,1.67,5.0,True,0.838,1319,10000,20261116
+gsm8k,handoff 75%,vote: greedy+vote@3,81.58,79.08,2.5,0.83,4.17,True,0.861,1319,10000,20261116
+gsm8k,handoff 75%,vote: greedy+vote@4,81.58,80.29,1.29,-0.45,3.03,False,0.9,1319,10000,20261116
+gsm8k,handoff 75%,vote: vote@1,81.58,71.49,10.08,7.81,12.43,True,1.19,1319,10000,20261116
+gsm8k,handoff 75%,vote: vote@2,81.58,71.49,10.08,7.81,12.43,True,1.19,1319,10000,20261116
+gsm8k,handoff 75%,vote: vote@3,81.58,77.26,4.32,2.27,6.37,True,1.046,1319,10000,20261116
+gsm8k,handoff 75%,vote: vote@4,81.58,79.08,2.5,0.53,4.55,True,1.037,1319,10000,20261116
+gsm8k,big alone,best-case ceiling,91.74,95.83,-4.09,-5.16,-3.03,True,0.54,1319,10000,20261116
+gsm8k,big alone,Router 1a (boxed logprob -> big),91.74,90.9,0.83,0.23,1.44,True,0.312,1319,10000,20261116
+gsm8k,big alone,Router 1b (boxed logprob -> h25),91.74,89.46,2.27,0.83,3.79,True,0.76,1319,10000,20261116
+gsm8k,big alone,Router 1a (mean logprob -> big),91.74,90.45,1.29,0.61,1.97,True,0.345,1319,10000,20261116
+gsm8k,big alone,Router 1b (mean logprob -> h25),91.74,89.23,2.5,1.06,4.02,True,0.768,1319,10000,20261116
+gsm8k,big alone,Router 2 (supervised),91.74,91.21,0.53,-0.45,1.52,False,0.492,1319,10000,20261116
+gsm8k,big alone,vote: greedy+vote@1,91.74,74.91,16.83,14.56,19.18,True,1.172,1319,10000,20261116
+gsm8k,big alone,vote: greedy+vote@2,91.74,78.24,13.5,11.37,15.69,True,1.117,1319,10000,20261116
+gsm8k,big alone,vote: greedy+vote@3,91.74,79.08,12.66,10.54,14.78,True,1.087,1319,10000,20261116
+gsm8k,big alone,vote: greedy+vote@4,91.74,80.29,11.45,9.4,13.5,True,1.048,1319,10000,20261116
+gsm8k,big alone,vote: vote@1,91.74,71.49,20.24,17.89,22.67,True,1.214,1319,10000,20261116
+gsm8k,big alone,vote: vote@2,91.74,71.49,20.24,17.89,22.67,True,1.214,1319,10000,20261116
+gsm8k,big alone,vote: vote@3,91.74,77.26,14.48,12.36,16.68,True,1.1,1319,10000,20261116
+gsm8k,big alone,vote: vote@4,91.74,79.08,12.66,10.61,14.78,True,1.062,1319,10000,20261116
+gsm8k,best-case ceiling,Router 1a (boxed logprob -> big),95.83,90.9,4.93,3.79,6.07,True,0.59,1319,10000,20261116
+gsm8k,best-case ceiling,Router 1b (boxed logprob -> h25),95.83,89.46,6.37,5.08,7.73,True,0.675,1319,10000,20261116
+gsm8k,best-case ceiling,Router 1a (mean logprob -> big),95.83,90.45,5.38,4.17,6.6,True,0.616,1319,10000,20261116
+gsm8k,best-case ceiling,Router 1b (mean logprob -> h25),95.83,89.23,6.6,5.31,7.96,True,0.683,1319,10000,20261116
+gsm8k,best-case ceiling,Router 2 (supervised),95.83,91.21,4.62,3.49,5.76,True,0.577,1319,10000,20261116
+gsm8k,best-case ceiling,vote: greedy+vote@1,95.83,74.91,20.92,18.73,23.13,True,1.128,1319,10000,20261116
+gsm8k,best-case ceiling,vote: greedy+vote@2,95.83,78.24,17.59,15.47,19.71,True,1.068,1319,10000,20261116
+gsm8k,best-case ceiling,vote: greedy+vote@3,95.83,79.08,16.76,14.78,18.8,True,1.035,1319,10000,20261116
+gsm8k,best-case ceiling,vote: greedy+vote@4,95.83,80.29,15.54,13.57,17.59,True,1.009,1319,10000,20261116
+gsm8k,best-case ceiling,vote: vote@1,95.83,71.49,24.34,22.06,26.76,True,1.197,1319,10000,20261116
+gsm8k,best-case ceiling,vote: vote@2,95.83,71.49,24.34,22.06,26.76,True,1.197,1319,10000,20261116
+gsm8k,best-case ceiling,vote: vote@3,95.83,77.26,18.57,16.45,20.7,True,1.088,1319,10000,20261116
+gsm8k,best-case ceiling,vote: vote@4,95.83,79.08,16.76,14.71,18.88,True,1.046,1319,10000,20261116
+gsm8k,Router 1a (boxed logprob -> big),Router 1b (boxed logprob -> h25),90.9,89.46,1.44,-0.08,3.03,False,0.779,1319,10000,20261116
+gsm8k,Router 1a (boxed logprob -> big),Router 1a (mean logprob -> big),90.9,90.45,0.45,-0.38,1.29,False,0.424,1319,10000,20261116
+gsm8k,Router 1a (boxed logprob -> big),Router 1b (mean logprob -> h25),90.9,89.23,1.67,0.15,3.26,True,0.787,1319,10000,20261116
+gsm8k,Router 1a (boxed logprob -> big),Router 2 (supervised),90.9,91.21,-0.3,-1.36,0.76,False,0.55,1319,10000,20261116
+gsm8k,Router 1a (boxed logprob -> big),vote: greedy+vote@1,90.9,74.91,16.0,13.8,18.27,True,1.142,1319,10000,20261116
+gsm8k,Router 1a (boxed logprob -> big),vote: greedy+vote@2,90.9,78.24,12.66,10.54,14.86,True,1.108,1319,10000,20261116
+gsm8k,Router 1a (boxed logprob -> big),vote: greedy+vote@3,90.9,79.08,11.83,9.7,13.95,True,1.077,1319,10000,20261116
+gsm8k,Router 1a (boxed logprob -> big),vote: greedy+vote@4,90.9,80.29,10.61,8.57,12.66,True,1.05,1319,10000,20261116
+gsm8k,Router 1a (boxed logprob -> big),vote: vote@1,90.9,71.49,19.41,16.98,21.83,True,1.225,1319,10000,20261116
+gsm8k,Router 1a (boxed logprob -> big),vote: vote@2,90.9,71.49,19.41,16.98,21.83,True,1.225,1319,10000,20261116
+gsm8k,Router 1a (boxed logprob -> big),vote: vote@3,90.9,77.26,13.65,11.45,15.85,True,1.107,1319,10000,20261116
+gsm8k,Router 1a (boxed logprob -> big),vote: vote@4,90.9,79.08,11.83,9.7,14.03,True,1.076,1319,10000,20261116
+gsm8k,Router 1b (boxed logprob -> h25),Router 1a (mean logprob -> big),89.46,90.45,-0.99,-2.58,0.53,False,0.78,1319,10000,20261116
+gsm8k,Router 1b (boxed logprob -> h25),Router 1b (mean logprob -> h25),89.46,89.23,0.23,-0.08,0.61,False,0.171,1319,10000,20261116
+gsm8k,Router 1b (boxed logprob -> h25),Router 2 (supervised),89.46,91.21,-1.74,-3.03,-0.53,True,0.631,1319,10000,20261116
+gsm8k,Router 1b (boxed logprob -> h25),vote: greedy+vote@1,89.46,74.91,14.56,12.43,16.68,True,1.086,1319,10000,20261116
+gsm8k,Router 1b (boxed logprob -> h25),vote: greedy+vote@2,89.46,78.24,11.22,9.1,13.27,True,1.068,1319,10000,20261116
+gsm8k,Router 1b (boxed logprob -> h25),vote: greedy+vote@3,89.46,79.08,10.39,8.34,12.43,True,1.034,1319,10000,20261116
+gsm8k,Router 1b (boxed logprob -> h25),vote: greedy+vote@4,89.46,80.29,9.17,7.2,11.14,True,1.018,1319,10000,20261116
+gsm8k,Router 1b (boxed logprob -> h25),vote: vote@1,89.46,71.49,17.97,15.69,20.32,True,1.195,1319,10000,20261116
+gsm8k,Router 1b (boxed logprob -> h25),vote: vote@2,89.46,71.49,17.97,15.69,20.32,True,1.195,1319,10000,20261116
+gsm8k,Router 1b (boxed logprob -> h25),vote: vote@3,89.46,77.26,12.21,10.16,14.33,True,1.08,1319,10000,20261116
+gsm8k,Router 1b (boxed logprob -> h25),vote: vote@4,89.46,79.08,10.39,8.34,12.43,True,1.05,1319,10000,20261116
+gsm8k,Router 1a (mean logprob -> big),Router 1b (mean logprob -> h25),90.45,89.23,1.21,-0.23,2.73,False,0.758,1319,10000,20261116
+gsm8k,Router 1a (mean logprob -> big),Router 2 (supervised),90.45,91.21,-0.76,-1.82,0.3,False,0.534,1319,10000,20261116
+gsm8k,Router 1a (mean logprob -> big),vote: greedy+vote@1,90.45,74.91,15.54,13.34,17.82,True,1.133,1319,10000,20261116
+gsm8k,Router 1a (mean logprob -> big),vote: greedy+vote@2,90.45,78.24,12.21,10.16,14.4,True,1.082,1319,10000,20261116
+gsm8k,Router 1a (mean logprob -> big),vote: greedy+vote@3,90.45,79.08,11.37,9.33,13.5,True,1.069,1319,10000,20261116
+gsm8k,Router 1a (mean logprob -> big),vote: greedy+vote@4,90.45,80.29,10.16,8.19,12.21,True,1.045,1319,10000,20261116
+gsm8k,Router 1a (mean logprob -> big),vote: vote@1,90.45,71.49,18.95,16.6,21.38,True,1.213,1319,10000,20261116
+gsm8k,Router 1a (mean logprob -> big),vote: vote@2,90.45,71.49,18.95,16.6,21.38,True,1.213,1319,10000,20261116
+gsm8k,Router 1a (mean logprob -> big),vote: vote@3,90.45,77.26,13.19,11.07,15.39,True,1.109,1319,10000,20261116
+gsm8k,Router 1a (mean logprob -> big),vote: vote@4,90.45,79.08,11.37,9.33,13.5,True,1.07,1319,10000,20261116
+gsm8k,Router 1b (mean logprob -> h25),Router 2 (supervised),89.23,91.21,-1.97,-3.26,-0.76,True,0.642,1319,10000,20261116
+gsm8k,Router 1b (mean logprob -> h25),vote: greedy+vote@1,89.23,74.91,14.33,12.21,16.45,True,1.08,1319,10000,20261116
+gsm8k,Router 1b (mean logprob -> h25),vote: greedy+vote@2,89.23,78.24,10.99,8.95,13.04,True,1.054,1319,10000,20261116
+gsm8k,Router 1b (mean logprob -> h25),vote: greedy+vote@3,89.23,79.08,10.16,8.19,12.21,True,1.023,1319,10000,20261116
+gsm8k,Router 1b (mean logprob -> h25),vote: greedy+vote@4,89.23,80.29,8.95,6.97,10.92,True,1.018,1319,10000,20261116
+gsm8k,Router 1b (mean logprob -> h25),vote: vote@1,89.23,71.49,17.74,15.47,20.09,True,1.192,1319,10000,20261116
+gsm8k,Router 1b (mean logprob -> h25),vote: vote@2,89.23,71.49,17.74,15.47,20.09,True,1.192,1319,10000,20261116
+gsm8k,Router 1b (mean logprob -> h25),vote: vote@3,89.23,77.26,11.98,9.93,14.1,True,1.08,1319,10000,20261116
+gsm8k,Router 1b (mean logprob -> h25),vote: vote@4,89.23,79.08,10.16,8.11,12.21,True,1.049,1319,10000,20261116
+gsm8k,Router 2 (supervised),vote: greedy+vote@1,91.21,74.91,16.3,14.1,18.5,True,1.118,1319,10000,20261116
+gsm8k,Router 2 (supervised),vote: greedy+vote@2,91.21,78.24,12.96,10.84,15.09,True,1.089,1319,10000,20261116
+gsm8k,Router 2 (supervised),vote: greedy+vote@3,91.21,79.08,12.13,10.08,14.18,True,1.061,1319,10000,20261116
+gsm8k,Router 2 (supervised),vote: greedy+vote@4,91.21,80.29,10.92,8.95,12.96,True,1.031,1319,10000,20261116
+gsm8k,Router 2 (supervised),vote: vote@1,91.21,71.49,19.71,17.36,22.14,True,1.212,1319,10000,20261116
+gsm8k,Router 2 (supervised),vote: vote@2,91.21,71.49,19.71,17.36,22.14,True,1.212,1319,10000,20261116
+gsm8k,Router 2 (supervised),vote: vote@3,91.21,77.26,13.95,11.83,16.07,True,1.09,1319,10000,20261116
+gsm8k,Router 2 (supervised),vote: vote@4,91.21,79.08,12.13,10.08,14.18,True,1.045,1319,10000,20261116
+gsm8k,vote: greedy+vote@1,vote: greedy+vote@2,74.91,78.24,-3.34,-4.62,-2.12,True,0.621,1319,10000,20261116
+gsm8k,vote: greedy+vote@1,vote: greedy+vote@3,74.91,79.08,-4.17,-5.61,-2.81,True,0.729,1319,10000,20261116
+gsm8k,vote: greedy+vote@1,vote: greedy+vote@4,74.91,80.29,-5.38,-6.9,-3.94,True,0.762,1319,10000,20261116
+gsm8k,vote: greedy+vote@1,vote: vote@1,74.91,71.49,3.41,1.14,5.76,True,1.196,1319,10000,20261116
+gsm8k,vote: greedy+vote@1,vote: vote@2,74.91,71.49,3.41,1.14,5.76,True,1.196,1319,10000,20261116
+gsm8k,vote: greedy+vote@1,vote: vote@3,74.91,77.26,-2.35,-4.32,-0.3,True,1.033,1319,10000,20261116
+gsm8k,vote: greedy+vote@1,vote: vote@4,74.91,79.08,-4.17,-6.22,-2.05,True,1.064,1319,10000,20261116
+gsm8k,vote: greedy+vote@2,vote: greedy+vote@3,78.24,79.08,-0.83,-1.82,0.15,False,0.495,1319,10000,20261116
+gsm8k,vote: greedy+vote@2,vote: greedy+vote@4,78.24,80.29,-2.05,-3.11,-0.99,True,0.547,1319,10000,20261116
+gsm8k,vote: greedy+vote@2,vote: vote@1,78.24,71.49,6.75,4.85,8.72,True,0.999,1319,10000,20261116
+gsm8k,vote: greedy+vote@2,vote: vote@2,78.24,71.49,6.75,4.85,8.72,True,0.999,1319,10000,20261116
+gsm8k,vote: greedy+vote@2,vote: vote@3,78.24,77.26,0.99,-0.61,2.65,False,0.82,1319,10000,20261116
+gsm8k,vote: greedy+vote@2,vote: vote@4,78.24,79.08,-0.83,-2.5,0.83,False,0.865,1319,10000,20261116
+gsm8k,vote: greedy+vote@3,vote: greedy+vote@4,79.08,80.29,-1.21,-2.2,-0.3,True,0.484,1319,10000,20261116
+gsm8k,vote: greedy+vote@3,vote: vote@1,79.08,71.49,7.58,5.76,9.55,True,0.97,1319,10000,20261116
+gsm8k,vote: greedy+vote@3,vote: vote@2,79.08,71.49,7.58,5.76,9.55,True,0.97,1319,10000,20261116
+gsm8k,vote: greedy+vote@3,vote: vote@3,79.08,77.26,1.82,0.45,3.26,True,0.722,1319,10000,20261116
+gsm8k,vote: greedy+vote@3,vote: vote@4,79.08,79.08,0.0,-1.52,1.59,False,0.78,1319,10000,20261116
+gsm8k,vote: greedy+vote@4,vote: vote@1,80.29,71.49,8.79,6.9,10.77,True,0.999,1319,10000,20261116
+gsm8k,vote: greedy+vote@4,vote: vote@2,80.29,71.49,8.79,6.9,10.77,True,0.999,1319,10000,20261116
+gsm8k,vote: greedy+vote@4,vote: vote@3,80.29,77.26,3.03,1.59,4.55,True,0.747,1319,10000,20261116
+gsm8k,vote: greedy+vote@4,vote: vote@4,80.29,79.08,1.21,-0.23,2.65,False,0.738,1319,10000,20261116
+gsm8k,vote: vote@1,vote: vote@2,71.49,71.49,0.0,0.0,0.0,False,0.0,1319,10000,20261116
+gsm8k,vote: vote@1,vote: vote@3,71.49,77.26,-5.76,-7.2,-4.32,True,0.741,1319,10000,20261116
+gsm8k,vote: vote@1,vote: vote@4,71.49,79.08,-7.58,-9.17,-5.99,True,0.807,1319,10000,20261116
+gsm8k,vote: vote@2,vote: vote@3,71.49,77.26,-5.76,-7.2,-4.32,True,0.741,1319,10000,20261116
+gsm8k,vote: vote@2,vote: vote@4,71.49,79.08,-7.58,-9.17,-5.99,True,0.807,1319,10000,20261116
+gsm8k,vote: vote@3,vote: vote@4,77.26,79.08,-1.82,-2.81,-0.83,True,0.502,1319,10000,20261116
+math500,small alone,handoff 25%,54.8,74.2,-19.4,-23.4,-15.6,True,1.998,500,10000,20261116
+math500,small alone,handoff 50%,54.8,70.8,-16.0,-19.6,-12.8,True,1.715,500,10000,20261116
+math500,small alone,handoff 75%,54.8,65.0,-10.2,-13.4,-7.0,True,1.59,500,10000,20261116
+math500,small alone,big alone,54.8,76.4,-21.6,-26.0,-17.4,True,2.18,500,10000,20261116
+math500,small alone,best-case ceiling,54.8,83.8,-29.0,-33.0,-25.0,True,2.032,500,10000,20261116
+math500,small alone,Router 1a (boxed logprob -> big),54.8,75.2,-20.4,-24.6,-16.2,True,2.141,500,10000,20261116
+math500,small alone,Router 1b (boxed logprob -> h25),54.8,74.2,-19.4,-23.4,-15.6,True,1.998,500,10000,20261116
+math500,small alone,Router 1a (mean logprob -> big),54.8,76.0,-21.2,-25.4,-17.0,True,2.166,500,10000,20261116
+math500,small alone,Router 1b (mean logprob -> h25),54.8,74.0,-19.2,-23.2,-15.4,True,1.99,500,10000,20261116
+math500,small alone,Router 2 (supervised),54.8,75.8,-21.0,-25.2,-17.0,True,2.082,500,10000,20261116
+math500,small alone,vote: greedy+vote@1,54.8,54.8,0.0,0.0,0.0,False,0.0,500,10000,20261116
+math500,small alone,vote: greedy+vote@2,54.8,58.0,-3.2,-5.2,-1.4,True,0.963,500,10000,20261116
+math500,small alone,vote: greedy+vote@3,54.8,60.6,-5.8,-8.0,-3.6,True,1.123,500,10000,20261116
+math500,small alone,vote: greedy+vote@4,54.8,63.0,-8.2,-11.2,-5.4,True,1.464,500,10000,20261116
+math500,small alone,vote: vote@1,54.8,53.8,1.0,-2.8,4.8,False,1.964,500,10000,20261116
+math500,small alone,vote: vote@2,54.8,53.8,1.0,-2.8,4.8,False,1.964,500,10000,20261116
+math500,small alone,vote: vote@3,54.8,58.0,-3.2,-7.0,0.4,False,1.913,500,10000,20261116
+math500,small alone,vote: vote@4,54.8,60.4,-5.6,-9.4,-1.8,True,1.912,500,10000,20261116
+math500,handoff 25%,handoff 50%,74.2,70.8,3.4,0.2,6.4,True,1.591,500,10000,20261116
+math500,handoff 25%,handoff 75%,74.2,65.0,9.2,5.6,12.8,True,1.818,500,10000,20261116
+math500,handoff 25%,big alone,74.2,76.4,-2.2,-5.4,0.8,False,1.568,500,10000,20261116
+math500,handoff 25%,best-case ceiling,74.2,83.8,-9.6,-12.2,-7.0,True,1.327,500,10000,20261116
+math500,handoff 25%,Router 1a (boxed logprob -> big),74.2,75.2,-1.0,-4.2,2.0,False,1.619,500,10000,20261116
+math500,handoff 25%,Router 1b (boxed logprob -> h25),74.2,74.2,0.0,0.0,0.0,False,0.0,500,10000,20261116
+math500,handoff 25%,Router 1a (mean logprob -> big),74.2,76.0,-1.8,-5.0,1.2,False,1.568,500,10000,20261116
+math500,handoff 25%,Router 1b (mean logprob -> h25),74.2,74.0,0.2,0.0,0.6,False,0.198,500,10000,20261116
+math500,handoff 25%,Router 2 (supervised),74.2,75.8,-1.6,-4.2,1.0,False,1.309,500,10000,20261116
+math500,handoff 25%,vote: greedy+vote@1,74.2,54.8,19.4,15.6,23.4,True,1.998,500,10000,20261116
+math500,handoff 25%,vote: greedy+vote@2,74.2,58.0,16.2,12.4,20.0,True,1.929,500,10000,20261116
+math500,handoff 25%,vote: greedy+vote@3,74.2,60.6,13.6,10.0,17.4,True,1.864,500,10000,20261116
+math500,handoff 25%,vote: greedy+vote@4,74.2,63.0,11.2,7.8,14.8,True,1.809,500,10000,20261116
+math500,handoff 25%,vote: vote@1,74.2,53.8,20.4,16.6,24.2,True,1.964,500,10000,20261116
+math500,handoff 25%,vote: vote@2,74.2,53.8,20.4,16.6,24.2,True,1.964,500,10000,20261116
+math500,handoff 25%,vote: vote@3,74.2,58.0,16.2,12.6,19.8,True,1.884,500,10000,20261116
+math500,handoff 25%,vote: vote@4,74.2,60.4,13.8,10.2,17.6,True,1.891,500,10000,20261116
+math500,handoff 50%,handoff 75%,70.8,65.0,5.8,3.2,8.4,True,1.355,500,10000,20261116
+math500,handoff 50%,big alone,70.8,76.4,-5.6,-9.0,-2.2,True,1.713,500,10000,20261116
+math500,handoff 50%,best-case ceiling,70.8,83.8,-13.0,-16.0,-10.2,True,1.504,500,10000,20261116
+math500,handoff 50%,Router 1a (boxed logprob -> big),70.8,75.2,-4.4,-7.8,-1.0,True,1.737,500,10000,20261116
+math500,handoff 50%,Router 1b (boxed logprob -> h25),70.8,74.2,-3.4,-6.4,-0.2,True,1.591,500,10000,20261116
+math500,handoff 50%,Router 1a (mean logprob -> big),70.8,76.0,-5.2,-8.6,-1.8,True,1.709,500,10000,20261116
+math500,handoff 50%,Router 1b (mean logprob -> h25),70.8,74.0,-3.2,-6.4,0.0,False,1.603,500,10000,20261116
+math500,handoff 50%,Router 2 (supervised),70.8,75.8,-5.0,-8.2,-1.8,True,1.658,500,10000,20261116
+math500,handoff 50%,vote: greedy+vote@1,70.8,54.8,16.0,12.8,19.6,True,1.715,500,10000,20261116
+math500,handoff 50%,vote: greedy+vote@2,70.8,58.0,12.8,9.6,16.0,True,1.652,500,10000,20261116
+math500,handoff 50%,vote: greedy+vote@3,70.8,60.6,10.2,7.0,13.6,True,1.665,500,10000,20261116
+math500,handoff 50%,vote: greedy+vote@4,70.8,63.0,7.8,4.4,11.2,True,1.721,500,10000,20261116
+math500,handoff 50%,vote: vote@1,70.8,53.8,17.0,13.2,21.0,True,1.993,500,10000,20261116
+math500,handoff 50%,vote: vote@2,70.8,53.8,17.0,13.2,21.0,True,1.993,500,10000,20261116
+math500,handoff 50%,vote: vote@3,70.8,58.0,12.8,9.2,16.6,True,1.928,500,10000,20261116
+math500,handoff 50%,vote: vote@4,70.8,60.4,10.4,6.6,14.2,True,1.918,500,10000,20261116
+math500,handoff 75%,big alone,65.0,76.4,-11.4,-15.2,-7.6,True,1.932,500,10000,20261116
+math500,handoff 75%,best-case ceiling,65.0,83.8,-18.8,-22.2,-15.4,True,1.768,500,10000,20261116
+math500,handoff 75%,Router 1a (boxed logprob -> big),65.0,75.2,-10.2,-14.0,-6.4,True,1.94,500,10000,20261116
+math500,handoff 75%,Router 1b (boxed logprob -> h25),65.0,74.2,-9.2,-12.8,-5.6,True,1.818,500,10000,20261116
+math500,handoff 75%,Router 1a (mean logprob -> big),65.0,76.0,-11.0,-14.8,-7.2,True,1.934,500,10000,20261116
+math500,handoff 75%,Router 1b (mean logprob -> h25),65.0,74.0,-9.0,-12.6,-5.4,True,1.829,500,10000,20261116
+math500,handoff 75%,Router 2 (supervised),65.0,75.8,-10.8,-14.4,-7.2,True,1.832,500,10000,20261116
+math500,handoff 75%,vote: greedy+vote@1,65.0,54.8,10.2,7.0,13.4,True,1.59,500,10000,20261116
+math500,handoff 75%,vote: greedy+vote@2,65.0,58.0,7.0,3.8,10.2,True,1.634,500,10000,20261116
+math500,handoff 75%,vote: greedy+vote@3,65.0,60.6,4.4,1.2,7.8,True,1.675,500,10000,20261116
+math500,handoff 75%,vote: greedy+vote@4,65.0,63.0,2.0,-1.4,5.4,False,1.776,500,10000,20261116
+math500,handoff 75%,vote: vote@1,65.0,53.8,11.2,7.2,15.2,True,2.034,500,10000,20261116
+math500,handoff 75%,vote: vote@2,65.0,53.8,11.2,7.2,15.2,True,2.034,500,10000,20261116
+math500,handoff 75%,vote: vote@3,65.0,58.0,7.0,3.2,11.0,True,1.983,500,10000,20261116
+math500,handoff 75%,vote: vote@4,65.0,60.4,4.6,0.6,8.6,True,2.021,500,10000,20261116
+math500,big alone,best-case ceiling,76.4,83.8,-7.4,-9.8,-5.2,True,1.174,500,10000,20261116
+math500,big alone,Router 1a (boxed logprob -> big),76.4,75.2,1.2,0.4,2.2,True,0.494,500,10000,20261116
+math500,big alone,Router 1b (boxed logprob -> h25),76.4,74.2,2.2,-0.8,5.4,False,1.568,500,10000,20261116
+math500,big alone,Router 1a (mean logprob -> big),76.4,76.0,0.4,0.0,1.0,False,0.282,500,10000,20261116
+math500,big alone,Router 1b (mean logprob -> h25),76.4,74.0,2.4,-0.6,5.6,False,1.581,500,10000,20261116
+math500,big alone,Router 2 (supervised),76.4,75.8,0.6,-1.4,2.6,False,1.035,500,10000,20261116
+math500,big alone,vote: greedy+vote@1,76.4,54.8,21.6,17.4,26.0,True,2.18,500,10000,20261116
+math500,big alone,vote: greedy+vote@2,76.4,58.0,18.4,14.4,22.4,True,2.072,500,10000,20261116
+math500,big alone,vote: greedy+vote@3,76.4,60.6,15.8,12.0,19.8,True,2.014,500,10000,20261116
+math500,big alone,vote: greedy+vote@4,76.4,63.0,13.4,9.6,17.2,True,1.929,500,10000,20261116
+math500,big alone,vote: vote@1,76.4,53.8,22.6,18.6,26.8,True,2.077,500,10000,20261116
+math500,big alone,vote: vote@2,76.4,53.8,22.6,18.6,26.8,True,2.077,500,10000,20261116
+math500,big alone,vote: vote@3,76.4,58.0,18.4,14.6,22.4,True,1.944,500,10000,20261116
+math500,big alone,vote: vote@4,76.4,60.4,16.0,12.2,19.8,True,1.935,500,10000,20261116
+math500,best-case ceiling,Router 1a (boxed logprob -> big),83.8,75.2,8.6,6.2,11.0,True,1.257,500,10000,20261116
+math500,best-case ceiling,Router 1b (boxed logprob -> h25),83.8,74.2,9.6,7.0,12.2,True,1.327,500,10000,20261116
+math500,best-case ceiling,Router 1a (mean logprob -> big),83.8,76.0,7.8,5.4,10.2,True,1.199,500,10000,20261116
+math500,best-case ceiling,Router 1b (mean logprob -> h25),83.8,74.0,9.8,7.2,12.6,True,1.338,500,10000,20261116
+math500,best-case ceiling,Router 2 (supervised),83.8,75.8,8.0,5.79,10.4,True,1.221,500,10000,20261116
+math500,best-case ceiling,vote: greedy+vote@1,83.8,54.8,29.0,25.0,33.0,True,2.032,500,10000,20261116
+math500,best-case ceiling,vote: greedy+vote@2,83.8,58.0,25.8,22.0,29.6,True,1.955,500,10000,20261116
+math500,best-case ceiling,vote: greedy+vote@3,83.8,60.6,23.2,19.6,27.0,True,1.911,500,10000,20261116
+math500,best-case ceiling,vote: greedy+vote@4,83.8,63.0,20.8,17.2,24.6,True,1.883,500,10000,20261116
+math500,best-case ceiling,vote: vote@1,83.8,53.8,30.0,26.0,34.2,True,2.072,500,10000,20261116
+math500,best-case ceiling,vote: vote@2,83.8,53.8,30.0,26.0,34.2,True,2.072,500,10000,20261116
+math500,best-case ceiling,vote: vote@3,83.8,58.0,25.8,22.0,29.6,True,1.988,500,10000,20261116
+math500,best-case ceiling,vote: vote@4,83.8,60.4,23.4,19.6,27.4,True,1.976,500,10000,20261116
+math500,Router 1a (boxed logprob -> big),Router 1b (boxed logprob -> h25),75.2,74.2,1.0,-2.0,4.2,False,1.619,500,10000,20261116
+math500,Router 1a (boxed logprob -> big),Router 1a (mean logprob -> big),75.2,76.0,-0.8,-2.0,0.2,False,0.571,500,10000,20261116
+math500,Router 1a (boxed logprob -> big),Router 1b (mean logprob -> h25),75.2,74.0,1.2,-2.0,4.4,False,1.631,500,10000,20261116
+math500,Router 1a (boxed logprob -> big),Router 2 (supervised),75.2,75.8,-0.6,-2.8,1.6,False,1.073,500,10000,20261116
+math500,Router 1a (boxed logprob -> big),vote: greedy+vote@1,75.2,54.8,20.4,16.2,24.6,True,2.141,500,10000,20261116
+math500,Router 1a (boxed logprob -> big),vote: greedy+vote@2,75.2,58.0,17.2,13.2,21.4,True,2.088,500,10000,20261116
+math500,Router 1a (boxed logprob -> big),vote: greedy+vote@3,75.2,60.6,14.6,10.6,18.6,True,2.007,500,10000,20261116
+math500,Router 1a (boxed logprob -> big),vote: greedy+vote@4,75.2,63.0,12.2,8.4,16.2,True,1.966,500,10000,20261116
+math500,Router 1a (boxed logprob -> big),vote: vote@1,75.2,53.8,21.4,17.4,25.6,True,2.102,500,10000,20261116
+math500,Router 1a (boxed logprob -> big),vote: vote@2,75.2,53.8,21.4,17.4,25.6,True,2.102,500,10000,20261116
+math500,Router 1a (boxed logprob -> big),vote: vote@3,75.2,58.0,17.2,13.4,21.2,True,1.984,500,10000,20261116
+math500,Router 1a (boxed logprob -> big),vote: vote@4,75.2,60.4,14.8,11.0,18.8,True,1.972,500,10000,20261116
+math500,Router 1b (boxed logprob -> h25),Router 1a (mean logprob -> big),74.2,76.0,-1.8,-5.0,1.2,False,1.568,500,10000,20261116
+math500,Router 1b (boxed logprob -> h25),Router 1b (mean logprob -> h25),74.2,74.0,0.2,0.0,0.6,False,0.198,500,10000,20261116
+math500,Router 1b (boxed logprob -> h25),Router 2 (supervised),74.2,75.8,-1.6,-4.2,1.0,False,1.309,500,10000,20261116
+math500,Router 1b (boxed logprob -> h25),vote: greedy+vote@1,74.2,54.8,19.4,15.6,23.4,True,1.998,500,10000,20261116
+math500,Router 1b (boxed logprob -> h25),vote: greedy+vote@2,74.2,58.0,16.2,12.4,20.0,True,1.929,500,10000,20261116
+math500,Router 1b (boxed logprob -> h25),vote: greedy+vote@3,74.2,60.6,13.6,10.0,17.4,True,1.864,500,10000,20261116
+math500,Router 1b (boxed logprob -> h25),vote: greedy+vote@4,74.2,63.0,11.2,7.8,14.8,True,1.809,500,10000,20261116
+math500,Router 1b (boxed logprob -> h25),vote: vote@1,74.2,53.8,20.4,16.6,24.2,True,1.964,500,10000,20261116
+math500,Router 1b (boxed logprob -> h25),vote: vote@2,74.2,53.8,20.4,16.6,24.2,True,1.964,500,10000,20261116
+math500,Router 1b (boxed logprob -> h25),vote: vote@3,74.2,58.0,16.2,12.6,19.8,True,1.884,500,10000,20261116
+math500,Router 1b (boxed logprob -> h25),vote: vote@4,74.2,60.4,13.8,10.2,17.6,True,1.891,500,10000,20261116
+math500,Router 1a (mean logprob -> big),Router 1b (mean logprob -> h25),76.0,74.0,2.0,-1.0,5.2,False,1.555,500,10000,20261116
+math500,Router 1a (mean logprob -> big),Router 2 (supervised),76.0,75.8,0.2,-1.8,2.4,False,1.072,500,10000,20261116
+math500,Router 1a (mean logprob -> big),vote: greedy+vote@1,76.0,54.8,21.2,17.0,25.4,True,2.166,500,10000,20261116
+math500,Router 1a (mean logprob -> big),vote: greedy+vote@2,76.0,58.0,18.0,14.0,22.0,True,2.076,500,10000,20261116
+math500,Router 1a (mean logprob -> big),vote: greedy+vote@3,76.0,60.6,15.4,11.6,19.4,True,2.018,500,10000,20261116
+math500,Router 1a (mean logprob -> big),vote: greedy+vote@4,76.0,63.0,13.0,9.2,17.0,True,1.955,500,10000,20261116
+math500,Router 1a (mean logprob -> big),vote: vote@1,76.0,53.8,22.2,18.2,26.4,True,2.086,500,10000,20261116
+math500,Router 1a (mean logprob -> big),vote: vote@2,76.0,53.8,22.2,18.2,26.4,True,2.086,500,10000,20261116
+math500,Router 1a (mean logprob -> big),vote: vote@3,76.0,58.0,18.0,14.2,22.0,True,1.951,500,10000,20261116
+math500,Router 1a (mean logprob -> big),vote: vote@4,76.0,60.4,15.6,11.8,19.6,True,1.963,500,10000,20261116
+math500,Router 1b (mean logprob -> h25),Router 2 (supervised),74.0,75.8,-1.8,-4.4,0.8,False,1.324,500,10000,20261116
+math500,Router 1b (mean logprob -> h25),vote: greedy+vote@1,74.0,54.8,19.2,15.4,23.2,True,1.99,500,10000,20261116
+math500,Router 1b (mean logprob -> h25),vote: greedy+vote@2,74.0,58.0,16.0,12.2,19.8,True,1.942,500,10000,20261116
+math500,Router 1b (mean logprob -> h25),vote: greedy+vote@3,74.0,60.6,13.4,9.8,17.2,True,1.876,500,10000,20261116
+math500,Router 1b (mean logprob -> h25),vote: greedy+vote@4,74.0,63.0,11.0,7.4,14.6,True,1.823,500,10000,20261116
+math500,Router 1b (mean logprob -> h25),vote: vote@1,74.0,53.8,20.2,16.4,24.2,True,1.979,500,10000,20261116
+math500,Router 1b (mean logprob -> h25),vote: vote@2,74.0,53.8,20.2,16.4,24.2,True,1.979,500,10000,20261116
+math500,Router 1b (mean logprob -> h25),vote: vote@3,74.0,58.0,16.0,12.4,19.8,True,1.897,500,10000,20261116
+math500,Router 1b (mean logprob -> h25),vote: vote@4,74.0,60.4,13.6,10.0,17.4,True,1.905,500,10000,20261116
+math500,Router 2 (supervised),vote: greedy+vote@1,75.8,54.8,21.0,17.0,25.2,True,2.082,500,10000,20261116
+math500,Router 2 (supervised),vote: greedy+vote@2,75.8,58.0,17.8,14.0,21.8,True,1.966,500,10000,20261116
+math500,Router 2 (supervised),vote: greedy+vote@3,75.8,60.6,15.2,11.6,19.0,True,1.905,500,10000,20261116
+math500,Router 2 (supervised),vote: greedy+vote@4,75.8,63.0,12.8,9.2,16.4,True,1.859,500,10000,20261116
+math500,Router 2 (supervised),vote: vote@1,75.8,53.8,22.0,18.2,26.0,True,1.99,500,10000,20261116
+math500,Router 2 (supervised),vote: vote@2,75.8,53.8,22.0,18.2,26.0,True,1.99,500,10000,20261116
+math500,Router 2 (supervised),vote: vote@3,75.8,58.0,17.8,14.2,21.6,True,1.889,500,10000,20261116
+math500,Router 2 (supervised),vote: vote@4,75.8,60.4,15.4,11.8,19.2,True,1.873,500,10000,20261116
+math500,vote: greedy+vote@1,vote: greedy+vote@2,54.8,58.0,-3.2,-5.2,-1.4,True,0.963,500,10000,20261116
+math500,vote: greedy+vote@1,vote: greedy+vote@3,54.8,60.6,-5.8,-8.0,-3.6,True,1.123,500,10000,20261116
+math500,vote: greedy+vote@1,vote: greedy+vote@4,54.8,63.0,-8.2,-11.2,-5.4,True,1.464,500,10000,20261116
+math500,vote: greedy+vote@1,vote: vote@1,54.8,53.8,1.0,-2.8,4.8,False,1.964,500,10000,20261116
+math500,vote: greedy+vote@1,vote: vote@2,54.8,53.8,1.0,-2.8,4.8,False,1.964,500,10000,20261116
+math500,vote: greedy+vote@1,vote: vote@3,54.8,58.0,-3.2,-7.0,0.4,False,1.913,500,10000,20261116
+math500,vote: greedy+vote@1,vote: vote@4,54.8,60.4,-5.6,-9.4,-1.8,True,1.912,500,10000,20261116
+math500,vote: greedy+vote@2,vote: greedy+vote@3,58.0,60.6,-2.6,-4.4,-1.0,True,0.87,500,10000,20261116
+math500,vote: greedy+vote@2,vote: greedy+vote@4,58.0,63.0,-5.0,-7.4,-2.8,True,1.165,500,10000,20261116
+math500,vote: greedy+vote@2,vote: vote@1,58.0,53.8,4.2,0.8,7.6,True,1.698,500,10000,20261116
+math500,vote: greedy+vote@2,vote: vote@2,58.0,53.8,4.2,0.8,7.6,True,1.698,500,10000,20261116
+math500,vote: greedy+vote@2,vote: vote@3,58.0,58.0,0.0,-3.4,3.2,False,1.659,500,10000,20261116
+math500,vote: greedy+vote@2,vote: vote@4,58.0,60.4,-2.4,-5.6,0.8,False,1.663,500,10000,20261116
+math500,vote: greedy+vote@3,vote: greedy+vote@4,60.6,63.0,-2.4,-4.4,-0.4,True,1.02,500,10000,20261116
+math500,vote: greedy+vote@3,vote: vote@1,60.6,53.8,6.8,3.4,10.2,True,1.724,500,10000,20261116
+math500,vote: greedy+vote@3,vote: vote@2,60.6,53.8,6.8,3.4,10.2,True,1.724,500,10000,20261116
+math500,vote: greedy+vote@3,vote: vote@3,60.6,58.0,2.6,-0.4,5.6,False,1.547,500,10000,20261116
+math500,vote: greedy+vote@3,vote: vote@4,60.6,60.4,0.2,-2.8,3.2,False,1.562,500,10000,20261116
+math500,vote: greedy+vote@4,vote: vote@1,63.0,53.8,9.2,6.0,12.4,True,1.633,500,10000,20261116
+math500,vote: greedy+vote@4,vote: vote@2,63.0,53.8,9.2,6.0,12.4,True,1.633,500,10000,20261116
+math500,vote: greedy+vote@4,vote: vote@3,63.0,58.0,5.0,2.4,7.6,True,1.341,500,10000,20261116
+math500,vote: greedy+vote@4,vote: vote@4,63.0,60.4,2.6,0.2,5.0,True,1.209,500,10000,20261116
+math500,vote: vote@1,vote: vote@2,53.8,53.8,0.0,0.0,0.0,False,0.0,500,10000,20261116
+math500,vote: vote@1,vote: vote@3,53.8,58.0,-4.2,-6.4,-2.0,True,1.095,500,10000,20261116
+math500,vote: vote@1,vote: vote@4,53.8,60.4,-6.6,-9.2,-4.2,True,1.248,500,10000,20261116
+math500,vote: vote@2,vote: vote@3,53.8,58.0,-4.2,-6.4,-2.0,True,1.095,500,10000,20261116
+math500,vote: vote@2,vote: vote@4,53.8,60.4,-6.6,-9.2,-4.2,True,1.248,500,10000,20261116
+math500,vote: vote@3,vote: vote@4,58.0,60.4,-2.4,-4.0,-1.0,True,0.794,500,10000,20261116

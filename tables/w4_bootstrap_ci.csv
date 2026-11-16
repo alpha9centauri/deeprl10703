@@ -1,0 +1,39 @@
+dataset,system,accuracy,ci_low,ci_high,ci_halfwidth,boot_sd,mean_cost,cost_accounting,n,B,c_b,boot_seed
+gsm8k,small alone,74.91,72.55,77.26,2.35,1.203,311.4,week1_prefix,1319,10000,5.0,20261116
+gsm8k,handoff 25%,89.54,87.87,91.13,1.63,0.844,1309.3,week1_prefix,1319,10000,5.0,20261116
+gsm8k,handoff 50%,85.67,83.78,87.49,1.86,0.965,1042.9,week1_prefix,1319,10000,5.0,20261116
+gsm8k,handoff 75%,81.58,79.45,83.7,2.12,1.067,748.8,week1_prefix,1319,10000,5.0,20261116
+gsm8k,big alone,91.74,90.22,93.18,1.48,0.76,1460.8,week1_prefix,1319,10000,5.0,20261116
+gsm8k,best-case ceiling,95.83,94.69,96.89,1.1,0.552,544.9,week1_prefix,1319,10000,5.0,20261116
+gsm8k,Router 1a (boxed logprob -> big),90.9,89.31,92.42,1.55,0.793,1495.1,week2_full_small,1319,10000,5.0,20261116
+gsm8k,Router 1b (boxed logprob -> h25),89.46,87.79,91.05,1.63,0.846,1522.6,week2_full_small,1319,10000,5.0,20261116
+gsm8k,Router 1a (mean logprob -> big),90.45,88.86,92.04,1.59,0.809,1570.2,week2_full_small,1319,10000,5.0,20261116
+gsm8k,Router 1b (mean logprob -> h25),89.23,87.49,90.9,1.71,0.851,1457.3,week2_full_small,1319,10000,5.0,20261116
+gsm8k,Router 2 (supervised),91.21,89.61,92.72,1.55,0.779,1445.6,week2_full_small,1319,10000,5.0,20261116
+gsm8k,vote: greedy+vote@1,74.91,72.55,77.26,2.35,1.203,609.1,small_samples_only,1319,10000,5.0,20261116
+gsm8k,vote: greedy+vote@2,78.24,76.04,80.52,2.24,1.135,906.3,small_samples_only,1319,10000,5.0,20261116
+gsm8k,vote: greedy+vote@3,79.08,76.87,81.27,2.2,1.116,1203.6,small_samples_only,1319,10000,5.0,20261116
+gsm8k,vote: greedy+vote@4,80.29,78.17,82.41,2.12,1.092,1505.8,small_samples_only,1319,10000,5.0,20261116
+gsm8k,vote: vote@1,71.49,69.07,73.92,2.43,1.231,297.7,small_samples_only,1319,10000,5.0,20261116
+gsm8k,vote: vote@2,71.49,69.07,73.92,2.43,1.231,594.9,small_samples_only,1319,10000,5.0,20261116
+gsm8k,vote: vote@3,77.26,74.98,79.53,2.27,1.145,892.2,small_samples_only,1319,10000,5.0,20261116
+gsm8k,vote: vote@4,79.08,76.88,81.2,2.16,1.112,1194.4,small_samples_only,1319,10000,5.0,20261116
+math500,small alone,54.8,50.4,59.2,4.4,2.216,610.8,week1_prefix,500,10000,5.0,20261116
+math500,handoff 25%,74.2,70.4,78.0,3.8,1.973,2686.1,week1_prefix,500,10000,5.0,20261116
+math500,handoff 50%,70.8,66.8,74.8,4.0,2.022,2190.5,week1_prefix,500,10000,5.0,20261116
+math500,handoff 75%,65.0,60.8,69.2,4.2,2.139,1760.9,week1_prefix,500,10000,5.0,20261116
+math500,big alone,76.4,72.8,80.2,3.7,1.889,3119.6,week1_prefix,500,10000,5.0,20261116
+math500,best-case ceiling,83.8,80.4,87.0,3.3,1.647,1758.5,week1_prefix,500,10000,5.0,20261116
+math500,Router 1a (boxed logprob -> big),75.2,71.4,79.0,3.8,1.921,3386.0,week2_full_small,500,10000,5.0,20261116
+math500,Router 1b (boxed logprob -> h25),74.2,70.4,78.0,3.8,1.973,3151.4,week2_full_small,500,10000,5.0,20261116
+math500,Router 1a (mean logprob -> big),76.0,72.2,79.8,3.8,1.901,3714.7,week2_full_small,500,10000,5.0,20261116
+math500,Router 1b (mean logprob -> h25),74.0,70.0,77.8,3.9,1.978,3148.7,week2_full_small,500,10000,5.0,20261116
+math500,Router 2 (supervised),75.8,72.0,79.6,3.8,1.908,3271.0,week2_full_small,500,10000,5.0,20261116
+math500,vote: greedy+vote@1,54.8,50.4,59.2,4.4,2.216,1192.2,small_samples_only,500,10000,5.0,20261116
+math500,vote: greedy+vote@2,58.0,53.8,62.4,4.3,2.18,1781.2,small_samples_only,500,10000,5.0,20261116
+math500,vote: greedy+vote@3,60.6,56.4,64.8,4.2,2.165,2378.1,small_samples_only,500,10000,5.0,20261116
+math500,vote: greedy+vote@4,63.0,58.8,67.2,4.2,2.14,2975.9,small_samples_only,500,10000,5.0,20261116
+math500,vote: vote@1,53.8,49.6,58.0,4.2,2.223,581.4,small_samples_only,500,10000,5.0,20261116
+math500,vote: vote@2,53.8,49.6,58.0,4.2,2.223,1170.4,small_samples_only,500,10000,5.0,20261116
+math500,vote: vote@3,58.0,53.8,62.2,4.2,2.188,1767.3,small_samples_only,500,10000,5.0,20261116
+math500,vote: vote@4,60.4,56.2,64.6,4.2,2.168,2365.1,small_samples_only,500,10000,5.0,20261116

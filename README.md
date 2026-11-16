@@ -42,6 +42,7 @@ Three phases have run, each pre-registered before any generation (`prereg/`):
 | Week 2 | Handoff at 25/50/75% cuts, the hindsight ceiling, log-prob routers | `prereg/PREREG_week2.md` |
 | Week 2b | Sample-agreement routers, fixed-budget readout, GRPO and AWQ feasibility | `prereg/PREREG_week2b.md` |
 | Week 3 | Whether agreement survives truncating the samples (it does not) | `prereg/PREREG_week3.md` |
+| Week 4 | Majority-vote, random-routing and bootstrap baselines for the RL proposal | none — see note under finding 10 |
 
 ### Week 1 — the two models alone
 
@@ -144,6 +145,76 @@ either way. AWQ 4-bit 7B scored 92.5 on those ids at 13.5 GiB peak. No adapters
 were kept. `tables/w2b_grpo_summary.csv`, `tables/w2b_awq_memory.csv`,
 `grpo_logs/`.
 
+**8. Small-model self-consistency does not approach the big model.** Majority vote
+over the four recorded samples, clustered by answer equivalence, tops out at
+**80.29 at cost 1505.8** on GSM8K and **63.00 at cost 2975.9** on MATH-500 — that
+is **11.45 and 13.40 points below big alone** while costing the same or more
+(91.74 at 1460.8; 76.40 at 3119.6). Every vote point also loses to blind random
+routing at equal cost, by 4.35–8.89 points on GSM8K and 5.01–12.16 on MATH-500.
+Scaling the small model's own test-time compute is therefore not a substitute for
+calling the big model, which is the premise the routing work rests on. Two rows
+are identities rather than measurements and serve as checks: `vote@2` equals
+`vote@1` and `greedy+vote@1` equals small alone, because a two-way tie breaks to
+the earliest voter. `tables/w4_selfconsistency.csv`.
+
+**9. The Week 2 routers beat random routing, but not where they were operated.** A
+router that escalates a random p-fraction of questions, with no signal at all,
+traces a straight line between small alone and big alone. Measured against that
+line at equal cost, **not one Week 2 operating point wins**: they either cost more
+than big alone outright or fall below the line (Router 2 on GSM8K: 91.21 at 1445.6,
+versus 91.51 for coin-flipping). This is an artifact of the operating-point rule —
+"cheapest point within 1 point of big alone" — which drags every router into the
+corner where the random line has already arrived. Judged on the whole cross-fitted
+curve the picture reverses: on GSM8K all five routers beat the line significantly
+in the middle of the budget range, best **Router 2 at +3.22 points [+2.02, +4.44]**
+(84.00 at cost 712.9); on MATH-500 only Router 2 (**+4.35 [+1.81, +6.87]**) and
+Router 1b/mean-logprob (+2.90 [+0.57, +5.22]) clear it. The log-prob signal is real
+and worth about 3–4 points, but only at roughly half the big-alone budget. Those
+intervals resample the line's own endpoints, so they are paired intervals on the
+gap, not comparisons against a fixed number. `tables/w4_random_routing.csv`,
+`tables/w4_curve_vs_random.csv`, `tables/w4_curve_gap_ci.csv`,
+`tables/w4_router_vs_random.csv`.
+
+**10. The test sets are an order of magnitude too small for the differences being
+discussed.** A paired bootstrap (B=10000, seed 20261116) puts 95% intervals of
+**±1.5 to ±2.4 points on GSM8K and ±3.3 to ±4.4 on MATH-500** around every system.
+`big alone` versus `Router 2` on GSM8K is **+0.53 [−0.45, +1.52]** — not
+significant, so Router 2 genuinely matches big-alone accuracy rather than falling
+just short of it. On MATH-500 almost no router-versus-router or router-versus-big
+difference survives at all. A McNemar power calculation gives the size needed for
+80% power at a 1-point difference, and the requirement scales with how often the
+two systems *disagree*, so it has to be read per pair rather than in aggregate. For
+the comparisons that actually matter — systems that fail on largely the same
+questions — it is **2,559 questions for Router 2 versus big alone on GSM8K** (have
+1319) and **4,239 on MATH-500** (have 500); ceiling versus big alone needs 3,214
+and 5,809. Across all 171 pairs the median is 11,426 and 14,756, but that number is
+inflated by pairs of unrelated systems and is not the one to quote. So the shortfall
+is a factor of about 2 on GSM8K and 8–12 on MATH-500, not the order of magnitude the
+aggregate suggests. GSM8K's test split has only 1319 questions in it, so closing
+even the 2x gap means pooling the datasets or evaluating on held-out train
+questions. Separately, a single realization
+of random routing has an accuracy SD of up to 1.19 points, which is a floor on what
+any single-run comparison can mean. The practical consequence is that sub-2-point
+claims on these two test sets are not measurable, whatever the protocol.
+`tables/w4_bootstrap_ci.csv`, `tables/w4_bootstrap_pairs.csv`, `tables/w4_power.csv`.
+
+These three were run as descriptive controls for the RL proposal, not as hypothesis
+tests, and no pre-registration was written for them. Random routing and the
+bootstrap are analytic given the recorded data and have no free parameters to tune;
+self-consistency has no tuning either, though a prediction could fairly have been
+registered for it and was not. Finding 9's operating-point-versus-curve split was
+not anticipated and was found while reading the first output, so it should be
+treated as exploratory until it is re-tested on data these routers were not fitted
+against.
+
+One accounting note, since the numbers look inconsistent otherwise. Two cost rules
+coexist in this repo, both correct for their own protocol: `analyze.py` bills a
+handoff only for the small **prefix** actually generated, while `routers.py` bills
+the **full** small answer, because a router only decides once it has seen it. So
+`handoff 25%` on GSM8K is cost 1309.3 in `strategy_points.csv` and 1553.3 in the
+Week 2 router tables. `tables/w4_bootstrap_ci.csv` carries a `cost_accounting`
+column naming which rule priced each row.
+
 ## Open work
 
 Truncation was the live question and is now answered, negatively (finding 6). The
@@ -156,11 +227,12 @@ model needs the small model's answer at all once it has been decided to call it.
 
 Smaller CPU-only directions, roughly in order of how much they would help:
 
-1. **Confidence intervals and power.** Nothing here has error bars. MATH-500 has
-   n=500, so one question is 0.2 points, and two runs of the *same* model with the
-   *same* settings differ by 1.60 points from non-deterministic batched decoding
-   (GSM8K: 0.08). Several conclusions rest on 0.5–2 point gaps, i.e. inside that
-   noise. `tables/w2_run_noise.csv` has the measurement.
+1. ~~**Confidence intervals and power.**~~ Done in Week 4, finding 10. The answer
+   was worse than expected: the intervals are ±1.5–4.4 points, and resolving a
+   1-point difference between two *similar* systems needs about 2.6k questions on
+   GSM8K and 4.2k on MATH-500 — 2x and 8x what exists. The remaining open question
+   is what to do about it: pool the two datasets, evaluate on held-out train
+   questions, or restrict claims to effects above about 3 points.
 2. **Cost-model sensitivity.** Everything assumes `c_b = 5` and that a router pays
    for the full small answer. Sweep both and see which conclusions survive.
 3. **Feature ablation on the supervised router.** Which of the 7 log-prob features
@@ -217,6 +289,9 @@ CPU only, and these rebuild everything in `tables/` and `plots/`:
 | `week2_summary.py` | `w2_predictions_vs_actual.csv`, `w2_success.csv` |
 | `week2b_summary.py` | `w2b_grpo_summary.csv`, `w2b_awq_memory.csv`, `w2b_predictions_vs_actual.csv` |
 | `week3_summary.py` | `w3_predictions_vs_actual.csv` |
+| `selfconsistency.py` | `w4_selfconsistency.csv`, `w4_vote_percorrect.csv` |
+| `random_routing.py` | `w4_random_routing.csv`, `w4_router_vs_random.csv`, `w4_curve_vs_random.csv` |
+| `bootstrap_ci.py` | `w4_bootstrap_ci.csv`, `w4_bootstrap_pairs.csv`, `w4_power.csv`, `w4_curve_gap_ci.csv` |
 | `plots.py`, `plots_week2.py`, `plots_week2b.py`, `plots_week3.py`, `plot_grpo.py` | `plots/*.png` |
 | `common.py` | paths, model ids, generation settings, prompt construction, cutting |
 
@@ -280,6 +355,9 @@ python scripts/week2_summary.py
 python scripts/week2b_summary.py
 python scripts/trunc_agreement.py
 python scripts/week3_summary.py
+python scripts/selfconsistency.py
+python scripts/random_routing.py
+python scripts/bootstrap_ci.py
 python scripts/plots.py && python scripts/plots_week2.py && python scripts/plots_week2b.py
 python scripts/plots_week3.py && python scripts/plot_grpo.py
 ```
