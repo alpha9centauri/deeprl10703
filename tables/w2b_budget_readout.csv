@@ -1,0 +1,41 @@
+dataset,method,kind,method_cost,budget_40%,budget_60%,budget_80%,budget_100%
+gsm8k,small alone,fixed point,311.4,74.91,74.91,74.91,74.91
+gsm8k,handoff 25%,fixed point,1309.3,none,none,none,89.54
+gsm8k,handoff 50%,fixed point,1042.9,none,none,85.67,85.67
+gsm8k,handoff 75%,fixed point,748.8,none,81.58,81.58,81.58
+gsm8k,big alone,fixed point,1460.8,none,none,none,91.74
+gsm8k,best-case ceiling,fixed point,544.9,95.83,95.83,95.83,95.83
+gsm8k,Router 1a (boxed logprob -> big),swept (hindsight),311.4,81.05,86.13,88.78,90.67
+gsm8k,Router 1a (mean logprob -> big),swept (hindsight),315.7,81.05,84.76,88.48,90.14
+gsm8k,Router 1b (boxed logprob -> h25),swept (hindsight),311.4,79.91,84.38,87.49,89.08
+gsm8k,Router 1b (mean logprob -> h25),swept (hindsight),315.3,81.2,85.44,88.25,89.23
+gsm8k,Router 2 (supervised),swept (hindsight),311.4,80.82,84.0,87.49,91.21
+gsm8k,Router 2+ (agreement k=2),swept (hindsight),906.3,none,none,81.12,89.01
+gsm8k,Router 3a (agreement k=2),swept (hindsight),906.3,none,none,74.91,86.5
+gsm8k,Router 3a (agreement k=3),swept (hindsight),1203.6,none,none,none,74.91
+gsm8k,Router 3a (agreement k=4),swept (hindsight),1505.8,none,none,none,none
+gsm8k,Router 3b (agreement k=2),swept (hindsight),906.3,none,none,74.91,84.84
+gsm8k,Router 3b (agreement k=3),swept (hindsight),1203.6,none,none,none,74.91
+gsm8k,Router 3b (agreement k=4),swept (hindsight),1505.8,none,none,none,none
+gsm8k,Router 2 (supervised),cross-fitted,,80.82,84.0,87.49,90.45
+gsm8k,Router 2 (supervised) realised cost,cross-fitted cost,,505.8,712.9,981.5,1328.6
+math500,small alone,fixed point,610.8,54.8,54.8,54.8,54.8
+math500,handoff 25%,fixed point,2686.1,none,none,none,74.2
+math500,handoff 50%,fixed point,2190.5,none,none,70.8,70.8
+math500,handoff 75%,fixed point,1760.9,none,65.0,65.0,65.0
+math500,big alone,fixed point,3119.6,none,none,none,76.4
+math500,best-case ceiling,fixed point,1758.5,none,83.8,83.8,83.8
+math500,Router 1a (boxed logprob -> big),swept (hindsight),610.8,61.4,64.6,70.6,74.8
+math500,Router 1a (mean logprob -> big),swept (hindsight),612.9,59.6,65.6,68.4,72.8
+math500,Router 1b (boxed logprob -> h25),swept (hindsight),610.8,58.8,64.8,71.0,74.0
+math500,Router 1b (mean logprob -> h25),swept (hindsight),612.9,60.8,67.6,71.4,73.8
+math500,Router 2 (supervised),swept (hindsight),610.8,61.2,69.0,71.8,75.2
+math500,Router 2+ (agreement k=2),swept (hindsight),1781.2,none,55.4,65.6,70.0
+math500,Router 3a (agreement k=2),swept (hindsight),1781.2,none,54.8,54.8,54.8
+math500,Router 3a (agreement k=3),swept (hindsight),2378.1,none,none,54.8,54.8
+math500,Router 3a (agreement k=4),swept (hindsight),2975.9,none,none,none,54.8
+math500,Router 3b (agreement k=2),swept (hindsight),1781.2,none,54.8,54.8,54.8
+math500,Router 3b (agreement k=3),swept (hindsight),2378.1,none,none,54.8,54.8
+math500,Router 3b (agreement k=4),swept (hindsight),2975.9,none,none,none,54.8
+math500,Router 2 (supervised),cross-fitted,,61.2,69.0,71.8,75.2
+math500,Router 2 (supervised) realised cost,cross-fitted cost,,963.2,1754.6,2220.6,3057.5

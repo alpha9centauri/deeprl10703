@@ -1,0 +1,15 @@
+quantity,predicted,actual,difference
+router_acc:1a:gsm8k,91.0,90.9,-0.1
+router_cost:1a:gsm8k,1120.0,1495.1,375.1
+router_acc:1b:gsm8k,89.8,89.46,-0.34
+router_cost:1b:gsm8k,1150.0,1522.6,372.6
+router_acc:2:gsm8k,91.2,91.21,0.01
+router_cost:2:gsm8k,1100.0,1445.6,345.6
+auc:gsm8k,0.8,0.8001,0.0001
+router_acc:1a:math500,75.5,75.2,-0.3
+router_cost:1a:math500,2790.0,3386.0,596.0
+router_acc:1b:math500,73.5,74.2,0.7
+router_cost:1b:math500,2300.0,3151.4,851.4
+router_acc:2:math500,75.6,75.8,0.2
+router_cost:2:math500,2700.0,3271.0,571.0
+auc:math500,0.78,0.8673,0.0873

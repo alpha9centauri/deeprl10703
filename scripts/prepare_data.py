@@ -3,12 +3,12 @@
 CPU only. Run once; the JSONL files in data/ are what every later step reads, so
 the question set cannot drift between runs.
 """
+import re
 import sys
-from pathlib import Path
 
 from datasets import load_dataset
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from common import DATA, write_jsonl
 
 
@@ -19,7 +19,6 @@ def gsm8k():
         ans = ex["answer"]
         if "####" not in ans:
             raise ValueError(f"gsm8k row {i} has no '####' marker")
-        # the gold answer is the number after the #### marker
         gold = ans.split("####")[-1].strip().replace(",", "")
         rows.append(
             {
@@ -61,8 +60,7 @@ def main():
     levels = {}
     for r in m:
         levels[r["level"]] = levels.get(r["level"], 0) + 1
-    print(f"math500 level counts: "
-          f"{dict(sorted(levels.items(), key=lambda kv: str(kv[0])))}")
+    print(f"math500 level counts: {dict(sorted(levels.items(), key=lambda kv: str(kv[0])))}")
     assert len(g) == 1319, f"expected 1319 GSM8K test questions, got {len(g)}"
     assert len(m) == 500, f"expected 500 MATH-500 questions, got {len(m)}"
     print("counts match the spec (1319 / 500)")

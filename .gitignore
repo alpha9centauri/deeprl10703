@@ -7,9 +7,19 @@ hf_cache/
 *.bin
 *.pt
 
+# Fresh GRPO/AWQ runs. The GPU scripts write to runs/<name>/; the committed
+# logs of record live in grpo_logs/ and are read by the analysis scripts,
+# so a new run cannot overwrite them.
+runs/
+grpo_out/
+adapters/
+
 # Smoke-test outputs: throwaway runs over a handful of questions, not results
-results/baselines/raw/smoke-*
-results/baselines/scored/smoke-*
+results/raw/smoke-*
+results/scored/smoke-*
+
+# Snapshots taken to diff regenerated tables against the shipped ones
+tables_shipped/
 
 __pycache__/
 *.pyc

@@ -1,0 +1,3 @@
+dataset,auc_small_alone_is_right,n,split_seed
+gsm8k,0.8001,1319,20261104
+math500,0.8673,500,20261104

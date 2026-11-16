@@ -1,0 +1,20 @@
+{
+  "grpo_seconds_per_step": 90,
+  "grpo_peak_gib": 21.0,
+  "grpo_reward_step1": 0.45,
+  "grpo_reward_step50": 0.58,
+  "grpo_kl_step50": 0.040,
+  "grpo_eval_before": 74.0,
+  "grpo_eval_after": 76.0,
+  "c3_difference": -1.0,
+  "awq_accuracy": 90.5,
+  "bf16_accuracy": 92.0,
+  "awq_peak_gib": 9.8,
+  "est_500_steps_hours": 12.5,
+  "auc_agreement_k2_gsm8k": 0.75,
+  "auc_agreement_k3_gsm8k": 0.79,
+  "auc_agreement_k4_gsm8k": 0.81,
+  "auc_agreement_k2_math500": 0.74,
+  "auc_agreement_k3_math500": 0.78,
+  "auc_agreement_k4_math500": 0.80
+}

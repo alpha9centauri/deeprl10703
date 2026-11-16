@@ -1,0 +1,28 @@
+# GPU generation and training stack. Needed ONLY to produce new generations or to
+# run GRPO: scripts/run_gen.py, run_samples.py, score_w1_logprobs.py, grpo_*.py,
+# awq_check.py. Every table and plot in this repo can be rebuilt without this file
+# from the saved outputs in results/ — see requirements.txt.
+#
+# Install on top of the analysis environment:
+#   conda activate deeprl10703
+#   pip install -r requirements.txt -r requirements-gpu.txt
+#
+# These will not install on a machine without a CUDA GPU (including Apple Silicon).
+#
+# vllm is pinned to 0.19.1 on purpose. The machine these runs were done on has
+# NVIDIA driver 530.30.02 (CUDA 12.1). vllm >= 0.20 requires torch >= 2.11, whose
+# wheels are CUDA 13 builds and need driver >= 580, so they cannot run there.
+# 0.19.1 is the newest release that still pins a CUDA 12 torch (2.10.0, with
+# nvidia-cuda-runtime-cu12 12.8.90), which driver 530 supports under CUDA 12.x
+# minor version compatibility. On a newer driver you can relax this pin, but the
+# generations may then differ slightly: vllm's batched greedy decoding is not
+# bit-for-bit reproducible across versions or batch compositions.
+
+vllm==0.19.1
+torch==2.10.0
+
+# GRPO feasibility test only (scripts/grpo_train.py, grpo_eval.py). The 50-step
+# run in grpo_logs/ was produced with these; no adapters were kept. Versions were
+# not recorded in the handoff package, hence floors rather than pins.
+trl>=0.12
+peft>=0.13

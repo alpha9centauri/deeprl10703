@@ -1,0 +1,22 @@
+{
+  "acc:small:gsm8k": 71.0,
+  "tok:small:gsm8k": 250,
+  "acc:small:math500": 53.0,
+  "tok:small:math500": 560,
+  "acc:big:gsm8k": 91.0,
+  "tok:big:gsm8k": 230,
+  "acc:big:math500": 74.0,
+  "tok:big:math500": 580,
+  "acc:h25:gsm8k": 90.0,
+  "acc:h50:gsm8k": 88.5,
+  "acc:h75:gsm8k": 84.0,
+  "acc:h25:math500": 72.0,
+  "acc:h50:math500": 69.0,
+  "acc:h75:math500": 63.0,
+  "ceil_acc:3.0:gsm8k": 95.5,
+  "ceil_acc:5.0:gsm8k": 95.5,
+  "ceil_acc:10.0:gsm8k": 95.5,
+  "ceil_acc:3.0:math500": 82.0,
+  "ceil_acc:5.0:math500": 82.0,
+  "ceil_acc:10.0:math500": 82.0
+}

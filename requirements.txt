@@ -1,24 +1,36 @@
-# Direct dependencies, pinned to the exact versions these results were produced
-# with. Everything else (numpy, pyarrow, the CUDA runtime wheels, ...) is resolved
-# transitively by pip from these.
+# CPU-only analysis dependencies: everything needed to rebuild every table and
+# plot in this repo from the saved generations in results/. No GPU, no model
+# weights. This is the only file you need to work on the analysis.
 #
-# vllm is pinned to 0.19.1 on purpose. The machine these runs were done on has
-# NVIDIA driver 530.30.02 (CUDA 12.1). vllm >= 0.20 requires torch >= 2.11, whose
-# wheels are CUDA 13 builds and need driver >= 580, so they cannot run there.
-# 0.19.1 is the newest release that still pins a CUDA 12 torch (2.10.0, with
-# nvidia-cuda-runtime-cu12 12.8.90), which driver 530 supports under CUDA 12.x
-# minor version compatibility. On a newer driver you can relax this pin, but the
-# generations may then differ slightly: vllm's batched greedy decoding is not
-# bit-for-bit reproducible across versions or batch compositions.
+# The GPU generation and training stack is in requirements-gpu.txt, and is needed
+# only to produce new generations (scripts/run_gen.py, run_samples.py,
+# score_w1_logprobs.py, grpo_*.py, awq_check.py).
 #
 # Install:
 #   conda create -y -n deeprl10703 python=3.10
 #   conda activate deeprl10703
 #   pip install -r requirements.txt
+#
+# transformers is here for the tokenizer only, used by scripts/features.py and
+# scripts/consistency_check_w2.py. Loading a tokenizer downloads ~10 MB, not the
+# 3 GB of model weights.
 
-vllm==0.19.1
-torch==2.10.0
-transformers==5.20.2
-datasets==5.1.0
-math-verify==0.9.0
 pandas==2.3.3
+numpy>=1.26
+scikit-learn>=1.3
+matplotlib>=3.7
+math-verify==0.9.0
+transformers==5.20.2
+
+# datasets is needed only by scripts/prepare_data.py, to rebuild data/*.jsonl from
+# the source datasets. The question sets are committed, so this is optional.
+datasets==5.1.0
+
+# Version provenance, so nobody has to guess later:
+#   pandas, math-verify, transformers and datasets are the exact versions the
+#   Week 1 baselines were produced with.
+#   numpy, scikit-learn and matplotlib carry floors rather than pins: the Week 2
+#   and Week 2b handoff package shipped no requirements file, so the versions
+#   behind those tables were never recorded. What validates a given combination
+#   is the reproduction check in the README ("Checking your environment"), which
+#   regenerates the shipped tables and diffs them.

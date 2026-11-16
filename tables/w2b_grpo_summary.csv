@@ -1,0 +1,2 @@
+setting_that_fit,oom_fallbacks_needed,seconds_per_step_hf,total_minutes_50_steps,peak_allocated_gib,peak_reserved_gib,reward_step1,reward_step10,reward_step25,reward_step50,kl_step1,kl_step10,kl_step25,kl_step50,eval_before_pct,eval_after_pct,week1_vllm_same_ids_pct,seconds_per_step_vllm_colocate,vllm_colocate_peak_reserved_gib,est_500_steps_hours_hf,est_500_steps_hours_vllm
+"4 prompts x 8 generations (micro-batch 4, grad accum 8)",0,31.64,26.4,9.26,11.33,0.71875,0.625,0.90625,0.8125,0.0,0.000343,0.0004,0.000441,68.0,69.0,71.5,13.44,16.52,4.39,1.87
