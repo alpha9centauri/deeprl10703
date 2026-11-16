@@ -1,0 +1,7 @@
+dataset,k,mean_agreement,mean_sample_tokens
+gsm8k,2,0.6964,594.9
+gsm8k,3,0.6983,892.2
+gsm8k,4,0.6973,1194.4
+math500,2,0.495,1170.4
+math500,3,0.492,1767.3
+math500,4,0.494,2365.1

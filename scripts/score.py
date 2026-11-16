@@ -1,15 +1,14 @@
-"""Score a saved raw run with math-verify.
+"""Score a saved raw run with math-verify. Reads results/raw/, writes results/scored/.
 
-Reads results/baselines/raw/, writes results/baselines/scored/. Raw outputs are
-never modified, so scoring can be rerun without touching the GPU. What is scored
-is `full_answer`, the model's own answer text.
+Raw outputs are never modified. What is scored is `full_answer`: the model's own
+text for a baseline run, and prefix + continuation for a handoff run.
 """
 import argparse
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import MAX_TOKENS, RAW, SCORED, read_jsonl, write_jsonl
+from common import RAW, SCORED, read_jsonl, write_jsonl
 
 from math_verify import parse, verify
 
@@ -56,8 +55,7 @@ def main():
     if notes:
         print(f"  scoring notes: {notes}")
     trunc = sum(1 for r in rows if r.get("finish_reason") == "length")
-    print(f"  hit the {MAX_TOKENS}-token cap: {trunc} "
-          f"({100.0*trunc/len(rows):.1f}%)")
+    print(f"  hit the 2048-token cap: {trunc} ({100.0*trunc/len(rows):.1f}%)")
 
 
 if __name__ == "__main__":

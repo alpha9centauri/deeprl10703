@@ -1,0 +1,16 @@
+{
+  "router_acc:1a:gsm8k": 91.0,
+  "router_cost:1a:gsm8k": 1120,
+  "router_acc:1b:gsm8k": 89.8,
+  "router_cost:1b:gsm8k": 1150,
+  "router_acc:2:gsm8k": 91.2,
+  "router_cost:2:gsm8k": 1100,
+  "router_acc:1a:math500": 75.5,
+  "router_cost:1a:math500": 2790,
+  "router_acc:1b:math500": 73.5,
+  "router_cost:1b:math500": 2300,
+  "router_acc:2:math500": 75.6,
+  "router_cost:2:math500": 2700,
+  "auc:gsm8k": 0.80,
+  "auc:math500": 0.78
+}

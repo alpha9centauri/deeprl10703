@@ -1,0 +1,7 @@
+dataset,score,auc_greedy_small_is_right,n
+gsm8k,agreement k=2,0.8666,1319
+gsm8k,agreement k=3,0.8957,1319
+gsm8k,agreement k=4,0.9093,1319
+math500,agreement k=2,0.8952,500
+math500,agreement k=3,0.9322,500
+math500,agreement k=4,0.9412,500

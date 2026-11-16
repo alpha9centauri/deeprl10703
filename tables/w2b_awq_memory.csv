@@ -1,0 +1,2 @@
+n,bf16_7b_accuracy_pct,awq_4bit_7b_accuracy_pct,gpu_memory_utilization,awq_peak_mib,awq_peak_gib,grpo_train_peak_gib_hf,grpo_train_peak_gib_vllm_colocate,card_total_gib,awq_plus_hf_training_gib
+200,90.5,92.5,0.4,13819,13.5,11.33,16.52,23.68,24.83

@@ -1,0 +1,11 @@
+dataset,c_b,router,param,accuracy,mean_cost,gap_vs_blind,gap_ci_low,gap_ci_high,gap_sd,beats_random_at_05,n,B,boot_seed
+gsm8k,5.0,Router 1a (boxed logprob -> big),25.0,83.93,717.8,3.07,1.95,4.15,0.563,True,1319,10000,20261116
+gsm8k,5.0,Router 1b (boxed logprob -> h25),30.0,83.78,760.0,2.3,0.82,3.69,0.732,True,1319,10000,20261116
+gsm8k,5.0,Router 1a (mean logprob -> big),25.0,83.17,687.3,2.76,1.67,3.88,0.562,True,1319,10000,20261116
+gsm8k,5.0,Router 1b (mean logprob -> h25),25.0,82.26,618.9,2.85,1.63,4.08,0.627,True,1319,10000,20261116
+gsm8k,5.0,Router 2 (supervised),0.206913808111479,84.0,712.9,3.22,2.02,4.44,0.619,True,1319,10000,20261116
+math500,5.0,Router 1a (boxed logprob -> big),15.0,61.4,1245.6,1.13,-0.66,2.86,0.899,False,500,10000,20261116
+math500,5.0,Router 1b (boxed logprob -> h25),65.0,71.8,2523.3,0.53,-2.91,3.74,1.724,False,500,10000,20261116
+math500,5.0,Router 1a (mean logprob -> big),30.0,64.8,1573.7,1.71,-0.45,3.87,1.106,False,500,10000,20261116
+math500,5.0,Router 1b (mean logprob -> h25),30.0,64.4,1389.1,2.9,0.57,5.22,1.185,True,500,10000,20261116
+math500,5.0,Router 2 (supervised),0.206913808111479,69.0,1754.6,4.35,1.81,6.87,1.297,True,500,10000,20261116

@@ -1,0 +1,55 @@
+quantity,predicted,actual,difference,note
+auc_boxed_strict_N25_k4_gsm8k,0.5,,,"score was constant, AUC undefined"
+auc_boxed_strict_N50_k4_gsm8k,0.51,,,"score was constant, AUC undefined"
+auc_boxed_strict_N100_k4_gsm8k,0.57,0.5066,-0.0634,
+auc_boxed_strict_N150_k4_gsm8k,0.66,0.5376,-0.1224,
+auc_boxed_strict_N200_k4_gsm8k,0.76,0.6097,-0.1503,
+auc_boxed_strict_N300_k4_gsm8k,0.88,0.8248,-0.0552,
+auc_last_number_N25_k4_gsm8k,0.62,0.4995,-0.1205,
+auc_last_number_N50_k4_gsm8k,0.7,0.4943,-0.2057,
+auc_last_number_N100_k4_gsm8k,0.79,0.5175,-0.2725,
+auc_last_number_N150_k4_gsm8k,0.84,0.5629,-0.2771,
+auc_last_number_N200_k4_gsm8k,0.87,0.6614,-0.2086,
+auc_last_number_N300_k4_gsm8k,0.9,0.836,-0.064,
+auc_pairwise_self_N25_k4_gsm8k,0.58,0.5104,-0.0696,
+auc_pairwise_self_N50_k4_gsm8k,0.66,0.5421,-0.1179,
+auc_pairwise_self_N100_k4_gsm8k,0.75,0.5397,-0.2103,
+auc_pairwise_self_N150_k4_gsm8k,0.8,0.5386,-0.2614,
+auc_pairwise_self_N200_k4_gsm8k,0.83,0.6473,-0.1827,
+auc_pairwise_self_N300_k4_gsm8k,0.86,0.7671,-0.0929,
+auc_prefix_overlap_N50_k4_gsm8k,0.65,0.5805,-0.0695,
+auc_prefix_overlap_N100_k4_gsm8k,0.7,0.6116,-0.0884,
+auc_prefix_overlap_N200_k4_gsm8k,0.75,0.6725,-0.0775,
+auc_boxed_strict_N50_k4_math500,0.5,,,"score was constant, AUC undefined"
+auc_boxed_strict_N100_k4_math500,0.52,,,"score was constant, AUC undefined"
+auc_boxed_strict_N200_k4_math500,0.58,0.5456,-0.0344,
+auc_boxed_strict_N300_k4_math500,0.65,0.6806,0.0306,
+auc_last_number_N50_k4_math500,0.62,0.4921,-0.1279,
+auc_last_number_N100_k4_math500,0.68,0.4993,-0.1807,
+auc_last_number_N200_k4_math500,0.75,0.542,-0.208,
+auc_last_number_N300_k4_math500,0.8,0.6364,-0.1636,
+auc_pairwise_self_N100_k4_math500,0.63,0.4864,-0.1436,
+auc_pairwise_self_N300_k4_math500,0.74,0.6628,-0.0772,
+auc_length_baseline_N50_k4_gsm8k,0.7,,,"score was constant, AUC undefined"
+auc_length_baseline_N100_k4_gsm8k,0.74,0.5066,-0.2334,
+auc_last_equals_number_N25_k4_gsm8k,0.55,,,"score was constant, AUC undefined"
+auc_last_equals_number_N50_k4_gsm8k,0.72,0.5015,-0.2185,
+auc_last_equals_number_N100_k4_gsm8k,0.82,0.5143,-0.3057,
+auc_last_equals_number_N150_k4_gsm8k,0.86,0.5625,-0.2975,
+auc_last_equals_number_N200_k4_gsm8k,0.88,0.6465,-0.2335,
+auc_last_equals_number_N300_k4_gsm8k,0.9,0.8225,-0.0775,
+auc_pairwise_self_equals_N25_k4_gsm8k,0.53,,,"score was constant, AUC undefined"
+auc_pairwise_self_equals_N50_k4_gsm8k,0.68,0.5119,-0.1681,
+auc_pairwise_self_equals_N100_k4_gsm8k,0.77,0.5958,-0.1742,
+auc_pairwise_self_equals_N150_k4_gsm8k,0.81,0.629,-0.181,
+auc_pairwise_self_equals_N200_k4_gsm8k,0.84,0.6644,-0.1756,
+auc_pairwise_self_equals_N300_k4_gsm8k,0.86,0.7423,-0.1177,
+auc_last_equals_number_N100_k4_math500,0.63,0.5075,-0.1225,
+auc_last_equals_number_N300_k4_math500,0.78,0.6255,-0.1545,
+best_cheap_auc_under_cost400_gsm8k,0.79,0.6386,-0.1514,
+best_cheap_point_gsm8k,,prefix_overlap N=200 k=2 AUC 0.6386 at cost 391,,
+best_cheap_point_math500,,prefix_overlap N=200 k=2 AUC 0.6375 at cost 399,,
+any_definition_reaches_auc085_under_cost400,0,0,0,
+more_shorter_beats_fewer_longer_at_equal_cost,1,0,-1,"k=4,N=50 beat k=2,N=100 in 2 of 10 comparisons (both cost ~200); all values near chance, so weak evidence"
+cheapest_point_beating_free_logprob_gsm8k,,last_number N=300 k=2 AUC 0.8014 at cost 519,,log-prob features reach 0.8001 at zero extra tokens
+cheapest_point_beating_free_logprob_math500,,boxed_strict N=full k=2 AUC 0.8952 at cost 1170,,log-prob features reach 0.8673 at zero extra tokens

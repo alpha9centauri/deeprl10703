@@ -1,0 +1,13 @@
+dataset,rescued_by,count,pct_of_small_wrong,n_small_wrong
+gsm8k,25% cut only,70,21.15,331
+gsm8k,50% cut only,12,3.63,331
+gsm8k,75% cut only,8,2.42,331
+gsm8k,more than one cut,150,45.32,331
+gsm8k,none of the cuts,91,27.49,331
+gsm8k,big alone got it right,249,75.23,331
+math500,25% cut only,35,15.49,226
+math500,50% cut only,6,2.65,226
+math500,75% cut only,4,1.77,226
+math500,more than one cut,81,35.84,226
+math500,none of the cuts,100,44.25,226
+math500,big alone got it right,125,55.31,226

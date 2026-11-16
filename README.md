@@ -1,27 +1,50 @@
-# deeprl10703 — Qwen2.5 maths baselines
+# handoff-rl — small-to-big model handoff on maths problems
 
-Measures how well two instruction-tuned Qwen2.5 models solve grade-school and
-competition maths problems on their own, under one fixed set of generation
-settings. Everything here is measurement: no training, no fine-tuning.
+Can a small model start a maths solution and hand it off to a bigger model to
+finish, saving compute without losing accuracy?
 
-The point of the repo is that the four numbers below are reproducible from the
-code and the saved outputs, and that they line up with the figures Qwen published
-for the same models, which is what tells us the prompt, the chat template and the
-scoring are set up correctly.
+The small model is [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct),
+the big one [`Qwen/Qwen2.5-7B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct),
+measured on GSM8K test (1319 questions) and MATH-500 (500 questions).
 
-## Models and datasets
+Everything in this repo is measurement and analysis. No GPU is needed to rebuild
+any table or plot here: every generation is saved under `results/`.
 
-| | |
-|---|---|
-| Small model | [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) |
-| Big model | [`Qwen/Qwen2.5-7B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) |
-| GSM8K | [`openai/gsm8k`](https://huggingface.co/datasets/openai/gsm8k), config `main`, split `test` — 1319 questions |
-| MATH-500 | [`HuggingFaceH4/MATH-500`](https://huggingface.co/datasets/HuggingFaceH4/MATH-500), split `test` — 500 questions |
+## The cost rule
 
-Each model is run alone on each dataset, so there are four runs:
-`small-gsm8k`, `small-math500`, `big-gsm8k`, `big-math500`.
+Everything is scored against one rule:
 
-## Results
+```
+cost = (small model tokens) x 1  +  (big model tokens) x c_b        c_b = 5 by default
+```
+
+`c_b = 5` is roughly the size ratio of the two models, and `c_b` is swept over
+3 / 5 / 10. **Every small token counts, including tokens that were generated and
+then thrown away.** If the small model writes a whole answer and the question is
+then sent to the big model anyway, the small answer is still paid for — it was
+already spent. That rule drives most of the results below.
+
+Two reference points per dataset, both at `c_b = 5`. "Big alone" never runs the
+small model, so it is the system any router has to beat:
+
+| Dataset | small alone | big alone |
+|---|---|---|
+| GSM8K | 74.91% at cost 311.4 | 91.74% at cost 1460.8 |
+| MATH-500 | 54.80% at cost 610.8 | 76.40% at cost 3119.6 |
+
+## Where the project stands
+
+Three phases have run, each pre-registered before any generation (`prereg/`):
+
+| Phase | What it did | Pre-registration |
+|---|---|---|
+| Week 1 | Each model alone on each dataset, four runs | `prereg/PREREG.md` |
+| Week 2 | Handoff at 25/50/75% cuts, the hindsight ceiling, log-prob routers | `prereg/PREREG_week2.md` |
+| Week 2b | Sample-agreement routers, fixed-budget readout, GRPO and AWQ feasibility | `prereg/PREREG_week2b.md` |
+| Week 3 | Whether agreement survives truncating the samples (it does not) | `prereg/PREREG_week3.md` |
+| Week 4 | Majority-vote, random-routing and bootstrap baselines for the RL proposal | none — see note under finding 10 |
+
+### Week 1 — the two models alone
 
 | Model | Dataset | Accuracy (%) | Mean generated tokens | n |
 |---|---|---|---|---|
@@ -30,9 +53,8 @@ Each model is run alone on each dataset, so there are four runs:
 | Qwen2.5-1.5B-Instruct | MATH-500 | 54.80 | 610.8 | 500 |
 | Qwen2.5-7B-Instruct | MATH-500 | 76.40 | 623.9 | 500 |
 
-Also in [`tables/baselines.csv`](tables/baselines.csv).
-
-## Reference check against Qwen's published numbers
+`tables/baselines.csv`. These line up with Qwen's published figures, which is what
+says the prompt, chat template and scoring are set up correctly:
 
 | Model | Dataset | Ours (%) | Published (%) | Published benchmark | Difference |
 |---|---|---|---|---|---|
@@ -41,20 +63,405 @@ Also in [`tables/baselines.csv`](tables/baselines.csv).
 | Qwen2.5-1.5B-Instruct | MATH-500 | 54.80 | 55.2 | MATH | −0.40 |
 | Qwen2.5-7B-Instruct | MATH-500 | 76.40 | 75.5 | MATH | +0.90 |
 
-Source for the published figures: the official Qwen2.5-LLM blog post,
-<https://qwenlm.github.io/blog/qwen2.5-llm/> (the same tables appear in the
-Qwen2.5 Technical Report, [arXiv:2412.15115](https://arxiv.org/abs/2412.15115)).
+Source: the Qwen2.5-LLM blog post, <https://qwenlm.github.io/blog/qwen2.5-llm/>
+(the same tables appear in the Qwen2.5 Technical Report,
+[arXiv:2412.15115](https://arxiv.org/abs/2412.15115)). `tables/reference_check.csv`.
 
-Worst difference is 1.71 points. Two caveats on reading this table:
+Two caveats on that table: Qwen's MATH column is the **full MATH** benchmark, and
+MATH-500 is a 500-problem subset of it, so the two are close but not the same
+measurement. And Qwen evaluated with their own harness and prompt, while this repo
+uses one fixed prompt and a 2048-token cap.
 
-- Qwen's MATH column is the **full MATH** benchmark. MATH-500 is a 500-problem
-  subset of it, so the two are close but not the same measurement, and a small
-  difference is expected rather than a problem.
-- Qwen evaluated with their own harness and prompt. This repo uses one fixed
-  prompt and a 2048-token cap, so small differences in either direction are
-  normal.
+### What Weeks 2 and 2b established
 
-Also in [`tables/reference_check.csv`](tables/reference_check.csv).
+Please do not re-derive these.
+
+**1. The big model copies the small model's mistakes.** Continuing from a cut-off
+small-model answer succeeds almost always if the small model's full answer was
+right (97–99%), and usually fails if it was wrong (27–64%, worse the longer the
+prefix). So the value is entirely in *knowing when the small model is wrong*.
+`tables/handoff.csv`.
+
+**2. The hindsight ceiling is far cheaper than the big model.** Picking the
+cheapest option that happens to be correct, per question, reaches 95.83% at cost
+545 on GSM8K and 83.80% at cost 1758 on MATH-500 — both above big-alone accuracy at
+a third to half the cost. It picks "small alone" for 75% of GSM8K questions. That is
+an oracle, not reachable, but it is the gap worth chasing. `tables/ceiling.csv`.
+
+**3. Log-prob confidence features are mediocre.** Seven features of the small
+model's own answer (mean and min token log-prob, log-prob inside the `\boxed{}`
+answer, length, whether a box exists, whether it hit the token cap, question
+length) predict "small answer is right" at AUC 0.8001 (GSM8K) / 0.8673 (MATH-500).
+Routers built on them never beat big alone on cost. `tables/w2_router2_auc.csv`.
+
+**4. Sample agreement is much better, and is the live result.** Draw k extra
+samples from the small model (temperature 0.7, top_p 0.95) and measure what
+fraction give an answer equivalent to its greedy answer:
+
+| Dataset | k | AUC for "greedy answer is right" | Mean agreement | Mean extra tokens |
+|---|---|---|---|---|
+| GSM8K | 2 | 0.8666 | 0.696 | 594.9 |
+| GSM8K | 3 | 0.8957 | 0.698 | 892.2 |
+| GSM8K | 4 | 0.9093 | 0.697 | 1194.4 |
+| MATH-500 | 2 | 0.8952 | 0.495 | 1170.4 |
+| MATH-500 | 3 | 0.9322 | 0.492 | 1767.3 |
+| MATH-500 | 4 | 0.9412 | 0.494 | 2365.1 |
+
+`tables/w2b_agreement_auc.csv`, `tables/w2b_agreement_stats.csv`.
+
+**5. But agreement is priced out of every tight budget.** The extra samples are
+charged in full, so a router using them starts at a floor cost before it routes
+anything: 906.3 (GSM8K k=2) up to 1505.8 (k=4), against a big-alone cost of 1460.8.
+At k=4 on GSM8K the floor exceeds even the 100% budget. Where the readout shows
+exactly 74.91 or 54.80, the router could only afford to keep every question — it
+degenerated into "small alone, plus wasted samples". `tables/w2b_budget_readout.csv`.
+
+**So the best signal found so far is the one that cannot currently be afforded.**
+
+**6. Truncating the samples destroys the signal — the cheap-agreement direction is
+closed.** Cutting each sample to its first N tokens and rescoring agreement under
+six definitions (the shipped boxed rule, last numeric literal, last number after an
+`=`, two model-free pairwise variants, and token 5-gram prefix overlap) leaves
+**nothing usable below the cost of the full samples**. On GSM8K the best point under
+extra cost 400 reaches AUC **0.6386**; the cheapest point that beats the 7 log-prob
+features is AUC 0.8014 at extra cost 519 — statistically the same as the **0.8001
+those features give for free**. On MATH-500 nothing beats the free log-prob
+baseline at any truncation at all.
+
+The mechanism is clean and is the real result: **AUC tracks the fraction of samples
+that have finished.** On GSM8K no sample finishes within 50 tokens and AUC is exactly
+chance; at N=300, 58.8% have finished and AUC reaches 0.8248. Agreement is not a
+property of partial reasoning that happens to be measurable early — it only exists
+once a sample has produced an answer, and a truncated sample pays tokens for
+almost nothing. Two incidental findings: `prefix_overlap` is the strongest cheap
+definition on both datasets, not the weakest as predicted, and the `=`-based
+extractor added by Amendment 1 did not beat the naive one. `tables/w3_trunc_agreement_auc.csv`,
+`plots/w3_trunc_auc_vs_cost_*.png`.
+
+**7. GRPO and AWQ are feasible but unproven.** A 50-step GRPO feasibility test ran
+at 31.6 s/step and 11.3 GiB peak, putting a 500-step run at about 4.4 hours. Eval
+accuracy moved 68 → 69 on 200 held-out questions, which at 50 steps means nothing
+either way. AWQ 4-bit 7B scored 92.5 on those ids at 13.5 GiB peak. No adapters
+were kept. `tables/w2b_grpo_summary.csv`, `tables/w2b_awq_memory.csv`,
+`grpo_logs/`.
+
+**8. Small-model self-consistency does not approach the big model.** Majority vote
+over the four recorded samples, clustered by answer equivalence, tops out at
+**80.29 at cost 1505.8** on GSM8K and **63.00 at cost 2975.9** on MATH-500 — that
+is **11.45 and 13.40 points below big alone** while costing the same or more
+(91.74 at 1460.8; 76.40 at 3119.6). Every vote point also loses to blind random
+routing at equal cost, by 4.35–8.89 points on GSM8K and 5.01–12.16 on MATH-500.
+Scaling the small model's own test-time compute is therefore not a substitute for
+calling the big model, which is the premise the routing work rests on. Two rows
+are identities rather than measurements and serve as checks: `vote@2` equals
+`vote@1` and `greedy+vote@1` equals small alone, because a two-way tie breaks to
+the earliest voter. `tables/w4_selfconsistency.csv`.
+
+**9. The Week 2 routers beat random routing, but not where they were operated.** A
+router that escalates a random p-fraction of questions, with no signal at all,
+traces a straight line between small alone and big alone. Measured against that
+line at equal cost, **not one Week 2 operating point wins**: they either cost more
+than big alone outright or fall below the line (Router 2 on GSM8K: 91.21 at 1445.6,
+versus 91.51 for coin-flipping). This is an artifact of the operating-point rule —
+"cheapest point within 1 point of big alone" — which drags every router into the
+corner where the random line has already arrived. Judged on the whole cross-fitted
+curve the picture reverses: on GSM8K all five routers beat the line significantly
+in the middle of the budget range, best **Router 2 at +3.22 points [+2.02, +4.44]**
+(84.00 at cost 712.9); on MATH-500 only Router 2 (**+4.35 [+1.81, +6.87]**) and
+Router 1b/mean-logprob (+2.90 [+0.57, +5.22]) clear it. The log-prob signal is real
+and worth about 3–4 points, but only at roughly half the big-alone budget. Those
+intervals resample the line's own endpoints, so they are paired intervals on the
+gap, not comparisons against a fixed number. `tables/w4_random_routing.csv`,
+`tables/w4_curve_vs_random.csv`, `tables/w4_curve_gap_ci.csv`,
+`tables/w4_router_vs_random.csv`.
+
+**10. The test sets are an order of magnitude too small for the differences being
+discussed.** A paired bootstrap (B=10000, seed 20261116) puts 95% intervals of
+**±1.5 to ±2.4 points on GSM8K and ±3.3 to ±4.4 on MATH-500** around every system.
+`big alone` versus `Router 2` on GSM8K is **+0.53 [−0.45, +1.52]** — not
+significant, so Router 2 genuinely matches big-alone accuracy rather than falling
+just short of it. On MATH-500 almost no router-versus-router or router-versus-big
+difference survives at all. A McNemar power calculation gives the size needed for
+80% power at a 1-point difference, and the requirement scales with how often the
+two systems *disagree*, so it has to be read per pair rather than in aggregate. For
+the comparisons that actually matter — systems that fail on largely the same
+questions — it is **2,559 questions for Router 2 versus big alone on GSM8K** (have
+1319) and **4,239 on MATH-500** (have 500); ceiling versus big alone needs 3,214
+and 5,809. Across all 171 pairs the median is 11,426 and 14,756, but that number is
+inflated by pairs of unrelated systems and is not the one to quote. So the shortfall
+is a factor of about 2 on GSM8K and 8–12 on MATH-500, not the order of magnitude the
+aggregate suggests. GSM8K's test split has only 1319 questions in it, so closing
+even the 2x gap means pooling the datasets or evaluating on held-out train
+questions. Separately, a single realization
+of random routing has an accuracy SD of up to 1.19 points, which is a floor on what
+any single-run comparison can mean. The practical consequence is that sub-2-point
+claims on these two test sets are not measurable, whatever the protocol.
+`tables/w4_bootstrap_ci.csv`, `tables/w4_bootstrap_pairs.csv`, `tables/w4_power.csv`.
+
+These three were run as descriptive controls for the RL proposal, not as hypothesis
+tests, and no pre-registration was written for them. Random routing and the
+bootstrap are analytic given the recorded data and have no free parameters to tune;
+self-consistency has no tuning either, though a prediction could fairly have been
+registered for it and was not. Finding 9's operating-point-versus-curve split was
+not anticipated and was found while reading the first output, so it should be
+treated as exploratory until it is re-tested on data these routers were not fitted
+against.
+
+One accounting note, since the numbers look inconsistent otherwise. Two cost rules
+coexist in this repo, both correct for their own protocol: `analyze.py` bills a
+handoff only for the small **prefix** actually generated, while `routers.py` bills
+the **full** small answer, because a router only decides once it has seen it. So
+`handoff 25%` on GSM8K is cost 1309.3 in `strategy_points.csv` and 1553.3 in the
+Week 2 router tables. `tables/w4_bootstrap_ci.csv` carries a `cost_accounting`
+column naming which rule priced each row.
+
+## Open work
+
+Truncation was the live question and is now answered, negatively (finding 6). The
+useful consequence is that **agreement is only worth its price at full length**, so
+any future attempt to afford it has to attack the *number* of samples or the
+*routing*, not the length of each sample. Two directions that remain open in that
+shape: spending samples only on questions a free signal already flags as doubtful,
+which makes the cost conditional rather than fixed; and asking whether the big
+model needs the small model's answer at all once it has been decided to call it.
+
+Smaller CPU-only directions, roughly in order of how much they would help:
+
+1. ~~**Confidence intervals and power.**~~ Done in Week 4, finding 10. The answer
+   was worse than expected: the intervals are ±1.5–4.4 points, and resolving a
+   1-point difference between two *similar* systems needs about 2.6k questions on
+   GSM8K and 4.2k on MATH-500 — 2x and 8x what exists. The remaining open question
+   is what to do about it: pool the two datasets, evaluate on held-out train
+   questions, or restrict claims to effects above about 3 points.
+2. **Cost-model sensitivity.** Everything assumes `c_b = 5` and that a router pays
+   for the full small answer. Sweep both and see which conclusions survive.
+3. **Feature ablation on the supervised router.** Which of the 7 log-prob features
+   carry the AUC, and what happens when agreement is added as an 8th.
+4. **Ceiling decomposition.** The oracle picks "small alone" for 75% of GSM8K. How
+   much of its advantage is reachable by any rule that only sees the small model's
+   own output?
+
+## Layout
+
+```
+data/                   the two question sets, with stable ids
+results/raw/            generations as produced, before scoring. small-* and big-*
+                        carry token ids; small-samples4-* holds the 4 sampled
+                        answers per question with per-sample token counts;
+                        small-w1-scored-* holds per-token log-probs
+results/scored/         every run scored: one row per question with `correct`.
+                        small-*/big-* are each model alone; handoff{25,50,75}-* are
+                        the big model continuing from a cut-off small answer, and
+                        carry prefix_text, small_tokens_before_cut and big_tokens;
+                        small-logprobs-* is a rerun used only to measure run noise;
+                        awq7b-eval200 is the AWQ check on 200 ids
+results/features/       the 7 log-prob features per question
+tables/                 every table produced so far
+plots/                  cost-vs-accuracy plots and the GRPO reward curve
+prereg/                 the three pre-registrations, each written before its phase
+                        ran, with the predictions scored afterwards
+grpo_logs/              training logs from the 50-step feasibility test, no adapters
+scripts/                all code, flat; CPU-only unless marked GPU below
+```
+
+`results/raw/*.jsonl` has one JSON object per question: the id, the gold answer, the
+exact prompt sent, the output text, the generated token count and ids, and vLLM's
+finish reason. The scored files add `correct` and `score_note`, and drop token ids
+to stay small. Raw generations are written before anything is scored, and rewritten
+every 256 questions, so an interrupted run keeps the work it had done.
+
+### Scripts
+
+CPU only, and these rebuild everything in `tables/` and `plots/`:
+
+| Script | Writes |
+|---|---|
+| `summarize_baselines.py` | `baselines.csv`, `reference_check.csv` |
+| `features.py` | `results/features/*.csv` (tokenizer only, no model weights) |
+| `analyze.py` | `joined_*.csv`, `baselines.csv`, `handoff.csv`, `ceiling.csv`, `strategy_points.csv`, `math500_by_level.csv`, `predictions_vs_actual.csv` |
+| `routers.py` | `w2_router_curves.csv`, `w2_operating_points.csv`, `w2_router2_auc.csv` |
+| `router3.py` | `w2b_router3_curves.csv`, `w2b_router3_operating_points.csv`, `w2b_agreement_auc.csv`, `w2b_agreement_stats.csv` |
+| `budget_readout.py` | `w2b_budget_readout.csv` |
+| `trunc_agreement.py` | `w3_trunc_agreement_auc.csv` (needs the tokenizer) |
+| `ceiling_breakdown.py` | `w2_ceiling_choice_counts.csv`, `w2_small_wrong_rescue.csv` |
+| `run_noise.py` | `w2_run_noise.csv` |
+| `consistency_check_w2.py` | `w2_logprob_alignment.csv` (tokenizer only) |
+| `week2_summary.py` | `w2_predictions_vs_actual.csv`, `w2_success.csv` |
+| `week2b_summary.py` | `w2b_grpo_summary.csv`, `w2b_awq_memory.csv`, `w2b_predictions_vs_actual.csv` |
+| `week3_summary.py` | `w3_predictions_vs_actual.csv` |
+| `selfconsistency.py` | `w4_selfconsistency.csv`, `w4_vote_percorrect.csv` |
+| `random_routing.py` | `w4_random_routing.csv`, `w4_router_vs_random.csv`, `w4_curve_vs_random.csv` |
+| `bootstrap_ci.py` | `w4_bootstrap_ci.csv`, `w4_bootstrap_pairs.csv`, `w4_power.csv`, `w4_curve_gap_ci.csv` |
+| `plots.py`, `plots_week2.py`, `plots_week2b.py`, `plots_week3.py`, `plot_grpo.py` | `plots/*.png` |
+| `common.py` | paths, model ids, generation settings, prompt construction, cutting |
+
+`analyze.py` and `summarize_baselines.py` both write `baselines.csv` and agree on
+it; only `summarize_baselines.py` also produces the reference check against Qwen's
+published numbers.
+
+GPU and model weights required — included to show exactly how the data was
+produced, and not needed to rebuild anything:
+
+`run_gen.py`, `run_samples.py`, `score_w1_logprobs.py`, `grpo_train.py`,
+`grpo_eval.py`, `grpo_data.py`, `awq_check.py`.
+
+`score.py` is CPU-only but scores a raw run, so it is listed with generation.
+
+## Setup
+
+The analysis environment is CPU-only and is all you need to rebuild every table:
+
+```bash
+conda create -y -n deeprl10703 python=3.10
+conda activate deeprl10703
+pip install -r requirements.txt
+```
+
+For the GPU generation and training scripts, add `requirements-gpu.txt` on top;
+read it first, because vLLM is pinned to 0.19.1 for a CUDA 12 vs CUDA 13 driver
+constraint. Those packages will not install on a machine without a CUDA GPU.
+
+Model weights are not in this repo. They download from Hugging Face on the first
+GPU run (about 3 GB for the 1.5B, about 15 GB for the 7B). To keep them out of your
+home directory:
+
+```bash
+export HF_HOME=/path/with/space/hf_cache
+```
+
+## Rebuilding the analysis
+
+Scripts resolve paths relative to the repo root, so they run in place from
+anywhere. They overwrite `tables/`, `results/features/` and `plots/`, all of which
+are committed — so `git diff` is the check, and `git checkout -- tables/` is the
+undo. No need to snapshot anything by hand.
+
+Order matters: `features.py` writes the features `routers.py` reads, `analyze.py`
+produces `strategy_points.csv`, `routers.py` produces the Week 2 curves, and
+`budget_readout.py` reads both plus `router3.py`'s curves. This is the whole chain,
+in a working order:
+
+```bash
+python scripts/summarize_baselines.py
+python scripts/features.py
+python scripts/analyze.py
+python scripts/routers.py
+python scripts/router3.py
+python scripts/budget_readout.py
+python scripts/ceiling_breakdown.py
+python scripts/run_noise.py
+python scripts/consistency_check_w2.py
+python scripts/week2_summary.py
+python scripts/week2b_summary.py
+python scripts/trunc_agreement.py
+python scripts/week3_summary.py
+python scripts/selfconsistency.py
+python scripts/random_routing.py
+python scripts/bootstrap_ci.py
+python scripts/plots.py && python scripts/plots_week2.py && python scripts/plots_week2b.py
+python scripts/plots_week3.py && python scripts/plot_grpo.py
+```
+
+`trunc_agreement.py` is the slowest step at roughly two minutes, because it runs
+math-verify over every (sample, greedy) pair at seven truncation lengths; the rest
+are seconds.
+
+Then confirm nothing moved. `tables/` should be completely unchanged; only the
+PNGs in `plots/` are expected to differ, because matplotlib output is not
+byte-reproducible:
+
+```bash
+git status --short tables/ results/features/
+```
+
+### Checking your environment
+
+In the environment `requirements.txt` describes, rebuilding the full chain
+reproduces **all 26 tables byte for byte**, and `results/features/*.csv` too.
+Verified on 2026-11-16 on macOS arm64, python 3.10.22, pandas 2.3.3, numpy 2.2.6,
+scikit-learn 1.7.2, math-verify 0.9.0. So a table that comes out different is your
+change, not a path or environment problem — with one exception, worth knowing before
+it costs you a day.
+
+**The one dependency that silently changes the numbers.** `math-verify` decides
+whether two answers are mathematically equal, and it works through
+`latex2sympy2_extended` → `antlr4` → `sympy`. Pinning `math-verify` does not pin
+those. On `antlr4-python3-runtime` **4.9.3**, ANTLR mis-parses some `\boxed{}`
+expressions that **4.13.2** handles, so about 21 of 5,276 sample-answer comparisons
+on GSM8K come out non-equivalent when they should match. The effect:
+
+| Table | Change under antlr4 4.9.3 |
+|---|---|
+| `w2b_agreement_auc.csv` | 0.0025 AUC (GSM8K k=4: 0.9093 → 0.9068) |
+| `w2b_agreement_stats.csv` | 0.004 mean agreement |
+| `w2b_budget_readout.csv` | 0.15 accuracy points |
+| `w2b_predictions_vs_actual.csv` | 0.0025 (it reports the agreement AUCs) |
+| `w2b_router3_curves.csv` | 20.8 mean cost |
+| `w2b_router3_operating_points.csv` | 0.23 accuracy points, 109.2 mean cost |
+
+`requirements.txt` now pins `antlr4-python3-runtime`, `latex2sympy2_extended` and
+`sympy` for this reason.
+
+**Why it fails quietly.** It only affects **answer-against-answer** equivalence — a
+sample's answer against the greedy answer, where both sides are free-form model
+text. Scoring an answer against the **gold** answer is unaffected: re-scoring every
+saved generation reproduces all four Week 1 accuracies with **zero** flips in 3,638
+answers. So the headline numbers look perfect while the agreement tables drift.
+
+**The trap.** `omegaconf` pins `antlr4-python3-runtime==4.9.*`, so any environment
+with omegaconf in it — Hydra projects, many RL setups — holds the version that
+produces wrong agreement numbers. Use the dedicated `deeprl10703` environment rather
+than installing these packages into an existing one.
+
+**What else does not matter.** Everything other than that stack is irrelevant to the
+committed numbers: the full chain also reproduces all 26 tables byte for byte on
+python 3.13 with pandas 3.0, numpy 2.4 and scikit-learn 1.8, once antlr4 is 4.13.2.
+Only `results/features/*.csv` moves there, by 2e-16 — floating-point last-bit noise.
+That is why the non-equivalence packages carry version floors rather than pins.
+
+**Reading a drift, if you get one.** 39 of the 42 Router 3 operating points keep
+identical accuracy even under the bad antlr4, and the largest accuracy change
+anywhere is 0.23 points, well inside the 1.60-point run-to-run noise already
+measured on MATH-500. The 109.2 cost change is not 109 units of error: the
+cross-fitted operating point picks a threshold by discrete argmin, so a handful of
+flipped pairs can tip which threshold wins and change the routing mix in one step,
+and that shift is then multiplied by `c_b = 10`.
+
+Plots are a separate matter: matplotlib PNG output is not byte-reproducible across
+versions, so regenerated plots always differ as files even when they are visually
+identical. Do not read a plot diff as a result changing.
+
+**The sklearn warnings are noise.** A full run prints around a thousand
+`RuntimeWarning: overflow / divide by zero / invalid value encountered in matmul`
+lines from `sklearn/utils/extmath.py`, raised inside the logistic solver's line
+search in `routers.py`, `router3.py` and `budget_readout.py`. They are not a data
+or fitting problem: the features are finite and already standardised inside
+`fit_models` (max |z| is 13.7), every fit converges in about 14 of its 2000 allowed
+iterations with no `ConvergenceWarning` and coefficients around 1, and the tables
+come out bit-identical. Silence them with `python -W ignore::RuntimeWarning` if they
+get in the way; do not "fix" them by changing the model, which would change the
+committed Router 2 numbers.
+
+The tables committed here are the ones produced in the environment the
+pre-registered predictions were scored against, and should stay the results of
+record.
+
+### Note on paths, if you are comparing against the handover package
+
+This repo was assembled from a Week 1 repo plus a Week 2/2b handover package that
+used a different layout. Reconciling them needed two changes worth knowing about:
+
+- Results moved from `results/baselines/{raw,scored}/` to `results/{raw,scored}/`,
+  which is what every analysis script expects. The Week 1 generations are the same
+  files — verified identical in content, ids, output text, token counts and
+  per-question `correct`.
+- Four scripts read the pre-registration JSONs and the GRPO logs from paths the
+  handover package had flattened, and failed or silently skipped on arrival.
+  `common.py` now exports `PREREG` and `GRPO_LOGS`, and `analyze.py`,
+  `week2_summary.py`, `week2b_summary.py` and `plot_grpo.py` use them. `analyze.py`
+  in particular guarded its read with `if pred_file.exists()`, so
+  `predictions_vs_actual.csv` was being skipped rather than rebuilt; it reproduces
+  identically now that the path resolves.
 
 ## Generation settings
 
@@ -63,19 +470,20 @@ Identical for every run:
 | Setting | Value |
 |---|---|
 | Engine | vLLM |
-| Decoding | greedy (`temperature=0`) |
+| Decoding | greedy (`temperature=0`), except the sampled runs |
+| Sampling (`small-samples4-*`) | `temperature=0.7`, `top_p=0.95`, seed 20261104 |
 | `max_tokens` | 2048 |
 | `max_model_len` | 4096 |
 | `gpu_memory_utilization` | 0.85 |
 | Chat template | each model's own, via `tokenizer.apply_chat_template(..., add_generation_prompt=True)` |
 
-The user message is the question, then a newline, then exactly this line:
+The user message is the question, a newline, then exactly:
 
 ```
 Please reason step by step, and put your final answer within \boxed{}.
 ```
 
-So the full prompt the small model sees for a GSM8K question is:
+So the full prompt for a GSM8K question is:
 
 ```
 <|im_start|>system
@@ -86,50 +494,38 @@ Please reason step by step, and put your final answer within \boxed{}.<|im_end|>
 <|im_start|>assistant
 ```
 
+Seeds, recorded up front: half split `20261104`, sampling `20261104`, GRPO train
+subset `20261104`, GRPO eval subset `20261105`.
+
 ### Scoring
 
 Answers are scored with [`math-verify`](https://pypi.org/project/math-verify/),
 which compares the final `\boxed{...}` answer against the gold answer and accepts
-mathematically equivalent forms (so `\frac{1}{2}` and `0.5` both count). An output
-with no parseable answer counts as wrong.
+mathematically equivalent forms, so `\frac{1}{2}` and `0.5` both count. An output
+with no parseable answer counts as wrong, and as disagreeing. The gold answer is the
+number after `####` for GSM8K, and the `answer` field for MATH-500.
 
-The gold answer is the number after `####` for GSM8K, and the `answer` field for
-MATH-500.
+### Cross-fitting
 
-## Setup
+Any threshold or model fitted to the data is cross-fitted on two halves: fitted on
+one half, applied to the other, and vice versa, so no question is ever judged by a
+rule that has seen it. The split seed is `20261104`. **Reuse it**, or new numbers
+will not be comparable with the tables here.
+
+## Reproducing the generations
+
+The question sets are committed, so this step is only needed to rebuild them:
 
 ```bash
-conda create -y -n deeprl10703 python=3.10
-conda activate deeprl10703
-pip install -r requirements.txt
+python scripts/prepare_data.py
 ```
 
-`requirements.txt` explains why vLLM is pinned to 0.19.1 — it is a CUDA 12 vs
-CUDA 13 driver constraint, and worth reading before you change it.
-
-Model weights are not in this repo. They are downloaded from Hugging Face on the
-first run (about 3 GB for the 1.5B, about 15 GB for the 7B). To keep them out of
-your home directory, set a cache location first:
+Each run generates first and scores second, so scoring can be redone without a GPU.
+`run_gen.py` refuses to start unless exactly one GPU is visible and
+`CUDA_VISIBLE_DEVICES` is `1`; change that guard if your machine differs.
 
 ```bash
-export HF_HOME=/path/with/space/hf_cache
-```
-
-## Reproducing the runs
-
-The question sets are committed in `data/`, so step 0 is only needed if you want
-to rebuild them from the source datasets:
-
-```bash
-python scripts/prepare_data.py          # writes data/gsm8k_test.jsonl and data/math500_test.jsonl
-```
-
-Each run generates first and scores second, so scoring can be redone without
-touching the GPU. `run_gen.py` refuses to start unless exactly one GPU is visible
-and `CUDA_VISIBLE_DEVICES` is `1`; change that guard if your machine differs.
-
-```bash
-# the four runs, one at a time (each loads a model, so do not run them in parallel)
+# the four Week 1 runs, one at a time (each loads a model; do not run in parallel)
 CUDA_VISIBLE_DEVICES=1 python scripts/run_gen.py --dataset gsm8k   --model small --run-name small-gsm8k
 CUDA_VISIBLE_DEVICES=1 python scripts/run_gen.py --dataset math500 --model small --run-name small-math500
 CUDA_VISIBLE_DEVICES=1 python scripts/run_gen.py --dataset gsm8k   --model big   --run-name big-gsm8k
@@ -137,15 +533,9 @@ CUDA_VISIBLE_DEVICES=1 python scripts/run_gen.py --dataset math500 --model big  
 
 # score each run
 python scripts/score.py --run small-gsm8k
-python scripts/score.py --run small-math500
-python scripts/score.py --run big-gsm8k
-python scripts/score.py --run big-math500
-
-# rebuild both tables
-python scripts/summarize_baselines.py
 ```
 
-A quick end-to-end check on 8 questions, which takes about two minutes:
+A quick end-to-end check on 8 questions, about two minutes:
 
 ```bash
 CUDA_VISIBLE_DEVICES=1 python scripts/run_gen.py --dataset gsm8k --model small \
@@ -157,38 +547,17 @@ Smoke outputs are gitignored.
 
 ### Rough runtimes
 
-On one RTX A5000 (24 GB): the 1.5B takes about 2 minutes on GSM8K and about 1.5
-minutes on MATH-500; the 7B takes about 6 minutes and 4 minutes. The 7B run
-includes a one-off ~15 GB weight download the first time.
-
-## What is in the repo
-
-```
-scripts/prepare_data.py          build data/*.jsonl from the source datasets
-scripts/common.py                paths, model ids, generation settings, prompt construction
-scripts/run_gen.py               run one model over one dataset, save raw generations
-scripts/score.py                 score a saved raw run with math-verify
-scripts/summarize_baselines.py   build tables/baselines.csv and tables/reference_check.csv
-
-data/                            the two question sets, with stable ids
-results/baselines/raw/           raw generations, saved before any scoring
-results/baselines/scored/        the same rows plus a correct/incorrect verdict
-tables/                          the two tables above
-```
-
-`results/baselines/raw/*.jsonl` has one JSON object per question: the id, the
-gold answer, the exact prompt sent, the model's output text, the generated token
-count and ids, and vLLM's finish reason. The scored files add `correct` and
-`score_note`, and drop the token ids to stay small.
-
-Raw generations are written before anything is scored, and rewritten after every
-chunk of 256 questions, so an interrupted run keeps the work it had already done.
+On one RTX A5000 (24 GB): the 1.5B takes about 2 minutes on GSM8K and 1.5 minutes on
+MATH-500; the 7B about 6 and 4 minutes. The 7B includes a one-off ~15 GB weight
+download the first time.
 
 ## A note on exact reproducibility
 
-Re-running the generation will reproduce these accuracies to within a few tenths
-of a point, but not the output text word for word. vLLM's batched greedy decoding
-is not bit-for-bit deterministic: which questions share a batch affects
-floating-point reduction order, which occasionally flips a near-tied token and
-sends the rest of that answer down a different path. The saved outputs in
-`results/` are the exact ones behind the numbers above.
+Re-running generation reproduces these accuracies to within a few tenths of a point,
+but not the output text word for word. vLLM's batched greedy decoding is not
+bit-for-bit deterministic: which questions share a batch affects floating-point
+reduction order, which occasionally flips a near-tied token and sends the rest of
+that answer down a different path. Two runs of the same model with the same settings
+differed by 1.60 points on MATH-500 and 0.08 on GSM8K
+(`tables/w2_run_noise.csv`). The saved outputs in `results/` are the exact ones
+behind every number here — work from them rather than regenerating.

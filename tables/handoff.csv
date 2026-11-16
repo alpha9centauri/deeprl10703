@@ -1,0 +1,7 @@
+dataset,cut_pct,accuracy,mean_small_tokens,mean_big_tokens,mean_total_cost_cb5,acc_when_small_full_right,n_small_full_right,acc_when_small_full_wrong,n_small_full_wrong,cut_rule_counts
+gsm8k,25,89.54,67.5,248.4,1309.3,97.98,988,64.35,331,"{""linebreak"": 1315, ""whitespace"": 4}"
+gsm8k,50,85.67,144.2,179.8,1042.9,98.28,988,48.04,331,"{""linebreak"": 1318, ""whitespace"": 1}"
+gsm8k,75,81.58,222.3,105.3,748.8,98.99,988,29.61,331,"{""linebreak"": 1319}"
+math500,25,74.2,133.3,510.5,2686.1,95.99,274,47.79,226,"{""linebreak"": 473, ""whitespace"": 27}"
+math500,50,70.8,275.9,382.9,2190.5,98.54,274,37.17,226,"{""linebreak"": 500}"
+math500,75,65.0,419.5,268.3,1760.9,96.72,274,26.55,226,"{""linebreak"": 500}"
