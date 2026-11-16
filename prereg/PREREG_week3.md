@@ -149,3 +149,55 @@ operating point is not really an agreement signal and should not be sold as one.
 I predict that length baseline reaches **AUC 0.70 at N=50 and 0.74 at N=100** on
 GSM8K, i.e. that it explains a substantial part of D2's cheap-end performance but
 not all of it.
+
+---
+
+## Amendment 1, before any AUC was computed
+
+While smoke-testing the extractors on three GSM8K samples — their **text
+structure only**, no agreement score and no AUC computed — the `last_number`
+definition turned out to be measuring something other than what it was meant to.
+The small model opens with an enumerated plan, so the last numeric literal in a
+short prefix is usually a **list marker**, not an intermediate result:
+
+| N | last numeric literal | what it came from |
+|---|---|---|
+| 25 | `1` | `1. Calculate the` |
+| 50 | `3` | `3. Calculate how many eggs` |
+| 100 | `1` | `Step 1: Calculate the total number` |
+
+D2 as pre-registered would therefore be depressed at small N by list numbering
+rather than by anything about reasoning agreement, which is not the question.
+
+`last_number` is **kept exactly as pre-registered** and still reported, because it
+was committed to and because it is the honest "naive extractor" baseline. Two
+variants are added:
+
+- **D2b `last_equals_number`** — the last number that directly follows an `=`
+  sign. In chain-of-thought arithmetic that is where a computed result appears, so
+  it targets the intermediate result D2 was aiming at. If no `=` has occurred yet
+  within N, the score is "no answer", counting as disagreement.
+- **D3b `pairwise_self_equals`** — `pairwise_self` using the same `=` extractor,
+  since otherwise it inherits the same list-marker problem.
+
+### Predictions for the amendment, committed before running
+
+GSM8K, k = 4:
+
+| N | D2b `last_equals_number` | D3b `pairwise_self_equals` |
+|---|---|---|
+| 25 | 0.55 | 0.53 |
+| 50 | 0.72 | 0.68 |
+| 100 | 0.82 | 0.77 |
+| 150 | 0.86 | 0.81 |
+| 200 | 0.88 | 0.84 |
+| 300 | 0.90 | 0.86 |
+
+MATH-500, k = 4: D2b 0.63 at N=100, 0.78 at N=300. MATH-500 answers are often
+non-numeric (expressions, intervals, surds), so I expect the `=` extractor to help
+less there than on GSM8K, and both number-based definitions to trail
+`boxed_strict` once N is large enough for boxes to appear.
+
+I predict **D2b beats D2 at every N from 50 to 200 on GSM8K**, and that this moves
+the best cheap point up but still **not to AUC 0.85 below extra cost 400** — the
+headline prediction is unchanged.

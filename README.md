@@ -41,6 +41,7 @@ Three phases have run, each pre-registered before any generation (`prereg/`):
 | Week 1 | Each model alone on each dataset, four runs | `prereg/PREREG.md` |
 | Week 2 | Handoff at 25/50/75% cuts, the hindsight ceiling, log-prob routers | `prereg/PREREG_week2.md` |
 | Week 2b | Sample-agreement routers, fixed-budget readout, GRPO and AWQ feasibility | `prereg/PREREG_week2b.md` |
+| Week 3 | Whether agreement survives truncating the samples (it does not) | `prereg/PREREG_week3.md` |
 
 ### Week 1 — the two models alone
 
@@ -116,7 +117,27 @@ degenerated into "small alone, plus wasted samples". `tables/w2b_budget_readout.
 
 **So the best signal found so far is the one that cannot currently be afforded.**
 
-**6. GRPO and AWQ are feasible but unproven.** A 50-step GRPO feasibility test ran
+**6. Truncating the samples destroys the signal — the cheap-agreement direction is
+closed.** Cutting each sample to its first N tokens and rescoring agreement under
+six definitions (the shipped boxed rule, last numeric literal, last number after an
+`=`, two model-free pairwise variants, and token 5-gram prefix overlap) leaves
+**nothing usable below the cost of the full samples**. On GSM8K the best point under
+extra cost 400 reaches AUC **0.6386**; the cheapest point that beats the 7 log-prob
+features is AUC 0.8014 at extra cost 519 — statistically the same as the **0.8001
+those features give for free**. On MATH-500 nothing beats the free log-prob
+baseline at any truncation at all.
+
+The mechanism is clean and is the real result: **AUC tracks the fraction of samples
+that have finished.** On GSM8K no sample finishes within 50 tokens and AUC is exactly
+chance; at N=300, 58.8% have finished and AUC reaches 0.8248. Agreement is not a
+property of partial reasoning that happens to be measurable early — it only exists
+once a sample has produced an answer, and a truncated sample pays tokens for
+almost nothing. Two incidental findings: `prefix_overlap` is the strongest cheap
+definition on both datasets, not the weakest as predicted, and the `=`-based
+extractor added by Amendment 1 did not beat the naive one. `tables/w3_trunc_agreement_auc.csv`,
+`plots/w3_trunc_auc_vs_cost_*.png`.
+
+**7. GRPO and AWQ are feasible but unproven.** A 50-step GRPO feasibility test ran
 at 31.6 s/step and 11.3 GiB peak, putting a 500-step run at about 4.4 hours. Eval
 accuracy moved 68 → 69 on 200 held-out questions, which at 50 steps means nothing
 either way. AWQ 4-bit 7B scored 92.5 on those ids at 13.5 GiB peak. No adapters
@@ -125,13 +146,13 @@ were kept. `tables/w2b_grpo_summary.csv`, `tables/w2b_awq_memory.csv`,
 
 ## Open work
 
-The live question is **whether the agreement signal can be made cheap**: does it
-still predict "the greedy answer is right" if the extra samples are truncated to
-their first N tokens? `results/raw/small-samples4-*.jsonl` holds all 4 samples per
-question as full text with per-sample token counts, which is what that work runs on.
-The wrinkle is that a sample truncated to 50 tokens has usually not reached its
-`\boxed{}` answer, so "agrees with the greedy answer" has to be redefined for a
-partial answer — picking and justifying that definition is the research content.
+Truncation was the live question and is now answered, negatively (finding 6). The
+useful consequence is that **agreement is only worth its price at full length**, so
+any future attempt to afford it has to attack the *number* of samples or the
+*routing*, not the length of each sample. Two directions that remain open in that
+shape: spending samples only on questions a free signal already flags as doubtful,
+which makes the cost conditional rather than fixed; and asking whether the big
+model needs the small model's answer at all once it has been decided to call it.
 
 Smaller CPU-only directions, roughly in order of how much they would help:
 
@@ -189,12 +210,14 @@ CPU only, and these rebuild everything in `tables/` and `plots/`:
 | `routers.py` | `w2_router_curves.csv`, `w2_operating_points.csv`, `w2_router2_auc.csv` |
 | `router3.py` | `w2b_router3_curves.csv`, `w2b_router3_operating_points.csv`, `w2b_agreement_auc.csv`, `w2b_agreement_stats.csv` |
 | `budget_readout.py` | `w2b_budget_readout.csv` |
+| `trunc_agreement.py` | `w3_trunc_agreement_auc.csv` (needs the tokenizer) |
 | `ceiling_breakdown.py` | `w2_ceiling_choice_counts.csv`, `w2_small_wrong_rescue.csv` |
 | `run_noise.py` | `w2_run_noise.csv` |
 | `consistency_check_w2.py` | `w2_logprob_alignment.csv` (tokenizer only) |
 | `week2_summary.py` | `w2_predictions_vs_actual.csv`, `w2_success.csv` |
 | `week2b_summary.py` | `w2b_grpo_summary.csv`, `w2b_awq_memory.csv`, `w2b_predictions_vs_actual.csv` |
-| `plots.py`, `plots_week2.py`, `plots_week2b.py`, `plot_grpo.py` | `plots/*.png` |
+| `week3_summary.py` | `w3_predictions_vs_actual.csv` |
+| `plots.py`, `plots_week2.py`, `plots_week2b.py`, `plots_week3.py`, `plot_grpo.py` | `plots/*.png` |
 | `common.py` | paths, model ids, generation settings, prompt construction, cutting |
 
 `analyze.py` and `summarize_baselines.py` both write `baselines.csv` and agree on
@@ -255,8 +278,15 @@ python scripts/run_noise.py
 python scripts/consistency_check_w2.py
 python scripts/week2_summary.py
 python scripts/week2b_summary.py
-python scripts/plots.py && python scripts/plots_week2.py && python scripts/plots_week2b.py && python scripts/plot_grpo.py
+python scripts/trunc_agreement.py
+python scripts/week3_summary.py
+python scripts/plots.py && python scripts/plots_week2.py && python scripts/plots_week2b.py
+python scripts/plots_week3.py && python scripts/plot_grpo.py
 ```
+
+`trunc_agreement.py` is the slowest step at roughly two minutes, because it runs
+math-verify over every (sample, greedy) pair at seven truncation lengths; the rest
+are seconds.
 
 Then confirm nothing moved. `tables/` should be completely unchanged; only the
 PNGs in `plots/` are expected to differ, because matplotlib output is not
