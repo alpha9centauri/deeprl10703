@@ -1,10 +1,14 @@
 """Live vLLM endpoints on Modal: the three model workers the gateway routes to.
 
-Deliberately separate from modal_gen.py. A served request is batched with whatever
-else happens to be in flight, and vllm's batched decoding is not bit-for-bit stable
-across batch compositions, so the same question can come back slightly different
-run to run. Numbers for the report come from modal_gen.py, which batches a fixed
-split in a fixed order. This path is for the gateway and the demo.
+Deliberately separate from modal_gen.py, and measured to be so. gsm8k-train-04730
+sent to this path and run through the batch path gives the same 103-token prompt,
+the same model, temperature 0, and the same correct answer (161) -- in 425
+completion tokens here against 443 there. A served request batches with whatever is
+in flight and vllm's decoding is not bit-for-bit stable across batch compositions,
+so a 4% cost difference on one question appears from nothing but how it was served.
+Numbers for the report come from modal_gen.py, which batches a fixed split in a
+fixed order. This path is for the gateway and the demo, and the two must never share
+a table.
 
 Both paths read their vllm version, model ids and decoding settings from common.py,
 so a demo cannot silently drift from the measurements.

@@ -606,12 +606,17 @@ log-prob of each generated token and does not change decoding, which stays greed
 
 `modal_serve.py` deploys the three models as live OpenAI-compatible endpoints, one
 container each. This is the path the decision-model gateway routes to; it is **not**
-the path report numbers come from. A served request is batched with whatever else is
-in flight, and vllm's batched decoding is not stable across batch compositions, so
-the same question can come back slightly different. Measurements come from
-`modal_gen.py`, which batches a fixed split in a fixed order. Both read their vllm
-pin, model ids and decoding settings from `common.py`, so the demo cannot drift from
-the measurements.
+the path report numbers come from, and the gap is measured rather than assumed.
+`gsm8k-train-04730` through both paths gives an identical 103-token prompt, the same
+model, temperature 0 and the same correct answer — in **425** completion tokens
+served against **443** batched. Nothing differs but how it was served: a served
+request batches with whatever is in flight, and vllm's decoding is not bit-for-bit
+stable across batch compositions. That is a 4% cost difference on one question, on
+the project's own cost axis, so the two paths must never share a table.
+
+Measurements come from `modal_gen.py`, which batches a fixed split in a fixed order.
+Both read their vllm pin, model ids and decoding settings from `common.py`, so the
+demo cannot drift further from the measurements than this.
 
 ```bash
 modal deploy scripts/modal_serve.py
@@ -630,8 +635,9 @@ Four things a caller has to get right, none of them enforceable server-side:
   fixed `INSTRUCTION`. The server applies the chat template; applying it in the
   caller too would apply it twice.
 - treat HTTP 503 as "no container warm yet", not as failure. Modal servers do not
-  queue requests the way functions queue inputs. A cold start is a weight load plus
-  a vllm engine init, measured at 109 s for the 1.5B.
+  queue requests the way functions queue inputs. Measured cold start for the 1.5B
+  with weights already cached: about 150 s of 503s before the first 200. The 7B
+  will be longer on its first boot, when it still has to pull ~15 GB.
 - record `usage.completion_tokens` from every response. Tokens are the cost axis;
   latency is not.
 

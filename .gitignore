@@ -27,3 +27,8 @@ tables_shipped/
 __pycache__/
 *.pyc
 *.tmp
+
+# credentials: Modal proxy-auth tokens and anything like them
+.env
+.env.*
+*.secret
