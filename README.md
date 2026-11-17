@@ -313,8 +313,9 @@ produced, and not needed to rebuild anything:
 `run_gen.py`, `run_samples.py`, `score_w1_logprobs.py`, `grpo_train.py`,
 `grpo_eval.py`, `grpo_data.py`, `awq_check.py`.
 
-`modal_gen.py` is the exception: it runs the same generation on Modal, so the
-machine you launch it from needs no GPU — only `requirements-modal.txt`.
+`modal_gen.py`, `modal_serve.py` and `serve_check.py` are the exceptions: the GPU
+work happens in Modal containers, so the machine you launch them from needs no GPU
+— only `requirements-modal.txt`.
 
 `score.py` is CPU-only but scores a raw run, so it is listed with generation.
 
@@ -600,6 +601,50 @@ selection decision belongs on `dev`, and `test` is read once per claim
 
 Add `--logprobs` for the runs whose outputs feed `features.py`; it saves the
 log-prob of each generated token and does not change decoding, which stays greedy.
+
+### Model workers for the gateway
+
+`modal_serve.py` deploys the three models as live OpenAI-compatible endpoints, one
+container each. This is the path the decision-model gateway routes to; it is **not**
+the path report numbers come from. A served request is batched with whatever else is
+in flight, and vllm's batched decoding is not stable across batch compositions, so
+the same question can come back slightly different. Measurements come from
+`modal_gen.py`, which batches a fixed split in a fixed order. Both read their vllm
+pin, model ids and decoding settings from `common.py`, so the demo cannot drift from
+the measurements.
+
+```bash
+modal deploy scripts/modal_serve.py
+```
+
+One URL per model, each requiring a Modal proxy-auth token, so the credits behind
+them are not public. `model` in the request body is the short key — `small`, `mid`
+or `big` — not the Hugging Face id; each server answers to its own key only.
+
+Four things a caller has to get right, none of them enforceable server-side:
+
+- send `temperature: 0` and `max_tokens: 2048` on every request. Serving takes
+  these per request, so omitting them silently gets vllm's defaults instead of this
+  project's. `modal_serve.REQUEST_DEFAULTS` is importable.
+- build the user message with `common.user_message(question)`, which appends the
+  fixed `INSTRUCTION`. The server applies the chat template; applying it in the
+  caller too would apply it twice.
+- treat HTTP 503 as "no container warm yet", not as failure. Modal servers do not
+  queue requests the way functions queue inputs. A cold start is a weight load plus
+  a vllm engine init, measured at 109 s for the 1.5B.
+- record `usage.completion_tokens` from every response. Tokens are the cost axis;
+  latency is not.
+
+`serve_check.py` is a standing check on all four, and a worked example for the
+gateway. It sends one question from a split, retries the cold-start 503, and scores
+the answer against the gold, so a worker returning fluent nonsense does not look
+healthy:
+
+```bash
+python scripts/serve_check.py --url https://...modal.direct --model small
+```
+
+It needs `MODAL_KEY` and `MODAL_SECRET` in the environment, from a proxy-auth token.
 
 ### Rough runtimes
 

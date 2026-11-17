@@ -17,6 +17,9 @@ adapters/
 # Smoke-test outputs: throwaway runs over a handful of questions, not results
 results/raw/smoke-*
 results/scored/smoke-*
+# modal_gen.py --limit N appends -firstN; those are smoke runs too
+results/raw/*-first*
+results/scored/*-first*
 
 # Snapshots taken to diff regenerated tables against the shipped ones
 tables_shipped/

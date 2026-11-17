@@ -34,6 +34,19 @@ MAX_TOKENS = 2048
 MAX_MODEL_LEN = 4096
 GPU_MEM_UTIL = 0.85
 
+# The Modal stack, shared by the batch path (modal_gen.py) and the serving path
+# (modal_serve.py). They must agree: a measurement and a demo that disagree on the
+# vllm version are two different systems wearing one name. Pinned to the version
+# Modal's own vllm example builds on their CUDA image; 0.34.0 is current on PyPI
+# but wants torch 2.14 and is unverified here.
+VLLM_VERSION = "0.21.0"
+TRANSFORMERS_VERSION = "5.8.1"
+# One GPU per model. Week 1 ran the 7B on a 24 GB A5000, so "A10" fits it too and
+# costs less per second; L40S is here for headroom and throughput, which over a
+# 4,500-question split may cost less in total. Compare billed seconds before
+# settling.
+MODAL_GPUS = {"small": "A10", "mid": "A10", "big": "L40S"}
+
 INSTRUCTION = "Please reason step by step, and put your final answer within \\boxed{}."
 
 # Cost model for the ceiling (PREREG step 8).

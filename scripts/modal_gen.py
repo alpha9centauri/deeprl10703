@@ -31,19 +31,21 @@ import modal
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
-from common import MODELS, SPLIT_DATASETS, SPLITS, RAW, read_jsonl, split_file
+from common import (
+    MODAL_GPUS,
+    MODELS,
+    RAW,
+    SPLIT_DATASETS,
+    SPLITS,
+    TRANSFORMERS_VERSION,
+    VLLM_VERSION,
+    read_jsonl,
+    split_file,
+)
 
-# Pinned to the version Modal's own vllm example uses, which is known to build on
-# this base image. 0.34.0 is current on PyPI but wants torch 2.14 and is unverified
-# here. Whatever this says, all three models must run the same one.
-VLLM_VERSION = "0.21.0"
-TRANSFORMERS_VERSION = "5.8.1"
-
-# One GPU per model. The Week 1 runs put the 7B on a 24 GB A5000, so "A10" (also
-# 24 GB) fits it too and is cheaper per second; L40S is here for the headroom and
-# the throughput, which on a 4,500-question split may well cost less in total. If
-# credits get tight, try "A10" for big and compare the billed seconds.
-GPUS = {"small": "A10", "mid": "A10", "big": "L40S"}
+# The vllm pin, the model ids and the GPU each model gets all live in common.py,
+# shared with modal_serve.py so the demo cannot drift from the measurements.
+GPUS = MODAL_GPUS
 
 CHUNK = 256
 TIMEOUT = 4 * 60 * 60          # max allowed is 24 h; a split should take well under 1
