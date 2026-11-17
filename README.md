@@ -609,10 +609,23 @@ container each. This is the path the decision-model gateway routes to; it is **n
 the path report numbers come from, and the gap is measured rather than assumed.
 `gsm8k-train-04730` through both paths gives an identical 103-token prompt, the same
 model, temperature 0 and the same correct answer — in **425** completion tokens
-served against **443** batched. Nothing differs but how it was served: a served
-request batches with whatever is in flight, and vllm's decoding is not bit-for-bit
-stable across batch compositions. That is a 4% cost difference on one question, on
-the project's own cost axis, so the two paths must never share a table.
+served against **443** batched. The difference is real, and it is on the project's
+own cost axis. Its *cause* is not established: both runs predate the
+`--generation-config vllm` fix noted below, and offline `LLM()` and `vllm serve` may
+apply a model's own sampling defaults differently, so batch composition is only one
+candidate among several. Both numbers need re-measuring now that the sampling path
+is pinned. Until then it is a reason to keep served and batched figures in separate
+tables, not a measurement of batching.
+
+**The sampling defaults are the trap underneath that.** Qwen2.5-Instruct ships a
+`generation_config.json` with `do_sample`, temperature 0.7, top_p 0.8, top_k 20 and
+a `repetition_penalty` of 1.1 for the 1.5B and 1.05 for the 3B and 7B. Current vLLM
+reads that file by default. Asking for `temperature: 0` overrides the temperature
+but **not** the repetition penalty, which reweights the logits and therefore changes
+which token is argmax — so "greedy" decoding silently stops being greedy, by a
+different amount per model. Both Modal paths now pass `generation_config=vllm` to
+ignore the file, matching what `gateway_workers.py` already did locally. Any run
+produced before that is on a different sampling path.
 
 Measurements come from `modal_gen.py`, which batches a fixed split in a fixed order.
 Both read their vllm pin, model ids and decoding settings from `common.py`, so the
@@ -634,6 +647,13 @@ Four things a caller has to get right, none of them enforceable server-side:
 - build the user message with `common.user_message(question)`, which appends the
   fixed `INSTRUCTION`. The server applies the chat template; applying it in the
   caller too would apply it twice.
+- keep the workers warm for the length of a routing run. `min_containers` is 0, so
+  an idle worker scales down after `scaledown_window` (5 min) and the next request
+  to it pays a full cold start — measured at 150 s, 194 s and 256 s for the 1.5B, 3B
+  and 7B. A router that returns to a worker after a gap would pay that repeatedly,
+  which is worse than the ~110 s a local reload costs. Serving only beats loading
+  in-process if all three stay resident, and three resident GPUs bill while idle.
+  That is the trade to make deliberately, per run, not by default.
 - treat HTTP 503 as "no container warm yet", not as failure. Modal servers do not
   queue requests the way functions queue inputs. Measured cold start for the 1.5B
   with weights already cached: about 150 s of 503s before the first 200. The 7B

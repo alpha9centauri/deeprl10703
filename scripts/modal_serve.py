@@ -3,9 +3,10 @@
 Deliberately separate from modal_gen.py, and measured to be so. gsm8k-train-04730
 sent to this path and run through the batch path gives the same 103-token prompt,
 the same model, temperature 0, and the same correct answer (161) -- in 425
-completion tokens here against 443 there. A served request batches with whatever is
-in flight and vllm's decoding is not bit-for-bit stable across batch compositions,
-so a 4% cost difference on one question appears from nothing but how it was served.
+completion tokens here against 443 there. The cause is not established: both
+predate the --generation-config fix below, and offline LLM() and vllm serve may
+apply a model's sampling defaults differently, so batch composition is one candidate
+among several. Both want re-measuring now that the sampling path is pinned.
 Numbers for the report come from modal_gen.py, which batches a fixed split in a
 fixed order. This path is for the gateway and the demo, and the two must never share
 a table.
@@ -117,6 +118,9 @@ def serve(model_key):
         "--served-model-name", model_key,
         "--max-model-len", str(MAX_MODEL_LEN),
         "--gpu-memory-utilization", str(GPU_MEM_UTIL),
+        # see modal_gen.py: without this the model's own sampling defaults apply,
+        # and its repetition_penalty survives temperature 0
+        "--generation-config", "vllm",
         "--host", "0.0.0.0", "--port", str(PORT),
     ])
 

@@ -94,8 +94,14 @@ def generate(model_key, rows, run_name, dataset, split, logprobs):
     tok = AutoTokenizer.from_pretrained(model_id)
     prompts = [chat_prefix(tok, r["question"]) for r in rows]
 
+    # generation_config="vllm" ignores the model's own generation_config.json.
+    # Qwen2.5-Instruct ships do_sample with temperature 0.7, top_p 0.8, top_k 20 and
+    # a repetition_penalty of 1.1 (1.5B) or 1.05 (3B, 7B). temperature=0 below
+    # overrides the temperature but NOT the repetition penalty, which reweights the
+    # logits and so changes which token is argmax -- greedy decoding stops being
+    # greedy. gateway_workers.py passes the same, so all Week 5 paths agree.
     llm = LLM(model=model_id, max_model_len=MAX_MODEL_LEN,
-              gpu_memory_utilization=GPU_MEM_UTIL)
+              gpu_memory_utilization=GPU_MEM_UTIL, generation_config="vllm")
     sp = SamplingParams(temperature=TEMPERATURE, max_tokens=MAX_TOKENS,
                         logprobs=0 if logprobs else None)
 
