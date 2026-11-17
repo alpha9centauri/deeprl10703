@@ -43,6 +43,7 @@ Three phases have run, each pre-registered before any generation (`prereg/`):
 | Week 2b | Sample-agreement routers, fixed-budget readout, GRPO and AWQ feasibility | `prereg/PREREG_week2b.md` |
 | Week 3 | Whether agreement survives truncating the samples (it does not) | `prereg/PREREG_week3.md` |
 | Week 4 | Majority-vote, random-routing and bootstrap baselines for the RL proposal | none — see note under finding 10 |
+| Week 5 | A train/dev/test protocol, sized from the Week 4 power analysis | `prereg/PROTOCOL.md` |
 
 ### Week 1 — the two models alone
 
@@ -230,9 +231,10 @@ Smaller CPU-only directions, roughly in order of how much they would help:
 1. ~~**Confidence intervals and power.**~~ Done in Week 4, finding 10. The answer
    was worse than expected: the intervals are ±1.5–4.4 points, and resolving a
    1-point difference between two *similar* systems needs about 2.6k questions on
-   GSM8K and 4.2k on MATH-500 — 2x and 8x what exists. The remaining open question
-   is what to do about it: pool the two datasets, evaluate on held-out train
-   questions, or restrict claims to effects above about 3 points.
+   GSM8K and 4.2k on MATH-500 — 2x and 8x what the original sets hold. Addressed in
+   Week 5 by `prereg/PROTOCOL.md`, which sizes a 3,473-question GSM8K test split and
+   a 4,500-question MATH one from the unused train pools. Those splits exist but no
+   model has been run on them yet, so this is unblocked rather than done.
 2. **Cost-model sensitivity.** Everything assumes `c_b = 5` and that a router pays
    for the full small answer. Sweep both and see which conclusions survive.
 3. **Feature ablation on the supervised router.** Which of the 7 log-prob features
@@ -244,7 +246,10 @@ Smaller CPU-only directions, roughly in order of how much they would help:
 ## Layout
 
 ```
-data/                   the two question sets, with stable ids
+data/                   the two original question sets, with stable ids; frozen
+data/splits/            the train/dev/test protocol (see prereg/PROTOCOL.md),
+                        built by make_splits.py with every id recorded in
+                        manifest.json. No model has been run on these yet
 results/raw/            generations as produced, before scoring. small-* and big-*
                         carry token ids; small-samples4-* holds the 4 sampled
                         answers per question with per-sample token counts;
@@ -259,7 +264,8 @@ results/features/       the 7 log-prob features per question
 tables/                 every table produced so far
 plots/                  cost-vs-accuracy plots and the GRPO reward curve
 prereg/                 the three pre-registrations, each written before its phase
-                        ran, with the predictions scored afterwards
+                        ran, with the predictions scored afterwards, plus
+                        PROTOCOL.md: the split rules every later week follows
 grpo_logs/              training logs from the 50-step feasibility test, no adapters
 scripts/                all code, flat; CPU-only unless marked GPU below
 ```
@@ -289,6 +295,7 @@ CPU only, and these rebuild everything in `tables/` and `plots/`:
 | `week2_summary.py` | `w2_predictions_vs_actual.csv`, `w2_success.csv` |
 | `week2b_summary.py` | `w2b_grpo_summary.csv`, `w2b_awq_memory.csv`, `w2b_predictions_vs_actual.csv` |
 | `week3_summary.py` | `w3_predictions_vs_actual.csv` |
+| `make_splits.py` | `data/splits/*.jsonl`, `data/splits/manifest.json` |
 | `selfconsistency.py` | `w4_selfconsistency.csv`, `w4_vote_percorrect.csv` |
 | `random_routing.py` | `w4_random_routing.csv`, `w4_router_vs_random.csv`, `w4_curve_vs_random.csv` |
 | `bootstrap_ci.py` | `w4_bootstrap_ci.csv`, `w4_bootstrap_pairs.csv`, `w4_power.csv`, `w4_curve_gap_ci.csv` |
