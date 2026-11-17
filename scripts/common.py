@@ -1,7 +1,7 @@
 """Shared pieces for handoff-rl: paths, prompt construction, cutting, scoring.
 
-Every generation run in this project uses the settings fixed here, so a run cannot
-silently differ from the pre-registration.
+Historical two-worker runs use the settings fixed here. The gateway experiment
+records its own limits and three-worker roster in each run's manifest.
 """
 import json
 import os

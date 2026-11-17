@@ -1,0 +1,4 @@
+# Install after the repository's existing analysis and GPU requirements.
+# Mock GPU validation uses only the Python standard library.
+laya==0.4.35
+nvidia-ml-py>=12
