@@ -20,7 +20,13 @@ PREREG = ROOT / "prereg"
 GRPO_LOGS = ROOT / "grpo_logs"
 
 SMALL_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
+MID_MODEL = "Qwen/Qwen2.5-3B-Instruct"
 BIG_MODEL = "Qwen/Qwen2.5-7B-Instruct"
+
+# Week 5 on: three models, so a router has somewhere to route. SMALL_MODEL and
+# BIG_MODEL stay named because the Week 1-4 scripts and every frozen table use
+# them. MID_MODEL is new and has no Week 1-4 results.
+MODELS = {"small": SMALL_MODEL, "mid": MID_MODEL, "big": BIG_MODEL}
 
 # Generation settings, used everywhere (PREREG step 5).
 TEMPERATURE = 0.0
@@ -37,6 +43,20 @@ C_BIG_SWEEP = (3.0, 5.0, 10.0)
 
 CUTS = (25, 50, 75)
 DATASETS = ("gsm8k", "math500")
+
+# The Week 5 splits. The Week 1-4 files in data/ are the frozen reference sets and
+# are not listed here, so a split name can never silently resolve to one.
+SPLITS = ("train", "dev", "test")
+SPLIT_DATASETS = ("gsm8k", "math")
+
+
+def split_file(dataset, split):
+    """Path to a Week 5 split, checked against prereg/PROTOCOL.md's names."""
+    if dataset not in SPLIT_DATASETS:
+        raise ValueError(f"dataset must be one of {SPLIT_DATASETS}, got {dataset!r}")
+    if split not in SPLITS:
+        raise ValueError(f"split must be one of {SPLITS}, got {split!r}")
+    return DATA / "splits" / f"{dataset}_{split}.jsonl"
 
 
 def user_message(question: str) -> str:

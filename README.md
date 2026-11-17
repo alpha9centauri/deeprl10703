@@ -272,7 +272,8 @@ scripts/                all code, flat; CPU-only unless marked GPU below
 
 `results/raw/*.jsonl` has one JSON object per question: the id, the gold answer, the
 exact prompt sent, the output text, the generated token count and ids, and vLLM's
-finish reason. The scored files add `correct` and `score_note`, and drop token ids
+finish reason. Runs produced on Modal (`modal_gen.py`) add `split`, `vllm_version`
+and `gpu`, so a table can be checked for mixing two generation stacks. The scored files add `correct` and `score_note`, and drop token ids
 to stay small. Raw generations are written before anything is scored, and rewritten
 every 256 questions, so an interrupted run keeps the work it had done.
 
@@ -300,7 +301,7 @@ CPU only, and these rebuild everything in `tables/` and `plots/`:
 | `random_routing.py` | `w4_random_routing.csv`, `w4_router_vs_random.csv`, `w4_curve_vs_random.csv` |
 | `bootstrap_ci.py` | `w4_bootstrap_ci.csv`, `w4_bootstrap_pairs.csv`, `w4_power.csv`, `w4_curve_gap_ci.csv` |
 | `plots.py`, `plots_week2.py`, `plots_week2b.py`, `plots_week3.py`, `plot_grpo.py` | `plots/*.png` |
-| `common.py` | paths, model ids, generation settings, prompt construction, cutting |
+| `common.py` | paths, model ids, generation settings, prompt construction, cutting, split paths |
 
 `analyze.py` and `summarize_baselines.py` both write `baselines.csv` and agree on
 it; only `summarize_baselines.py` also produces the reference check against Qwen's
@@ -311,6 +312,9 @@ produced, and not needed to rebuild anything:
 
 `run_gen.py`, `run_samples.py`, `score_w1_logprobs.py`, `grpo_train.py`,
 `grpo_eval.py`, `grpo_data.py`, `awq_check.py`.
+
+`modal_gen.py` is the exception: it runs the same generation on Modal, so the
+machine you launch it from needs no GPU — only `requirements-modal.txt`.
 
 `score.py` is CPU-only but scores a raw run, so it is listed with generation.
 
@@ -323,6 +327,10 @@ conda create -y -n deeprl10703 python=3.10
 conda activate deeprl10703
 pip install -r requirements.txt
 ```
+
+To run generation on Modal instead of a local GPU, add `requirements-modal.txt`
+instead of the GPU stack; the vLLM version the containers use is pinned inside
+`scripts/modal_gen.py`, and nothing GPU-related installs locally.
 
 For the GPU generation and training scripts, add `requirements-gpu.txt` on top;
 read it first, because vLLM is pinned to 0.19.1 for a CUDA 12 vs CUDA 13 driver
@@ -551,6 +559,47 @@ python scripts/score.py --run smoke-small-gsm8k
 ```
 
 Smoke outputs are gitignored.
+
+### Generation on Modal
+
+`modal_gen.py` runs the same greedy generation in Modal containers, one model per
+container with a whole GPU each, so there is no `gpu_memory_utilization` to split
+and no local GPU needed. It writes to a Modal volume; bring the file down and score
+it exactly as a local run.
+
+These generations are **not** comparable to the Week 1-4 numbers. Those came from
+vLLM 0.19.1 on the lab box, which driver 530 requires; Modal has current drivers,
+so the pin is dropped and batched greedy decoding is not bit-for-bit stable across
+versions. Every row records `vllm_version` and `gpu` so a mixed table is detectable.
+
+```bash
+modal run scripts/modal_gen.py --model small --dataset gsm8k --split dev
+```
+
+Then down and scored:
+
+```bash
+modal volume get handoff-rl-results small-gsm8k-dev.jsonl results/raw/
+```
+
+```bash
+python scripts/score.py --run small-gsm8k-dev
+```
+
+`--limit 8` first, as a two-minute end-to-end check that costs almost nothing:
+
+```bash
+modal run scripts/modal_gen.py --model small --dataset gsm8k --split dev --limit 8
+```
+
+Three models (`small`, `mid`, `big`) over two datasets (`gsm8k`, `math`) and three
+splits (`train`, `dev`, `test`) is eighteen runs. Do `dev` before `test`: every
+selection decision belongs on `dev`, and `test` is read once per claim
+(`prereg/PROTOCOL.md`). `modal_gen.py` refuses to overwrite a run already in
+`results/raw/`, so a repeat needs `--run-name`.
+
+Add `--logprobs` for the runs whose outputs feed `features.py`; it saves the
+log-prob of each generated token and does not change decoding, which stays greedy.
 
 ### Rough runtimes
 
