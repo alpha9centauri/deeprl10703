@@ -7,6 +7,10 @@ The small model is [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qw
 the big one [`Qwen/Qwen2.5-7B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct),
 measured on GSM8K test (1319 questions) and MATH-500 (500 questions).
 
+The new [gateway baseline for experiment (2)](#gateway-baseline-experiment-2)
+adds a separate controller and a 3B middle worker. The historical results below
+remain the original two-worker measurements.
+
 Everything in this repo is measurement and analysis. No GPU is needed to rebuild
 any table or plot here: every generation is saved under `results/`.
 
@@ -472,7 +476,7 @@ used a different layout. Reconciling them needed two changes worth knowing about
 
 ## Generation settings
 
-Identical for every run:
+The historical reference runs use these settings:
 
 | Setting | Value |
 |---|---|
@@ -568,3 +572,135 @@ that answer down a different path. Two runs of the same model with the same sett
 differed by 1.60 points on MATH-500 and 0.08 on GSM8K
 (`tables/w2_run_noise.csv`). The saved outputs in `results/` are the exact ones
 behind every number here — work from them rather than regenerating.
+
+## Gateway baseline: experiment (2)
+
+`scripts/run_gateway.py` implements the inference-only gateway in
+[`prereg/PLAN_gateway_midway.md`](prereg/PLAN_gateway_midway.md). The frozen
+workers are Qwen2.5-1.5B, 3B, and 7B Instruct. The real backend uses
+[Laya-multilingual](https://huggingface.co/convaiinnovations/laya-multilingual)
+on CPU for typed worker choices and vLLM for worker generation. It keeps one
+worker process resident on the selected GPU and releases that process and its
+engine children before loading another worker. A stay reuses the resident engine.
+
+The shared scheduler supports these conditions:
+
+| Condition | Arguments |
+|---|---|
+| Gateway 3 | defaults: `--mode checkpoint --workers small medium large` |
+| Gateway 2 | `--workers small large` |
+| Initial-only gateway | `--mode initial` |
+| Fixed small / medium / large | `--mode fixed --fixed-worker small` (or `medium`, `large`) |
+| Matched restricted gateway | `--workers small large --initial-worker small --upward-only` |
+
+Defaults are a 256-token checkpoint, 2,048 total emitted tokens, a 4,096-token
+worker context, and a 2,048-unit budget with weights 1/2/5. Each segment is capped
+by all four limits. A partial final segment terminates the episode. For example,
+fixed large can emit at most 409 tokens for 2,045 units at the default budget.
+EOS terminates generation. A boxed expression alone does not. Invalid controller
+choices and inference/context failures use the current legal worker, or the
+cheapest legal worker at the start. Initial-only routing never changes workers.
+
+Only the question, committed prefix, legal choices, current worker, token counts,
+remaining budget and cost weights enter the controller. Labels and difficulty
+metadata stay outside its requests. Same-worker continuation preserves token IDs.
+Switches tokenize the exact accumulated text for the target worker. If a decoding
+boundary rewrites committed text, the scheduler records a failed trajectory.
+It also rejects other token/text mismatches.
+
+### Check the scheduler without CUDA or model downloads
+
+The mock backend uses a synthetic 24 GiB GPU capacity, worker-specific token IDs,
+and deterministic text that depends on the actual mixed prefix. Its scripted
+controller cycles through all six directed switches if the limits permit.
+These are scheduler checks: mock characters, memory estimates and host timings
+do not measure Qwen quality, actual VRAM requirements, or GPU latency. Accuracy
+scoring of mock runs is disabled. Only Python 3.10+ and its standard library are
+needed:
+
+```bash
+python -m unittest discover -s tests -p 'test_gateway.py' -v
+
+python scripts/run_gateway.py --backend mock \
+    --input data/splits/gsm8k_train.jsonl --limit 12 \
+    --output-dir runs/gateway/mock-gsm8k
+
+# A short exercise of all six directed handoffs.
+python scripts/run_gateway.py --backend mock \
+    --input data/splits/math_train.jsonl --limit 12 \
+    --chunk-tokens 32 --max-tokens 224 --mock-eos-after 224 \
+    --output-dir runs/gateway/mock-switches
+```
+
+Use `--mock-route-sequence small,large` for the two-worker mock condition.
+`--mock-fail-worker large`, a smaller `--mock-gpu-mib`, or an invalid label in
+`--mock-route-sequence` exercise worker failures, OOM handling and router fallback.
+These options affect only mock execution.
+
+### Run real models on the GPU host
+
+Install the existing analysis and GPU requirements plus `requirements-gateway.txt`
+in the GPU environment. Mock checks do not establish whether real model inference
+works. Start with the train integration sample and batch size one. Check that each
+worker fits. Before the dev matrix, compare chunked and uninterrupted fixed-worker
+outputs. Workers use BF16 and greedy decoding, with vLLM defaults
+instead of model-specific generation overrides.
+
+```bash
+python -m pip install -r requirements.txt -r requirements-gpu.txt -r requirements-gateway.txt
+
+# Select the physical GPU explicitly. On a one-card machine, use 0 in both places.
+CUDA_VISIBLE_DEVICES=1 python scripts/run_gateway.py --backend vllm --gpu-device 1 \
+    --input data/splits/gsm8k_train.jsonl --limit 12 --batch-size 1 \
+    --output-dir runs/gateway/train-gsm8k-gateway3
+
+# Reuse both the selected IDs and resolved model revisions for a matched control.
+CUDA_VISIBLE_DEVICES=1 python scripts/run_gateway.py --backend vllm --gpu-device 1 \
+    --input data/splits/gsm8k_train.jsonl \
+    --ids-file runs/gateway/train-gsm8k-gateway3/ids.json \
+    --revisions runs/gateway/train-gsm8k-gateway3/revisions.json \
+    --mode fixed --fixed-worker medium --batch-size 1 \
+    --output-dir runs/gateway/train-gsm8k-medium
+
+# Score only after generation. This calls scripts/score.py:score_one.
+python scripts/gateway_summary.py runs/gateway/train-gsm8k-gateway3 \
+    --score-input data/splits/gsm8k_train.jsonl
+```
+
+Use `math_train.jsonl` for the other integration sample. For the pilot, select
+100 rows from each dev split once. Reuse `ids.json` for every condition.
+Sampling uses seed 10703 and proportional dataset/level/subject strata with
+largest-remainder allocation. Keep test splits closed until the configuration
+is frozen. The real backend resolves and records exact model revisions before
+inference. Pass `revisions.json` to subsequent conditions to reuse them.
+
+### Outputs and failure accounting
+
+Each run requires a new output directory. Existing directories are refused.
+
+| File | Contents |
+|---|---|
+| `manifest.json` | Configuration, input hash and IDs, source hashes, Git state, package versions, prompts, revisions, final run status |
+| `ids.json`, `revisions.json` | Reusable question selection and checkpoint revisions |
+| `raw.jsonl` | One row per scheduled question, final/partial text, token counters, termination and accounting status. No labels. |
+| `events.jsonl` | Decision inputs, choices and fallbacks. Exact segment prompts and token IDs. Load, generation, queue, unload and memory events. |
+| `summary.json` | Single-run cost, completion, routing, timing and failure summaries. Accuracy is null until real outputs are scored. |
+| `scored.jsonl` | Optional post-generation labels and scores. Execution failures count incorrect and remain in the denominator. |
+
+Raw rows are saved before model loading and after every batch. If a worker dies
+without returning token counts, its observed cost is explicitly a lower bound.
+That trajectory is not retried or completed by another worker. A batch OOM halves
+the batch size for untouched questions. A one-sequence OOM aborts the run. All
+scheduled questions remain in the saved results. Failed runs exit with status 2.
+There is no automatic resume or output-cache replay.
+
+The budget covers emitted worker tokens, including EOS/control tokens returned
+by the engine and output rejected by continuation validation. Controller CPU
+time, repeated input tokens, loading, unloading and combined prefill/decode time
+are logged separately. Real peak memory is sampled device-wide with NVML every
+100 ms. It can include other processes and miss shorter peaks. Memory must return
+near its pre-load level before another worker loads. The scheduler measures
+offline throughput, not interactive request latency. It does not expose separate
+TTFT/prefill/decode timings. Paired comparisons, blind-mixture controls and report
+plots remain later analysis work. The single-run summaries do not establish a
+routing gain.
