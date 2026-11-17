@@ -26,7 +26,11 @@ BIG_MODEL = "Qwen/Qwen2.5-7B-Instruct"
 # Week 5 on: three models, so a router has somewhere to route. SMALL_MODEL and
 # BIG_MODEL stay named because the Week 1-4 scripts and every frozen table use
 # them. MID_MODEL is new and has no Week 1-4 results.
-MODELS = {"small": SMALL_MODEL, "mid": MID_MODEL, "big": BIG_MODEL}
+#
+# The keys are the gateway's worker names and their ORDER IS THE CAPABILITY
+# RANKING: run_gateway.py's --upward-only reads list(MODELS).index(worker) to stop
+# a router escalating downwards. Reordering this dict changes routing behaviour.
+MODELS = {"small": SMALL_MODEL, "medium": MID_MODEL, "large": BIG_MODEL}
 
 # Generation settings, used everywhere (PREREG step 5).
 TEMPERATURE = 0.0
@@ -45,7 +49,7 @@ TRANSFORMERS_VERSION = "5.8.1"
 # costs less per second; L40S is here for headroom and throughput, which over a
 # 4,500-question split may cost less in total. Compare billed seconds before
 # settling.
-MODAL_GPUS = {"small": "A10", "mid": "A10", "big": "L40S"}
+MODAL_GPUS = {"small": "A10", "medium": "A10", "large": "L40S"}
 
 INSTRUCTION = "Please reason step by step, and put your final answer within \\boxed{}."
 

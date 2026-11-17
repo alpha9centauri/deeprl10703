@@ -21,7 +21,7 @@ Deploy prints one URL per class. Each speaks the OpenAI protocol:
     POST <url>/v1/chat/completions
     {"model": "small", "messages": [...], "temperature": 0, "max_tokens": 2048}
 
-`model` is the short key -- "small", "mid" or "big" -- not the Hugging Face id.
+`model` is the short key -- "small", "medium" or "large" -- not the Hugging Face id.
 Each server answers to its own key only; routing between them is the gateway's job,
 and which URL it posted to is the record of which model ran.
 
@@ -121,6 +121,9 @@ def serve(model_key):
         # see modal_gen.py: without this the model's own sampling defaults apply,
         # and its repetition_penalty survives temperature 0
         "--generation-config", "vllm",
+        # gateway_workers.py pins dtype="bfloat16" locally; match it rather than
+        # inheriting whatever the checkpoint happens to declare
+        "--dtype", "bfloat16",
         "--host", "0.0.0.0", "--port", str(PORT),
     ])
 
@@ -138,23 +141,32 @@ class Small:
         self.proc.terminate()
 
 
-@app.server(gpu=MODAL_GPUS["mid"], **SERVER)
-class Mid:
+@app.server(gpu=MODAL_GPUS["medium"], **SERVER)
+class Medium:
     @modal.enter()
     def start(self):
-        self.proc = serve("mid")
+        self.proc = serve("medium")
 
     @modal.exit()
     def stop(self):
         self.proc.terminate()
 
 
-@app.server(gpu=MODAL_GPUS["big"], **SERVER)
-class Big:
+@app.server(gpu=MODAL_GPUS["large"], **SERVER)
+class Large:
     @modal.enter()
     def start(self):
-        self.proc = serve("big")
+        self.proc = serve("large")
 
     @modal.exit()
     def stop(self):
         self.proc.terminate()
+
+
+# Modal names a Server's URL from the workspace, the app and the class, and the
+# class names are the worker keys. Printed by `modal deploy`; collected here so
+# run_gateway.py --worker-url has something to copy and the README can cite it.
+WORKSPACE = "cadyh"
+REGION = "us-east"
+WORKER_URLS = {k: f"https://{WORKSPACE}--{app.name}-{k}.{REGION}.modal.direct"
+               for k in MODAL_GPUS}

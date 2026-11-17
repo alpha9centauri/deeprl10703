@@ -327,8 +327,13 @@ work happens in Modal containers, so the machine you launch them from needs no G
 
 The analysis environment is CPU-only and is all you need to rebuild every table:
 
+`scripts/run_gateway.py` uses `datetime.UTC`, which needs **Python 3.11 or newer**;
+Modal's client also drops 3.10 at version 1.7.0. The 3.10 line below is what the
+Week 1-4 work was built with and is kept for reference, but a fresh environment
+should be 3.11+ or the gateway will not import.
+
 ```bash
-conda create -y -n deeprl10703 python=3.10
+conda create -y -n deeprl10703 python=3.12
 conda activate deeprl10703
 pip install -r requirements.txt
 ```
@@ -597,7 +602,7 @@ python scripts/score.py --run small-gsm8k-dev
 modal run scripts/modal_gen.py --model small --dataset gsm8k --split dev --limit 8
 ```
 
-Three models (`small`, `mid`, `big`) over two datasets (`gsm8k`, `math`) and three
+Three models (`small`, `medium`, `large`) over two datasets (`gsm8k`, `math`) and three
 splits (`train`, `dev`, `test`) is eighteen runs. Do `dev` before `test`: every
 selection decision belongs on `dev`, and `test` is read once per claim
 (`prereg/PROTOCOL.md`). `modal_gen.py` refuses to overwrite a run already in
@@ -640,8 +645,8 @@ modal deploy scripts/modal_serve.py
 ```
 
 One URL per model, each requiring a Modal proxy-auth token, so the credits behind
-them are not public. `model` in the request body is the short key — `small`, `mid`
-or `big` — not the Hugging Face id; each server answers to its own key only.
+them are not public. `model` in the request body is the short key — `small`, `medium`
+or `large` — not the Hugging Face id; each server answers to its own key only.
 
 Four things a caller has to get right, none of them enforceable server-side:
 
@@ -675,6 +680,39 @@ python scripts/serve_check.py --url https://...modal.direct --model small
 ```
 
 It needs `MODAL_KEY` and `MODAL_SECRET` in the environment, from a proxy-auth token.
+
+### Pointing the gateway at the workers
+
+`run_gateway.py --backend remote` forwards to the deployed endpoints instead of
+loading models locally. The three backends are interchangeable: `mock` for
+lifecycle and OOM drills, `vllm` for in-process models on a local GPU, `remote` for
+the Modal workers.
+
+```bash
+export MODAL_KEY=... MODAL_SECRET=...
+```
+
+```bash
+python scripts/run_gateway.py --backend remote --mode checkpoint --input data/splits/gsm8k_dev.jsonl --output-dir runs/gw-dev-remote --worker-url small=https://cadyh--handoff-rl-serve-small.us-east.modal.direct --worker-url medium=https://cadyh--handoff-rl-serve-medium.us-east.modal.direct --worker-url large=https://cadyh--handoff-rl-serve-large.us-east.modal.direct
+```
+
+`HANDOFF_WORKER_URLS` as a JSON object supplies the same map if you would rather not
+repeat the flag. `modal_serve.WORKER_URLS` holds the current ones.
+
+The remote path is a faithful translation, not an approximation. It posts
+`prompt_token_ids` straight through as an integer array, asks for
+`return_token_ids`, and every `SamplingParams` field the in-process backend sets has
+a request-body equivalent — so `validate_output`'s token-level prefix check works
+unchanged. Verified against vLLM 0.21.0: a prompt carrying a partial assistant turn
+is continued rather than restarted, and
+`decode(prompt_ids + token_ids) == decode(prompt_ids) + text` holds.
+
+Two things it cannot carry over. Device memory is not observable from the gateway,
+so the `memory` event reports `not_observable_remote` instead of a plausible zero.
+And `load` wall time is remote queueing and cold-start time rather than a local
+weight load, which the manifest records as
+`timing_scope: remote_wall_includes_queue_and_cold_start`. Don't compare a remote
+run's load timings against a local run's.
 
 ### Rough runtimes
 

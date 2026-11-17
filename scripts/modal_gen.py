@@ -176,17 +176,17 @@ def gen_small(rows, run_name, dataset, split, logprobs):
     return generate("small", rows, run_name, dataset, split, logprobs)
 
 
-@app.function(image=image, gpu=GPUS["mid"], volumes=VOLUMES, timeout=TIMEOUT)
-def gen_mid(rows, run_name, dataset, split, logprobs):
-    return generate("mid", rows, run_name, dataset, split, logprobs)
+@app.function(image=image, gpu=GPUS["medium"], volumes=VOLUMES, timeout=TIMEOUT)
+def gen_medium(rows, run_name, dataset, split, logprobs):
+    return generate("medium", rows, run_name, dataset, split, logprobs)
 
 
-@app.function(image=image, gpu=GPUS["big"], volumes=VOLUMES, timeout=TIMEOUT)
-def gen_big(rows, run_name, dataset, split, logprobs):
-    return generate("big", rows, run_name, dataset, split, logprobs)
+@app.function(image=image, gpu=GPUS["large"], volumes=VOLUMES, timeout=TIMEOUT)
+def gen_large(rows, run_name, dataset, split, logprobs):
+    return generate("large", rows, run_name, dataset, split, logprobs)
 
 
-FUNCS = {"small": gen_small, "mid": gen_mid, "big": gen_big}
+FUNCS = {"small": gen_small, "medium": gen_medium, "large": gen_large}
 
 
 @app.local_entrypoint()

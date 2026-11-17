@@ -2,13 +2,10 @@
 import json
 from dataclasses import dataclass, field
 
-from common import BIG_MODEL, SMALL_MODEL
-
-MODELS = {
-    "small": SMALL_MODEL,
-    "medium": "Qwen/Qwen2.5-3B-Instruct",
-    "large": BIG_MODEL,
-}
+# MODELS lives in common.py so the gateway, the batch generation path and the
+# Modal workers cannot disagree about which three models these are. Its order is
+# the capability ranking that --upward-only depends on.
+from common import MODELS
 WEIGHTS = {"small": 1, "medium": 2, "large": 5}
 ROUTER_MODEL = "convaiinnovations/laya-multilingual"
 ROUTER_INSTRUCTION = (

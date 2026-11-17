@@ -27,7 +27,7 @@ from gateway import (
     MockRouter,
     choice_question,
 )
-from gateway_workers import Tokenizers, WorkerError, WorkerPool
+from gateway_workers import RemotePool, Tokenizers, WorkerError, WorkerPool
 
 
 def write_json(path, value):
@@ -262,7 +262,12 @@ def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True, help="new directory; refuses overwrite")
-    parser.add_argument("--backend", choices=("mock", "vllm"), required=True)
+    parser.add_argument("--backend", choices=("mock", "vllm", "remote"), required=True)
+    parser.add_argument("--worker-url", action="append", metavar="NAME=URL", default=[],
+                        help="remote backend: one per worker, e.g. small=https://... "
+                             "Defaults to the HANDOFF_WORKER_URLS env var (JSON).")
+    parser.add_argument("--remote-concurrency", type=int, default=16,
+                        help="remote backend: in-flight requests per worker")
     parser.add_argument("--mode", choices=("checkpoint", "initial", "fixed"), default="checkpoint")
     parser.add_argument("--workers", nargs="+", choices=MODELS, default=list(MODELS))
     parser.add_argument("--fixed-worker", choices=MODELS, default="small")
@@ -291,6 +296,14 @@ def parse_args():
     if args.backend == "vllm" and (args.gpu_device is None or args.gpu_device < 0 or
                                     os.environ.get("CUDA_VISIBLE_DEVICES") != str(args.gpu_device)):
         parser.error("vllm requires --gpu-device N and CUDA_VISIBLE_DEVICES=N (one explicitly selected GPU)")
+    args.worker_urls = dict(pair.split("=", 1) for pair in args.worker_url)
+    if args.backend == "remote":
+        if not args.worker_urls:
+            args.worker_urls = json.loads(os.environ.get("HANDOFF_WORKER_URLS", "{}"))
+        missing = [w for w in args.workers if w not in args.worker_urls]
+        if missing or args.remote_concurrency < 1:
+            parser.error(f"remote requires --worker-url for every worker (missing "
+                         f"{missing}) and --remote-concurrency >= 1")
     return args
 
 
@@ -319,7 +332,12 @@ def main():
         "router_fields": ROUTER_FIELDS, "choice_schema": choice_question(config.workers),
         "worker_instruction": INSTRUCTION, "precision": "synthetic" if args.backend == "mock" else "bfloat16",
         "decoding": {"temperature": 0, "generation_config": "vllm", "skip_special_tokens": True},
-        "execution": "offline_rounds", "timing_scope": "mock_host_only" if args.backend == "mock" else "offline_measured",
+        "execution": "offline_rounds",
+        # remote wall time includes queueing and cold starts on someone else's
+        # machine, and device memory is not observable at all, so it is not the
+        # same measurement as the in-process backend's
+        "timing_scope": {"mock": "mock_host_only", "vllm": "offline_measured",
+                         "remote": "remote_wall_includes_queue_and_cold_start"}[args.backend],
         "cost_scope": "weighted emitted worker tokens; excludes controller, prefill, and loading",
     }
     write_json(args.output_dir / "manifest.json", manifest)
@@ -355,7 +373,7 @@ def main():
                       if args.backend == "mock" else LayaRouter(revisions["router"], args.router_max_tokens))
         recorder.emit({"event": "router_load", "wall_s": time.perf_counter() - before})
         settings = {**vars(args), "revisions": revisions}
-        pool = WorkerPool(settings, recorder.emit)
+        pool = (RemotePool if args.backend == "remote" else WorkerPool)(settings, recorder.emit)
         manifest["status"] = "running"
         write_json(args.output_dir / "manifest.json", manifest)
         run_episodes(episodes, config, router, tokenizers, pool, recorder)
