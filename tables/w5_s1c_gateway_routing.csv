@@ -1,0 +1,8 @@
+dataset,condition,mode,mean_switches,first_workers,transitions
+math,s1-math-small,fixed,0.0,"{""small"": 100}",{}
+math,s1-math-medium,fixed,0.0,"{""medium"": 100}",{}
+math,s1-math-large,fixed,0.0,"{""large"": 100}",{}
+math,s1-math-conf3,checkpoint,0.59,"{""small"": 100}","{""small->medium"": 47, ""medium->large"": 12}"
+math,s1c-math-conf3-hyst,checkpoint,0.69,"{""small"": 100}","{""small->medium"": 48, ""medium->small"": 15, ""medium->large"": 6}"
+math,s1c-math-conf3-med,checkpoint,0.29,"{""medium"": 100}","{""medium->large"": 29}"
+math,s1c-math-conf3-med-hyst,checkpoint,0.91,"{""medium"": 100}","{""medium->small"": 49, ""medium->large"": 30, ""large->medium"": 7, ""small->medium"": 5}"

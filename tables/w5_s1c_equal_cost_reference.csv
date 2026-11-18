@@ -1,0 +1,5 @@
+dataset,condition,achieved_mean_cost,in_range,bracket_low,bracket_high,accuracy,reference_accuracy,gap,gap_ci_low,gap_ci_high,beats_blind_at_05,loses_to_blind_at_05,n,B,boot_seed,note
+math,s1-math-conf3,781.5,True,small=0.75 medium=0.25,small=0.5 medium=0.5,63.0,62.39,0.61,-4.48,5.55,False,False,100.0,10000.0,20261116.0,"descriptive analytic reference, not a held-out deployed policy"
+math,s1c-math-conf3-hyst,770.5,True,small=0.75 medium=0.25,small=0.5 medium=0.5,63.0,62.03,0.97,-4.35,5.75,False,False,100.0,10000.0,20261116.0,"descriptive analytic reference, not a held-out deployed policy"
+math,s1c-math-conf3-med,1202.8,False,,,,,,,,,,,,,achieved cost lies outside the registered blind range; an equal-cost comparison is unavailable
+math,s1c-math-conf3-med-hyst,1095.2,False,,,,,,,,,,,,,achieved cost lies outside the registered blind range; an equal-cost comparison is unavailable

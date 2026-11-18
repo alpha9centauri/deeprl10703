@@ -1,0 +1,4 @@
+policy,replicate,n,accuracy_a,accuracy_b,diff,ci_low,ci_high,answers_flipped,token_counts_differ,cost_a,cost_b,B,boot_seed
+s1-math-small,s1c-math-small-rep,100,58.0,63.0,5.0,1.0,10.0,5,51,647.5,603.8,10000,20261116
+s1-math-conf3,s1c-math-conf3-rep,100,63.0,61.0,-2.0,-6.0,2.0,4,53,781.5,781.8,10000,20261116
+s1-math-gw3-initial,s1-math-small,100,58.0,58.0,0.0,-4.0,4.0,4,55,645.8,647.5,10000,20261116

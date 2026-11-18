@@ -232,10 +232,31 @@ chunking artifact: 1.72 against 1.69 segments per question on GSM8K and 3.03
 against 2.96 on MATH, so the two runs chunk identically and the disagreement is
 non-determinism in the worker pool.
 
-The drift floor at n = 100 is therefore ±4 points, far above the 1.60 and 0.08
-measured on the frozen sets. Rule 7 now carries that figure. The replicate is free
-and should be kept: whenever a routing condition degenerates to a single worker,
-pair it against that worker's standalone run rather than discarding it.
+That first replicate put the floor at ±4 points, far above the 1.60 and 0.08
+measured on the frozen sets, which was already enough to make the conf3 margin
+below fragile. So two deliberate replicates were run the same day, identical flags,
+same 100 MATH ids (`tables/w5_s1c_replicate_drift.csv`):
+
+| policy, run twice | accuracy | paired difference | answers flipped | cost |
+|---|---|---|---|---|
+| always-small | 58.0 to 63.0 | **+5.0 [+1.0, +10.0]** | 5 of 100 | 648 to 604 |
+| confidence 3 | 63.0 to 61.0 | -2.0 [-6.0, +2.0] | 4 of 100 | 782 to 782 |
+
+**The always-small replicate is a resolved difference between a policy and itself.**
+Five flipped answers out of 100 was enough, because the paired bootstrap resamples
+questions and the two runs agree on 95 of them, so the interval it reports is about
+question sampling and says nothing about the stack. Cost moved 7% in the same pair.
+
+This is stronger than a ±4 floor and it changes how every n = 100 result here is
+read. At this n the paired bootstrap cannot tell a real routing gain from a rerun of
+the same policy, so a resolved pair is necessary and not sufficient, and a margin
+under about 10 points on MATH needs either replicates or a larger n before it is
+reported as a finding. Rule 7 carries this. The honest summary of stage 1 is that it
+sized the conditions, not that it separated them.
+
+A degenerate replicate is still free and should be kept: whenever a routing
+condition collapses to a single worker, pair it against that worker's standalone run
+rather than discarding it.
 
 ## The two gateway controllers, recorded 2026-11-18
 
@@ -332,6 +353,35 @@ captures 0.67 and 0.62. The best fixed policy captures more of the routing gap t
 the router does, on both datasets. That is the bar, and it is the number the report
 leads with rather than the margin over always-small.
 
+### What the follow-up runs did to the headline
+
+Three variants were run on the same 100 MATH questions, each changing one thing
+against confidence 3 (`tables/w5_s1c_*`). The band and the opening worker come from
+train as before.
+
+| condition | accuracy | cost | de-escalations |
+|---|---|---|---|
+| confidence 3 | 63.0 | 782 | not available |
+| with a return threshold | 63.0 | 770 | 15, against 87 already at the floor |
+| opening at medium | 70.0 | 1203 | not available |
+| both | 71.0 | 1095 | 56 |
+| always-medium, for reference | 72.0 | 1075 | n/a |
+
+Stepping down works as a cost lever and only there. On the variant that opens at
+medium it fires 56 times and takes 108 units off the bill, 9%, for +1.0 point. On
+the variant that opens at small it has nowhere to go: 87 of its decisions report no
+floor and it saves 12 units. Nothing here is resolved against always-medium, and
+the pair that comes closest, both changes together, lands at +1.0 [-6.0, +8.0]
+against it while spending 2% more. Opening at medium buys medium's accuracy at
+medium's price, which is what it should be expected to do.
+
+Read with the replicate above, the stage 1 headline does not survive. The original
+pair put confidence 3 five points above always-small; the replicate pair puts it two
+points below, -2.0 [-7.0, +3.0]. Both intervals are consistent with no effect once
+drift is admitted, so the correct statement is that no controller tried here is
+separable from its own cheap worker at n = 100, and the gain reported this morning
+was drift. That stands in the record rather than being replaced.
+
 ### A verdict bug, and the rule it changes
 
 `gateway_compare.py` tested the blind gap one-sided, so `beats_blind_at_05` read
@@ -341,6 +391,16 @@ The table now carries `loses_to_blind_at_05`, the printout separates the three
 cases, and `tests/test_gateway_compare.py` holds a regression test. Rule 4 is a
 floor, so a result below it has to be legible as a failure: every comparison helper
 is checked against a known loss, not only a known win, before it is trusted.
+
+A second one surfaced when the replicates arrived. The blind control is built from
+whichever conditions report a fixed worker, collected into a dict keyed by that
+worker, so passing two runs of always-small kept the last one silently and moved
+every blind gap by the drift between them: confidence 3 read -3.39 against the
+replicate baseline and +0.61 against the registered one. Duplicate standalone
+workers are now refused with a message to pass one batch at a time, and that is
+also the rule for reading these tables: a blind control belongs to one batch of
+standalone runs and comparisons across batches are drift measurements, not
+equal-cost comparisons.
 
 ## Reporting rules
 
@@ -372,13 +432,15 @@ is checked against a known loss, not only a known win, before it is trusted.
    seeing it, voids the number. If it happens, say so in the write-up rather than
    quietly re-running.
 7. Run-to-run generation noise was 1.60 points on MATH-500 and 0.08 on GSM8K
-   (`w2_run_noise.csv`). It has now been re-measured on the gateway stack at
-   ±4.0 points on both datasets, which supersedes those figures for every
-   gateway result; see the drift section above. A gateway interval whose nearer
-   bound sits inside 4 points of zero is not separable from drift, whatever the
-   bootstrap reads, because the bootstrap resamples questions and not runs. Such
-   a margin is reported with that caveat attached, and settling it needs a repeat
-   run or a larger n.
+   (`w2_run_noise.csv`). On the gateway stack it is far larger: always-small run
+   twice on the same 100 MATH questions moved +5.0 [+1.0, +10.0], a resolved
+   difference between a policy and itself, so the paired bootstrap at n = 100
+   does not bound it. It resamples questions, not runs. A resolved pair is
+   therefore necessary and not sufficient at this n, and no margin under about 10
+   points on MATH is a finding until it is replicated or re-measured at a larger
+   n. Every claim at n = 100 says so in those words. Replicating a condition
+   costs one more run and is the cheapest way to earn the claim; see the drift
+   section above.
 8. Every GSM8K result carries the pool check's outcome, stated once, so a reader
    knows the test questions came from the train pool and knows what that was
    measured to cost.

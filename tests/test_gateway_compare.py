@@ -157,6 +157,15 @@ class CompareTests(unittest.TestCase):
         self.assertTrue(ref.loses_to_blind_at_05)
         self.assertIn("LOSES to blind", result.stdout)
 
+    def test_two_runs_of_one_worker_are_refused_rather_than_silently_picked(self):
+        """Regression: a dict keyed by worker kept the last replicate, moving the control."""
+        pair = ("small", "large")
+        dirs = (self.condition("small", "gsm8k", "small", 4, [100] * 8, pair),
+                self.condition("small-rep", "gsm8k", "small", 7, [100] * 8, pair),
+                self.condition("large", "gsm8k", "large", 6, [500] * 8, pair))
+        result = self.compare(*dirs, expected=1)
+        self.assertIn("one batch at a time", result.stderr)
+
     def test_mismatched_question_sets_are_refused(self):
         pair = ("small", "large")
         a = self.condition("small", "gsm8k", "small", 4, [100] * 8, pair)

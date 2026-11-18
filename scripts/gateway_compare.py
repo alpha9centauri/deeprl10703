@@ -238,7 +238,16 @@ def main():
                     100.0 * float(np.sqrt(N_COEF * p_d / n)), 2) if p_d else None,
             })
 
-        standalone = {c["standalone"]: c for c in conds if c["standalone"]}
+        standalone = {}
+        for c in (c for c in conds if c["standalone"]):
+            seen = standalone.setdefault(c["standalone"], c)
+            if seen is not c:
+                # two runs of one worker is a replicate, and quietly keeping either
+                # moves the blind control by whatever the drift between them is
+                raise SystemExit(
+                    f"{ds}: {seen['name']} and {c['name']} are both the "
+                    f"{c['standalone']} worker alone. The blind control is built from "
+                    "the standalone outcomes, so pass one batch at a time.")
         if len(standalone) < 2:
             print(f"  {ds}: {len(standalone)} standalone condition(s); blind mixtures "
                   f"need at least two, so they are skipped")
