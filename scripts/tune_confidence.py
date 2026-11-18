@@ -11,6 +11,18 @@ small-worker-only train run, with no dev question and no gateway run involved.
 A question that finishes inside its first segment never reaches a checkpoint, so no
 threshold can route it. Those are reported separately, since they bound what the
 controller can do at all.
+
+The return threshold is a second operating point on the same signal, for stepping
+back down a worker. Escalating is worth a false positive because it only costs
+budget, but de-escalating risks the answer, so it is picked on precision instead of
+Youden's J: the lowest threshold at which the cheap worker was right on at least
+RETURN_PRECISION of train questions above it, with at least RETURN_SUPPORT of them
+to read. Coverage at that point is reported, since a precise threshold nothing
+clears is useless.
+
+One assumption is worth stating. These segment means come from the small worker, and
+at a de-escalation decision the controller is reading whichever worker it escalated
+to. Treating the two as calibrated alike is a first cut, not something measured here.
 """
 import argparse
 import json
@@ -23,6 +35,9 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import TABLES
+
+RETURN_PRECISION = 0.90
+RETURN_SUPPORT = 20
 
 
 def segment_means(run):
@@ -45,6 +60,32 @@ def auc(score, wrong):
         return float("nan")
     comparisons = pos[:, None] - neg[None, :]
     return float((np.sum(comparisons > 0) + 0.5 * np.sum(comparisons == 0)) / comparisons.size)
+
+
+def return_threshold(signal, wrong, escalation):
+    """Lowest threshold at or above `escalation` whose confident questions were right.
+
+    Candidates below the escalation threshold are not usable: a band that inverts or
+    closes to zero width makes every segment both escalate and step back, so when the
+    precision target is only reachable down there the answer is that this signal
+    supports no de-escalation rule and the controller keeps escalating only.
+    """
+    right = 1 - wrong
+    best = None
+    for t in np.unique(np.round(signal, 4)):
+        if t <= escalation:
+            continue
+        above = signal >= t
+        if above.sum() < RETURN_SUPPORT:
+            continue
+        precision, coverage = float(right[above].mean()), float(above.mean())
+        if precision >= RETURN_PRECISION:
+            return float(t), precision, coverage, True
+        if best is None or precision > best[1]:
+            best = (float(t), precision, coverage)
+    if best is None:
+        return None, float("nan"), 0.0, False
+    return best[0], best[1], best[2], False
 
 
 def main():
@@ -85,10 +126,16 @@ def main():
             if best is None or tpr - fpr > best[1]:
                 best = (float(threshold), tpr - fpr, float(escalate.mean()), tpr, fpr)
 
+        ret, precision, coverage, met = return_threshold(signal, wrong, best[0])
+
         chosen[dataset] = {
             "threshold": round(best[0], 4), "youden_j": round(best[1], 4),
             "escalation_rate": round(best[2], 4), "tpr": round(best[3], 4),
             "fpr": round(best[4], 4), "auc": round(area, 4),
+            "return_threshold": None if ret is None else round(ret, 4),
+            "return_precision": round(precision, 4),
+            "return_coverage": round(coverage, 4),
+            "return_target_met": met,
             "n_decidable": len(decidable), "n_single_segment": single,
             "wrong_rate": round(float(wrong.mean()), 4),
         }
@@ -112,6 +159,14 @@ def main():
         print(f"    decidable         {v['n_decidable']}, single segment "
               f"{v['n_single_segment']} (no checkpoint, unroutable)")
         print(f"    small wrong on    {v['wrong_rate']:.3f} of decidable questions")
+        if v["return_threshold"] is None:
+            print("    return threshold  none usable above the escalation point, "
+                  "so this dataset escalates only")
+            continue
+        note = "" if v["return_target_met"] else f"  (short of the {RETURN_PRECISION:.2f} target)"
+        print(f"    return threshold  {v['return_threshold']:+.4f}{note}")
+        print(f"    at precision      {v['return_precision']:.3f} over "
+              f"{v['return_coverage']:.3f} of decidable questions")
 
 
 if __name__ == "__main__":

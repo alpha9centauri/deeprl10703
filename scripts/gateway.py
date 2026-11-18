@@ -184,35 +184,63 @@ class LayaRouter:
 
 
 class ConfidenceRouter:
-    """Escalate when the worker's own tokens came out unconfident.
+    """Move up the cost order when the worker's own tokens came out unconfident.
 
     The signal is the mean logprob of the segment just generated, which is the Week 2
     handoff feature read at a checkpoint instead of after a finished answer. At or
     above the threshold the episode stays on its worker; below it, the episode moves
     one step up the cost order, which is as far as a single decision can take it.
 
-    The threshold is tuned on train questions by tune_confidence.py and passed in.
-    Nothing here sees a label.
+    With a return threshold the rule becomes a hysteresis band: above the return
+    threshold the episode steps back down, between the two it stays, and below the
+    escalation threshold it steps up. The band must not invert, so the return
+    threshold sits at or above the escalation one and the two are tuned separately on
+    train by tune_confidence.py. Stage 1 showed the budget, not accuracy, is what the
+    controller loses on, and stepping down is the only decision that gives budget back.
+
+    A start worker overrides the cheapest-first opening. Under the stage 1 budget the
+    medium worker scored best alone on both datasets, so opening there and stepping in
+    either direction is a different policy from opening at the floor.
+
+    Both thresholds come from train questions. Nothing here sees a label.
     """
     fields = CONFIDENCE_FIELDS
 
-    def __init__(self, threshold, workers):
+    def __init__(self, threshold, workers, return_threshold=None, start_worker=None):
         self.threshold = float(threshold)
+        self.return_threshold = None if return_threshold is None else float(return_threshold)
+        if self.return_threshold is not None and self.return_threshold < self.threshold:
+            raise ValueError("return threshold sits at or above the escalation threshold")
         self.order = sorted(workers, key=WEIGHTS.__getitem__)
+        if start_worker is not None and start_worker not in self.order:
+            raise ValueError(f"start worker {start_worker} is not on the roster")
+        self.start_worker = start_worker
+
+    def opening(self, legal):
+        if self.start_worker in legal:
+            return self.start_worker
+        return legal[0]
 
     def choose(self, state):
         legal = [w for w in self.order if w in state["legal_workers"]]
         if not legal:
             raise ValueError("no legal worker to choose from")
         current, signal = state["current_worker"], state["last_mean_logprob"]
-        meta = {"threshold": self.threshold, "signal": signal, "synthetic": False}
+        meta = {"threshold": self.threshold, "return_threshold": self.return_threshold,
+                "signal": signal, "synthetic": False}
         if current is None or signal is None:
-            return legal[0], {**meta, "reason": "initial"}
+            return self.opening(legal), {**meta, "reason": "initial"}
         if current not in legal:
-            return legal[0], {**meta, "reason": "current_masked"}
-        if signal >= self.threshold:
-            return current, {**meta, "reason": "stay"}
-        above = [w for w in self.order[self.order.index(current) + 1:] if w in legal]
-        if not above:
-            return current, {**meta, "reason": "no_headroom"}
-        return above[0], {**meta, "reason": "escalate"}
+            return self.opening(legal), {**meta, "reason": "current_masked"}
+        rank = self.order.index(current)
+        if signal < self.threshold:
+            above = [w for w in self.order[rank + 1:] if w in legal]
+            if not above:
+                return current, {**meta, "reason": "no_headroom"}
+            return above[0], {**meta, "reason": "escalate"}
+        if self.return_threshold is not None and signal >= self.return_threshold:
+            below = [w for w in self.order[:rank] if w in legal]
+            if not below:
+                return current, {**meta, "reason": "no_floor"}
+            return below[-1], {**meta, "reason": "de_escalate"}
+        return current, {**meta, "reason": "stay"}

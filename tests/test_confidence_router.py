@@ -61,6 +61,79 @@ class ConfidenceRouterTests(unittest.TestCase):
         self.assertEqual(choice, "large")
 
 
+class HysteresisTests(unittest.TestCase):
+    """With a return threshold the rule steps down as well as up."""
+
+    RETURN = -0.20
+
+    def setUp(self):
+        self.router = ConfidenceRouter(THRESHOLD, WORKERS, self.RETURN)
+
+    def test_a_signal_inside_the_band_stays(self):
+        choice, meta = self.router.choose(state("medium", -0.35))
+        self.assertEqual((choice, meta["reason"]), ("medium", "stay"))
+
+    def test_a_confident_segment_steps_back_down(self):
+        choice, meta = self.router.choose(state("medium", -0.10))
+        self.assertEqual((choice, meta["reason"]), ("small", "de_escalate"))
+        self.assertEqual(meta["return_threshold"], self.RETURN)
+
+    def test_the_return_threshold_is_inclusive(self):
+        choice, meta = self.router.choose(state("medium", self.RETURN))
+        self.assertEqual((choice, meta["reason"]), ("small", "de_escalate"))
+
+    def test_stepping_down_goes_one_worker_not_to_the_floor(self):
+        choice, _ = self.router.choose(state("large", -0.10))
+        self.assertEqual(choice, "medium")
+
+    def test_stepping_down_skips_a_worker_the_budget_has_masked(self):
+        choice, _ = self.router.choose(state("large", -0.10, legal=("small", "large")))
+        self.assertEqual(choice, "small")
+
+    def test_the_cheapest_worker_has_no_floor(self):
+        choice, meta = self.router.choose(state("small", -0.10))
+        self.assertEqual((choice, meta["reason"]), ("small", "no_floor"))
+
+    def test_an_unconfident_segment_still_escalates(self):
+        choice, meta = self.router.choose(state("small", -0.90))
+        self.assertEqual((choice, meta["reason"]), ("medium", "escalate"))
+
+    def test_an_inverted_band_is_refused(self):
+        with self.assertRaises(ValueError):
+            ConfidenceRouter(THRESHOLD, WORKERS, THRESHOLD - 0.01)
+
+    def test_without_a_return_threshold_a_confident_segment_only_stays(self):
+        choice, meta = ConfidenceRouter(THRESHOLD, WORKERS).choose(state("medium", -0.10))
+        self.assertEqual((choice, meta["reason"]), ("medium", "stay"))
+        self.assertIsNone(meta["return_threshold"])
+
+
+class StartWorkerTests(unittest.TestCase):
+    def test_the_opening_decision_takes_the_start_worker(self):
+        choice, meta = ConfidenceRouter(THRESHOLD, WORKERS, None, "medium").choose(
+            state(None, None))
+        self.assertEqual((choice, meta["reason"]), ("medium", "initial"))
+
+    def test_a_masked_start_worker_falls_back_to_the_cheapest_legal_one(self):
+        choice, _ = ConfidenceRouter(THRESHOLD, WORKERS, None, "medium").choose(
+            state(None, None, legal=("small", "large")))
+        self.assertEqual(choice, "small")
+
+    def test_a_masked_current_worker_returns_to_the_start_worker(self):
+        choice, meta = ConfidenceRouter(THRESHOLD, WORKERS, None, "medium").choose(
+            state("large", -0.10, legal=("small", "medium")))
+        self.assertEqual((choice, meta["reason"]), ("medium", "current_masked"))
+
+    def test_a_start_worker_off_the_roster_is_refused(self):
+        with self.assertRaises(ValueError):
+            ConfidenceRouter(THRESHOLD, ("small", "large"), None, "medium")
+
+    def test_starting_at_medium_can_still_step_both_ways(self):
+        router = ConfidenceRouter(THRESHOLD, WORKERS, -0.20, "medium")
+        self.assertEqual(router.choose(state("medium", -0.90))[0], "large")
+        self.assertEqual(router.choose(state("medium", -0.10))[0], "small")
+
+
 class ObservationTests(unittest.TestCase):
     """The controller sees two fields Laya does not, and no more than that."""
 

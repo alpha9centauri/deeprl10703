@@ -294,6 +294,11 @@ def parse_args():
     parser.add_argument("--confidence-threshold", type=float,
                         help="mean segment logprob below which --router confidence "
                              "escalates; tune_confidence.py picks it on train")
+    parser.add_argument("--confidence-return-threshold", type=float,
+                        help="mean segment logprob at or above which --router confidence "
+                             "steps back down a worker; omitted, it never de-escalates")
+    parser.add_argument("--start-worker", choices=MODELS,
+                        help="worker the routing modes open on; defaults to the cheapest")
     parser.add_argument("--scripted-router", action="store_true",
                         help="drive --mock-route-sequence against real workers, for "
                              "exercising switches without the decision model")
@@ -312,6 +317,10 @@ def parse_args():
         parser.error("--scripted-router needs a routing mode; --mode fixed makes no decisions")
     if args.router == "confidence" and args.confidence_threshold is None:
         parser.error("--router confidence needs --confidence-threshold")
+    if args.confidence_return_threshold is not None and args.router != "confidence":
+        parser.error("--confidence-return-threshold only applies to --router confidence")
+    if args.start_worker is not None and args.start_worker not in args.workers:
+        parser.error("--start-worker must name a worker on the roster")
     args.worker_urls = dict(pair.split("=", 1) for pair in args.worker_url)
     if args.backend == "remote":
         if not args.worker_urls:
@@ -397,7 +406,9 @@ def main():
             if scripted:
                 router = MockRouter(args.mock_route_sequence.split(","), config.chunk_tokens)
             elif args.router == "confidence":
-                router = ConfidenceRouter(args.confidence_threshold, config.workers)
+                router = ConfidenceRouter(args.confidence_threshold, config.workers,
+                                          args.confidence_return_threshold,
+                                          args.start_worker)
             else:
                 router = LayaRouter(revisions["router"], args.router_max_tokens)
         recorder.emit({"event": "router_load", "wall_s": time.perf_counter() - before})
