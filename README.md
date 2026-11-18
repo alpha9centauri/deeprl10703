@@ -276,7 +276,8 @@ scripts/                all code, flat; CPU-only unless marked GPU below
 
 `results/raw/*.jsonl` has one JSON object per question: the id, the gold answer, the
 exact prompt sent, the output text, the generated token count and ids, and vLLM's
-finish reason. The scored files add `correct` and `score_note`, and drop token ids
+finish reason. Runs produced on Modal (`modal_gen.py`) add `split`, `vllm_version`
+and `gpu`, so a table can be checked for mixing two generation stacks. The scored files add `correct` and `score_note`, and drop token ids
 to stay small. Raw generations are written before anything is scored, and rewritten
 every 256 questions, so an interrupted run keeps the work it had done.
 
@@ -304,7 +305,7 @@ CPU only, and these rebuild everything in `tables/` and `plots/`:
 | `random_routing.py` | `w4_random_routing.csv`, `w4_router_vs_random.csv`, `w4_curve_vs_random.csv` |
 | `bootstrap_ci.py` | `w4_bootstrap_ci.csv`, `w4_bootstrap_pairs.csv`, `w4_power.csv`, `w4_curve_gap_ci.csv` |
 | `plots.py`, `plots_week2.py`, `plots_week2b.py`, `plots_week3.py`, `plot_grpo.py` | `plots/*.png` |
-| `common.py` | paths, model ids, generation settings, prompt construction, cutting |
+| `common.py` | paths, model ids, generation settings, prompt construction, cutting, split paths |
 
 `analyze.py` and `summarize_baselines.py` both write `baselines.csv` and agree on
 it; only `summarize_baselines.py` also produces the reference check against Qwen's
@@ -316,17 +317,30 @@ produced, and not needed to rebuild anything:
 `run_gen.py`, `run_samples.py`, `score_w1_logprobs.py`, `grpo_train.py`,
 `grpo_eval.py`, `grpo_data.py`, `awq_check.py`.
 
+`modal_gen.py`, `modal_serve.py` and `serve_check.py` are the exceptions: the GPU
+work happens in Modal containers, so the machine you launch them from needs no GPU
+just `requirements-modal.txt`.
+
 `score.py` is CPU-only but scores a raw run, so it is listed with generation.
 
 ## Setup
 
 The analysis environment is CPU-only and is all you need to rebuild every table:
 
+`scripts/run_gateway.py` uses `datetime.UTC`, which needs **Python 3.11 or newer**;
+Modal's client also drops 3.10 at version 1.7.0. The 3.10 line below is what the
+Week 1-4 work was built with and is kept for reference, but a fresh environment
+should be 3.11+ or the gateway will not import.
+
 ```bash
-conda create -y -n deeprl10703 python=3.10
+conda create -y -n deeprl10703 python=3.12
 conda activate deeprl10703
 pip install -r requirements.txt
 ```
+
+To run generation on Modal instead of a local GPU, add `requirements-modal.txt`
+instead of the GPU stack; the vLLM version the containers use is pinned inside
+`scripts/modal_gen.py`, and nothing GPU-related installs locally.
 
 For the GPU generation and training scripts, add `requirements-gpu.txt` on top;
 read it first, because vLLM is pinned to 0.19.1 for a CUDA 12 vs CUDA 13 driver
@@ -555,6 +569,150 @@ python scripts/score.py --run smoke-small-gsm8k
 ```
 
 Smoke outputs are gitignored.
+
+### Generation on Modal
+
+`modal_gen.py` runs the same greedy generation in Modal containers, one model per
+container with a whole GPU each, so there is no `gpu_memory_utilization` to split
+and no local GPU needed. It writes to a Modal volume; bring the file down and score
+it exactly as a local run.
+
+These generations are **not** comparable to the Week 1-4 numbers. Those came from
+vLLM 0.19.1 on the lab box, which driver 530 requires; Modal has current drivers,
+so the pin is dropped and batched greedy decoding is not bit-for-bit stable across
+versions. Every row records `vllm_version` and `gpu` so a mixed table is detectable.
+
+```bash
+modal run scripts/modal_gen.py --model small --dataset gsm8k --split dev
+```
+
+Then down and scored:
+
+```bash
+modal volume get handoff-rl-results small-gsm8k-dev.jsonl results/raw/
+```
+
+```bash
+python scripts/score.py --run small-gsm8k-dev
+```
+
+`--limit 8` first, as a two-minute end-to-end check that costs almost nothing:
+
+```bash
+modal run scripts/modal_gen.py --model small --dataset gsm8k --split dev --limit 8
+```
+
+Three models (`small`, `medium`, `large`) over two datasets (`gsm8k`, `math`) and three
+splits (`train`, `dev`, `test`) is eighteen runs. Do `dev` before `test`: every
+selection decision belongs on `dev`, and `test` is read once per claim
+(`prereg/PROTOCOL.md`). `modal_gen.py` refuses to overwrite a run already in
+`results/raw/`, so a repeat needs `--run-name`.
+
+Add `--logprobs` for the runs whose outputs feed `features.py`; it saves the
+log-prob of each generated token and does not change decoding, which stays greedy.
+
+### Model workers for the gateway
+
+`modal_serve.py` deploys the three models as live OpenAI-compatible endpoints, one
+container each. This is the path the decision-model gateway routes to; it is **not**
+the path report numbers come from, and the gap is measured rather than assumed.
+`gsm8k-train-04730` through both paths gives an identical 103-token prompt, the same
+model, temperature 0 and the same correct answer, in **425** completion tokens
+served against **443** batched. The difference is real, and it is on the project's
+own cost axis. Its *cause* is not established: both runs predate the
+`--generation-config vllm` fix noted below, and offline `LLM()` and `vllm serve` may
+apply a model's own sampling defaults differently, so batch composition is only one
+candidate among several. Both numbers need re-measuring now that the sampling path
+is pinned. Until then it is a reason to keep served and batched figures in separate
+tables, not a measurement of batching.
+
+**The sampling defaults are the trap underneath that.** Qwen2.5-Instruct ships a
+`generation_config.json` with `do_sample`, temperature 0.7, top_p 0.8, top_k 20 and
+a `repetition_penalty` of 1.1 for the 1.5B and 1.05 for the 3B and 7B. Current vLLM
+reads that file by default. Asking for `temperature: 0` overrides the temperature
+but **not** the repetition penalty, which reweights the logits and therefore changes
+which token is argmax, so "greedy" decoding silently stops being greedy, by a
+different amount per model. Both Modal paths now pass `generation_config=vllm` to
+ignore the file, matching what `gateway_workers.py` already did locally. Any run
+produced before that is on a different sampling path.
+
+Measurements come from `modal_gen.py`, which batches a fixed split in a fixed order.
+Both read their vllm pin, model ids and decoding settings from `common.py`, so the
+demo cannot drift further from the measurements than this.
+
+```bash
+modal deploy scripts/modal_serve.py
+```
+
+One URL per model, each requiring a Modal proxy-auth token, so the credits behind
+them are not public. `model` in the request body is the short key (`small`, `medium`
+or `large`), not the Hugging Face id; each server answers to its own key only.
+
+Four things a caller has to get right, none of them enforceable server-side:
+
+- send `temperature: 0` and `max_tokens: 2048` on every request. Serving takes
+  these per request, so omitting them silently gets vllm's defaults instead of this
+  project's. `modal_serve.REQUEST_DEFAULTS` is importable.
+- build the user message with `common.user_message(question)`, which appends the
+  fixed `INSTRUCTION`. The server applies the chat template; applying it in the
+  caller too would apply it twice.
+- keep the workers warm for the length of a routing run. `min_containers` is 0, so
+  an idle worker scales down after `scaledown_window` (5 min) and the next request
+  to it pays a full cold start, measured at 150 s, 194 s and 256 s for the 1.5B, 3B
+  and 7B. A router that returns to a worker after a gap would pay that repeatedly,
+  which is worse than the ~110 s a local reload costs. Serving only beats loading
+  in-process if all three stay resident, and three resident GPUs bill while idle.
+  That is the trade to make deliberately, per run, not by default.
+- treat HTTP 503 as "no container warm yet", not as failure. Modal servers do not
+  queue requests the way functions queue inputs. Measured cold start for the 1.5B
+  with weights already cached: about 150 s of 503s before the first 200. The 7B
+  will be longer on its first boot, when it still has to pull ~15 GB.
+- record `usage.completion_tokens` from every response. Tokens are the cost axis;
+  latency is not.
+
+`serve_check.py` is a standing check on all four, and a worked example for the
+gateway. It sends one question from a split, retries the cold-start 503, and scores
+the answer against the gold, so a worker returning fluent nonsense does not look
+healthy:
+
+```bash
+python scripts/serve_check.py --url https://...modal.direct --model small
+```
+
+It needs `MODAL_KEY` and `MODAL_SECRET` in the environment, from a proxy-auth token.
+
+### Pointing the gateway at the workers
+
+`run_gateway.py --backend remote` forwards to the deployed endpoints instead of
+loading models locally. The three backends are interchangeable: `mock` for
+lifecycle and OOM drills, `vllm` for in-process models on a local GPU, `remote` for
+the Modal workers.
+
+```bash
+export MODAL_KEY=... MODAL_SECRET=...
+```
+
+```bash
+python scripts/run_gateway.py --backend remote --mode checkpoint --input data/splits/gsm8k_dev.jsonl --output-dir runs/gw-dev-remote --worker-url small=https://cadyh--handoff-rl-serve-small.us-east.modal.direct --worker-url medium=https://cadyh--handoff-rl-serve-medium.us-east.modal.direct --worker-url large=https://cadyh--handoff-rl-serve-large.us-east.modal.direct
+```
+
+`HANDOFF_WORKER_URLS` as a JSON object supplies the same map if you would rather not
+repeat the flag. `modal_serve.WORKER_URLS` holds the current ones.
+
+The remote path is a faithful translation, not an approximation. It posts
+`prompt_token_ids` straight through as an integer array, asks for
+`return_token_ids`, and every `SamplingParams` field the in-process backend sets has
+a request-body equivalent, so `validate_output`'s token-level prefix check works
+unchanged. Verified against vLLM 0.21.0: a prompt carrying a partial assistant turn
+is continued rather than restarted, and
+`decode(prompt_ids + token_ids) == decode(prompt_ids) + text` holds.
+
+Two things it cannot carry over. Device memory is not observable from the gateway,
+so the `memory` event reports `not_observable_remote` instead of a plausible zero.
+And `load` wall time is remote queueing and cold-start time rather than a local
+weight load, which the manifest records as
+`timing_scope: remote_wall_includes_queue_and_cold_start`. Don't compare a remote
+run's load timings against a local run's.
 
 ### Rough runtimes
 

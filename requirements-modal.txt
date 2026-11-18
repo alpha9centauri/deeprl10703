@@ -1,0 +1,10 @@
+# Modal client, for the Week 5 generation runs (scripts/modal_gen.py). CPU-only:
+# the GPU work happens in Modal's containers, so this installs anywhere.
+#
+#   conda activate deeprl10703
+#   pip install -r requirements-modal.txt
+#   modal setup          # once, if ~/.modal.toml has no profile yet
+#
+# The vllm and transformers versions the containers use are pinned inside
+# modal_gen.py, not here; nothing in this file reaches the GPU.
+modal>=1.1.4

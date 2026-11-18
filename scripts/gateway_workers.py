@@ -1,10 +1,14 @@
-"""One worker process at a time, with interchangeable vLLM and mock GPU backends."""
+"""One worker process at a time, with interchangeable vLLM, mock and remote backends."""
+import concurrent.futures
 import hashlib
+import json
 import multiprocessing as mp
 import os
 import signal
 import threading
 import time
+import urllib.error
+import urllib.request
 
 from common import chat_prefix
 from gateway import MODELS
@@ -278,3 +282,125 @@ class WorkerPool:
                        "measurement_error": self.memory.error if self.memory else None})
             if self.memory:
                 self.memory.close()
+
+
+class RemotePool:
+    """Forward to one HTTP endpoint per worker instead of loading anything locally.
+
+    Presents WorkerPool's surface, so run_episodes cannot tell which it holds.
+    `activate` is a readiness probe rather than a load, since the weights already sit
+    on a remote GPU. Requests go out concurrently and vllm's server batches them the
+    same way the in-process engine batches a list.
+
+    Verified against vllm 0.21.0: every SamplingParams field the vllm backend sets
+    has a request-body equivalent, return_token_ids gives the output ids back, and a
+    prompt sent as token ids with a partial assistant turn is continued rather than
+    restarted, so validate_output's token-level check survives unchanged.
+
+    Timing is not the same measurement here: load wall_s is remote queue and
+    cold-start time, and device memory is not visible at all. The events say so
+    rather than reporting a plausible zero.
+    """
+
+    def __init__(self, settings, emit):
+        self.settings = settings
+        self.emit = emit
+        self.worker = None
+        self.urls = settings["worker_urls"]
+        self.memory = None
+        key, secret = os.environ.get("MODAL_KEY"), os.environ.get("MODAL_SECRET")
+        if not (key and secret):
+            raise WorkerError("the remote backend needs MODAL_KEY and MODAL_SECRET "
+                              "in the environment (Modal proxy-auth token)", "load")
+        self.headers = {"Content-Type": "application/json",
+                        "Modal-Key": key, "Modal-Secret": secret}
+        self.pool = concurrent.futures.ThreadPoolExecutor(
+            max_workers=settings["remote_concurrency"])
+
+    def _request(self, url, payload, timeout):
+        body = None if payload is None else json.dumps(payload).encode()
+        req = urllib.request.Request(url, data=body, headers=self.headers)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.status, resp.read().decode()
+        except urllib.error.HTTPError as exc:
+            return exc.code, exc.read().decode()
+        except OSError as exc:
+            raise WorkerError(f"{type(exc).__name__}: {exc}", "generate") from exc
+
+    def activate(self, worker):
+        if self.worker == worker:
+            return
+        if worker not in self.urls:
+            raise WorkerError(f"no endpoint configured for worker {worker!r}", "load")
+        start = time.perf_counter()
+        self.emit({"event": "load_start", "worker": worker, "pid": None,
+                   "resident_workers": None, "device_used_before_bytes": None})
+        # 503 means nothing is listening yet and the request is not queued, so
+        # waiting is this side's job. Cold starts measured 150-260 s.
+        deadline = time.monotonic() + self.settings["worker_timeout_s"]
+        while True:
+            code, text = self._request(self.urls[worker] + "/health", None, 60)
+            if code == 200:
+                break
+            if code == 401:
+                raise WorkerError("401 from the worker: MODAL_KEY / MODAL_SECRET "
+                                  "are not a valid proxy-auth token", "load")
+            if code != 503:
+                raise WorkerError(f"health check returned {code}: {text[:200]}", "load")
+            if time.monotonic() >= deadline:
+                raise WorkerError(f"{worker} still cold after "
+                                  f"{self.settings['worker_timeout_s']}s", "load")
+            time.sleep(5)
+        self.worker = worker
+        self.emit({"event": "load", "worker": worker,
+                   "wall_s": time.perf_counter() - start,
+                   "device": f"remote endpoint {self.urls[worker]}",
+                   "gpu_uuid": None, "resident_workers": None,
+                   "note": "wall_s is remote queue and cold-start time, not a local load"})
+
+    def _one(self, worker, request):
+        payload = {"model": worker, "prompt": request["prompt_ids"],
+                   "max_tokens": request["max_tokens"], "temperature": 0,
+                   "seed": self.settings["seed"], "skip_special_tokens": True,
+                   "spaces_between_special_tokens": False, "return_token_ids": True}
+        deadline = time.monotonic() + self.settings["worker_timeout_s"]
+        while True:
+            code, text = self._request(self.urls[worker] + "/v1/completions", payload,
+                                       self.settings["worker_timeout_s"])
+            if code == 200:
+                break
+            # the container can scale down between activate and generate
+            if code == 503 and time.monotonic() < deadline:
+                time.sleep(5)
+                continue
+            raise WorkerError(f"HTTP {code} from {worker}: {text[:300]}", "generate",
+                              oom="out of memory" in text.lower())
+        choice = json.loads(text)["choices"][0]
+        return {"text": choice["text"], "token_ids": list(choice["token_ids"]),
+                "finish_reason": choice["finish_reason"]}
+
+    def generate(self, requests):
+        start = time.perf_counter()
+        futures = [self.pool.submit(self._one, self.worker, r) for r in requests]
+        outputs = [f.result() for f in futures]
+        return {"outputs": outputs, "generation_wall_s": time.perf_counter() - start}
+
+    def unload(self):
+        if self.worker is None:
+            return
+        # Nothing to free: the container stays up until Modal scales it down. Emitted
+        # so the event stream keeps its shape.
+        self.emit({"event": "unload", "worker": self.worker, "wall_s": 0.0,
+                   "resident_workers": None, "device_used_after_bytes": None,
+                   "memory_released": None,
+                   "note": "remote containers are not unloaded by the gateway"})
+        self.worker = None
+
+    def close(self):
+        self.unload()
+        self.pool.shutdown(wait=True)
+        self.emit({"event": "memory", "synthetic": False, "peak_used_bytes": None,
+                   "scope": "not_observable_remote",
+                   "measurement_error": "device memory is not visible from the "
+                                        "gateway when workers run remotely"})
