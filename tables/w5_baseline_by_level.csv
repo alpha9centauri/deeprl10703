@@ -1,0 +1,16 @@
+dataset,split,model,level,n,accuracy
+math,dev,small,Level 1,131,91.6
+math,dev,small,Level 2,268,82.09
+math,dev,small,Level 3,342,74.56
+math,dev,small,Level 4,362,60.77
+math,dev,small,Level 5,397,34.01
+math,dev,medium,Level 1,131,93.89
+math,dev,medium,Level 2,268,88.81
+math,dev,medium,Level 3,342,82.46
+math,dev,medium,Level 4,362,74.31
+math,dev,medium,Level 5,397,47.1
+math,dev,large,Level 1,131,98.47
+math,dev,large,Level 2,268,95.9
+math,dev,large,Level 3,342,89.18
+math,dev,large,Level 4,362,83.7
+math,dev,large,Level 5,397,56.17

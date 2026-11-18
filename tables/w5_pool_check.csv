@@ -1,0 +1,3 @@
+dataset,split,model,new_split_accuracy,new_split_n,canonical_accuracy,canonical_n,difference,se_of_difference,bound_95,inside_bound,registered_split,note
+gsm8k,dev,small,86.33,1500,74.91,1319,11.42,1.49,2.91,False,test,"unpaired z; the registered check uses test, this ran on dev"
+gsm8k,dev,large,95.53,1500,91.74,1319,3.79,0.93,1.82,False,test,"unpaired z; the registered check uses test, this ran on dev"

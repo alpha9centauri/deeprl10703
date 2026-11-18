@@ -1,0 +1,7 @@
+dataset,split,model,model_id,n,accuracy,ci_low,ci_high,ci_halfwidth,mean_gen_tokens,p95_gen_tokens,weight,mean_cost,hit_cap_rate,cost_accounting,B,boot_seed
+gsm8k,dev,small,Qwen/Qwen2.5-1.5B-Instruct,1500,86.33,84.53,88.0,1.73,299.0,465.0,1,299.0,0.002,week5_unbudgeted_weighted_tokens,10000,20261116
+gsm8k,dev,medium,Qwen/Qwen2.5-3B-Instruct,1500,91.53,90.07,92.93,1.43,307.1,483.1,2,614.2,0.0,week5_unbudgeted_weighted_tokens,10000,20261116
+gsm8k,dev,large,Qwen/Qwen2.5-7B-Instruct,1500,95.53,94.47,96.53,1.03,289.0,457.0,5,1445.1,0.0,week5_unbudgeted_weighted_tokens,10000,20261116
+math,dev,small,Qwen/Qwen2.5-1.5B-Instruct,1500,63.33,60.87,65.8,2.47,607.9,1702.8,1,607.9,0.0467,week5_unbudgeted_weighted_tokens,10000,20261116
+math,dev,medium,Qwen/Qwen2.5-3B-Instruct,1500,73.27,71.0,75.47,2.23,614.5,1378.2,2,1229.0,0.0227,week5_unbudgeted_weighted_tokens,10000,20261116
+math,dev,large,Qwen/Qwen2.5-7B-Instruct,1500,81.13,79.13,83.13,2.0,612.3,1271.2,5,3061.5,0.01,week5_unbudgeted_weighted_tokens,10000,20261116

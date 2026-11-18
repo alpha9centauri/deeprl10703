@@ -175,16 +175,26 @@ FUNCS = {"small": gen_small, "medium": gen_medium, "large": gen_large}
 
 @app.local_entrypoint()
 def main(model: str, dataset: str, split: str, logprobs: bool = False,
-         limit: int = 0, run_name: str = ""):
-    """Send one split to one model. Default run name is <model>-<dataset>-<split>."""
+         limit: int = 0, run_name: str = "", input_path: str = ""):
+    """Send one split to one model. Default run name is <model>-<dataset>-<split>.
+
+    --input-path runs an explicit file instead of a committed split, which is how a
+    Week 1-4 reference set gets re-measured on the current stack without touching
+    its frozen outputs. dataset and split are then only labels on the records.
+    """
     if model not in MODELS:
         raise SystemExit(f"--model must be one of {tuple(MODELS)}, got {model!r}")
-    if dataset not in SPLIT_DATASETS:
-        raise SystemExit(f"--dataset must be one of {SPLIT_DATASETS}, got {dataset!r}")
-    if split not in SPLITS:
-        raise SystemExit(f"--split must be one of {SPLITS}, got {split!r}")
-
-    path = split_file(dataset, split)
+    if input_path:
+        path = Path(input_path)
+        if not run_name:
+            raise SystemExit("--input-path needs --run-name; the default name would "
+                             "collide with the committed split's run")
+    else:
+        if dataset not in SPLIT_DATASETS:
+            raise SystemExit(f"--dataset must be one of {SPLIT_DATASETS}, got {dataset!r}")
+        if split not in SPLITS:
+            raise SystemExit(f"--split must be one of {SPLITS}, got {split!r}")
+        path = split_file(dataset, split)
     if not path.exists():
         raise SystemExit(f"{path} does not exist; run scripts/make_splits.py first")
     rows = read_jsonl(path)

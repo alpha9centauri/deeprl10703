@@ -1,0 +1,7 @@
+dataset,split,model_a,model_b,acc_a,acc_b,diff,ci_low,ci_high,significant_at_05,cost_a,cost_b,discordance_rate,n_for_80pct_power_at_1_point,resolvable_at_current_n,n,B,boot_seed
+gsm8k,dev,small,medium,86.33,91.53,-5.2,-6.87,-3.53,True,299.0,614.2,0.1107,8687,2.41,1500,10000,20261116
+gsm8k,dev,small,large,86.33,95.53,-9.2,-10.87,-7.6,True,299.0,1445.1,0.1107,8687,2.41,1500,10000,20261116
+gsm8k,dev,medium,large,91.53,95.53,-4.0,-5.27,-2.73,True,614.2,1445.1,0.06,4710,1.77,1500,10000,20261116
+math,dev,small,medium,63.33,73.27,-9.93,-12.0,-7.8,True,607.9,1229.0,0.178,13972,3.05,1500,10000,20261116
+math,dev,small,large,63.33,81.13,-17.8,-20.0,-15.67,True,607.9,3061.5,0.214,16797,3.35,1500,10000,20261116
+math,dev,medium,large,73.27,81.13,-7.87,-9.73,-6.07,True,1229.0,3061.5,0.136,10675,2.67,1500,10000,20261116
