@@ -1,0 +1,5 @@
+dataset,split,roster,workers,n,accuracy,ci_low,ci_high,mean_cost,best_single_accuracy,headroom_over_best_single,cost_accounting,B,boot_seed,gain_over_small_large,gain_ci_low,gain_ci_high,medium_adds_headroom_at_05
+gsm8k,dev,small+large,small+large,1500,96.47,95.53,97.4,486.0,95.53,0.93,week5_unbudgeted_weighted_tokens,10000,20261116,,,,
+gsm8k,dev,all three,small+medium+large,1500,96.87,95.93,97.73,404.7,95.53,1.33,week5_unbudgeted_weighted_tokens,10000,20261116,0.4,0.13,0.73,True
+math,dev,small+large,small+large,1500,82.93,81.0,84.87,1823.8,81.13,1.8,week5_unbudgeted_weighted_tokens,10000,20261116,,,,
+math,dev,all three,small+medium+large,1500,84.8,82.93,86.67,1522.4,81.13,3.67,week5_unbudgeted_weighted_tokens,10000,20261116,1.87,1.2,2.6,True

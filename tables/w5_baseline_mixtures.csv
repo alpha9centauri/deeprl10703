@@ -1,0 +1,31 @@
+dataset,split,policy,p_small,p_medium,p_large,expected_accuracy,ci_low,ci_high,expected_cost,cost_accounting,n,note
+gsm8k,dev,large=1,0.0,0.0,1.0,95.53,94.47,96.53,1445.1,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+gsm8k,dev,medium=0.25 large=0.75,0.0,0.25,0.75,94.53,93.48,95.53,1237.4,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+gsm8k,dev,medium=0.5 large=0.5,0.0,0.5,0.5,93.53,92.43,94.6,1029.7,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+gsm8k,dev,medium=0.75 large=0.25,0.0,0.75,0.25,92.53,91.27,93.75,822.0,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+gsm8k,dev,medium=1,0.0,1.0,0.0,91.53,90.07,92.93,614.2,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+gsm8k,dev,small=0.25 large=0.75,0.25,0.0,0.75,93.23,92.17,94.23,1158.6,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+gsm8k,dev,small=0.25 medium=0.25 large=0.5,0.25,0.25,0.5,92.23,91.13,93.28,950.9,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+gsm8k,dev,small=0.25 medium=0.5 large=0.25,0.25,0.5,0.25,91.23,90.05,92.37,743.2,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+gsm8k,dev,small=0.25 medium=0.75,0.25,0.75,0.0,90.23,88.87,91.53,535.4,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+gsm8k,dev,small=0.5 large=0.5,0.5,0.0,0.5,90.93,89.73,92.1,872.1,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+gsm8k,dev,small=0.5 medium=0.25 large=0.25,0.5,0.25,0.25,89.93,88.67,91.15,664.4,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+gsm8k,dev,small=0.5 medium=0.5,0.5,0.5,0.0,88.93,87.53,90.27,456.6,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+gsm8k,dev,small=0.75 large=0.25,0.75,0.0,0.25,88.63,87.18,90.03,585.5,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+gsm8k,dev,small=0.75 medium=0.25,0.75,0.25,0.0,87.63,86.08,89.08,377.8,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+gsm8k,dev,small=1,1.0,0.0,0.0,86.33,84.53,88.0,299.0,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+math,dev,large=1,0.0,0.0,1.0,81.13,79.13,83.13,3061.5,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+math,dev,medium=0.25 large=0.75,0.0,0.25,0.75,79.17,77.27,81.08,2603.4,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+math,dev,medium=0.5 large=0.5,0.0,0.5,0.5,77.2,75.3,79.1,2145.3,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+math,dev,medium=0.75 large=0.25,0.0,0.75,0.25,75.23,73.2,77.22,1687.2,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+math,dev,medium=1,0.0,1.0,0.0,73.27,71.0,75.47,1229.0,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+math,dev,small=0.25 large=0.75,0.25,0.0,0.75,76.68,74.8,78.57,2448.1,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+math,dev,small=0.25 medium=0.25 large=0.5,0.25,0.25,0.5,74.72,72.87,76.57,1990.0,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+math,dev,small=0.25 medium=0.5 large=0.25,0.25,0.5,0.25,72.75,70.82,74.65,1531.9,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+math,dev,small=0.25 medium=0.75,0.25,0.75,0.0,70.78,68.63,72.88,1073.8,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+math,dev,small=0.5 large=0.5,0.5,0.0,0.5,72.23,70.3,74.17,1834.7,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+math,dev,small=0.5 medium=0.25 large=0.25,0.5,0.25,0.25,70.27,68.3,72.23,1376.6,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+math,dev,small=0.5 medium=0.5,0.5,0.5,0.0,68.3,66.17,70.4,918.5,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+math,dev,small=0.75 large=0.25,0.75,0.0,0.25,67.78,65.63,69.92,1221.3,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+math,dev,small=0.75 medium=0.25,0.75,0.25,0.0,65.82,63.6,68.03,763.2,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
+math,dev,small=1,1.0,0.0,0.0,63.33,60.87,65.8,607.9,week5_unbudgeted_weighted_tokens,1500,analytic reference from the standalone outcomes
