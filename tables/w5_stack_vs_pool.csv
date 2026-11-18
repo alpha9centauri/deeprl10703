@@ -1,0 +1,5 @@
+dataset,model,split,week1_accuracy,canonical_restack_accuracy,canonical_n,stack_effect,stack_ci_low,stack_ci_high,stack_effect_real,new_split_accuracy,new_split_n,pool_effect,pool_se,pool_bound_95,pool_effect_real,total_vs_week1,B,boot_seed
+gsm8k,small,dev,74.91,74.0,1319,-0.91,-2.12,0.23,False,86.33,1500,12.34,1.5,2.94,True,11.43,10000,20261116
+gsm8k,large,dev,91.74,91.89,1319,0.15,-0.53,0.83,False,95.53,1500,3.65,0.92,1.81,True,3.8,10000,20261116
+math,small,dev,54.8,57.2,500,2.4,-0.2,5.0,False,63.33,1500,6.13,2.54,4.98,True,8.53,10000,20261116
+math,large,dev,76.4,75.2,500,-1.2,-3.6,1.0,False,81.13,1500,5.93,2.18,4.27,True,4.73,10000,20261116

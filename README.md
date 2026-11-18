@@ -304,7 +304,9 @@ CPU only, and these rebuild everything in `tables/` and `plots/`:
 | `selfconsistency.py` | `w4_selfconsistency.csv`, `w4_vote_percorrect.csv` |
 | `random_routing.py` | `w4_random_routing.csv`, `w4_router_vs_random.csv`, `w4_curve_vs_random.csv` |
 | `bootstrap_ci.py` | `w4_bootstrap_ci.csv`, `w4_bootstrap_pairs.csv`, `w4_power.csv`, `w4_curve_gap_ci.csv` |
-| `plots.py`, `plots_week2.py`, `plots_week2b.py`, `plots_week3.py`, `plot_grpo.py` | `plots/*.png` |
+| `stack_and_pool.py` | `w5_stack_vs_pool.csv` |
+| `week5_baselines.py` | `w5_baselines.csv`, `w5_baseline_pairs.csv`, `w5_baseline_mixtures.csv`, `w5_ceiling.csv`, `w5_pool_check.csv`, `w5_baseline_by_level.csv` |
+| `plots.py`, `plots_week2.py`, `plots_week2b.py`, `plots_week3.py`, `plots_week5.py`, `plot_grpo.py` | `plots/*.png` |
 | `common.py` | paths, model ids, generation settings, prompt construction, cutting, split paths |
 
 `analyze.py` and `summarize_baselines.py` both write `baselines.csv` and agree on
@@ -874,6 +876,93 @@ near its pre-load level before another worker loads. The scheduler measures
 offline throughput, not interactive request latency. It does not expose separate
 TTFT/prefill/decode timings. The single-run summaries do not establish a routing
 gain on their own; the comparison below is what does.
+
+### A note on what the Week 5 runs do not carry
+
+The Week 5 dev runs were generated with `--logprobs`, but the committed copies have
+`gen_logprobs` removed. The field was 72% of every row and 157 MB across the six
+runs, nothing in the current analysis reads it, and the full outputs are still on
+the `handoff-rl-results` Modal volume. Re-run with `--logprobs` to rebuild it, or
+pull the originals off the volume. Everything the tables use, correctness, token
+counts and finish reasons, is committed.
+
+### The three endpoints on the new splits
+
+`week5_baselines.py` is the Week 1 to 4 baseline table redrawn on the matched
+splits with the 3B endpoint added. Nothing here is capped or checkpointed, so its
+cost column is weighted emitted tokens with no budget, which is a different
+accounting from the gateway conditions and never shares a table with them.
+
+```bash
+python scripts/week5_baselines.py --split dev
+```
+
+It requires the three models to cover the same questions, bootstraps them off one
+shared index matrix, and adds three things the endpoints alone do not give:
+
+- **Blind mixtures** on the 0.25 simplex, the control for what model mixing buys
+  with no router. Computed from the standalone outcomes, so they cost no generation.
+- **Routing headroom** (`w5_ceiling.csv`): correct if any model in the roster is,
+  charged the cheapest model that got it right. Reported for small+large and for
+  all three, with a paired interval on the difference, which is what answers
+  whether the 3B tier raises the ceiling at all rather than just filling it in.
+- **The GSM8K pool check** from `prereg/PROTOCOL.md`, on whichever split is passed.
+  The registered version uses `test`; running it on `dev` bounds the shift slightly
+  less tightly and spends no test read.
+
+### The new splits score higher than Week 1, and why
+
+The dev baselines came in well above the Week 1 numbers: the 1.5B at 86.33 on
+GSM8K against 74.91, and 63.33 on MATH against MATH-500's 54.80. That is past the
+bound the GSM8K pool check pre-registered, so both candidate causes were measured
+rather than argued about.
+
+Two things had changed at once. `stack_and_pool.py` separates them by re-running
+the Week 1 question sets on the current stack, which makes the stack comparison
+paired on identical questions and leaves the pool comparison at one fixed stack:
+
+| | Week 1 | same questions, current stack | stack effect | new split | pool effect |
+|---|---|---|---|---|---|
+| GSM8K 1.5B | 74.91 | 74.00 | -0.91 [-2.12, +0.23] | 86.33 | **+12.34** +/-2.94 |
+| GSM8K 7B | 91.74 | 91.89 | +0.15 | 95.53 | **+3.64** |
+| MATH 1.5B | 54.80 | 57.20 | +2.40 [-0.20, +5.00] | 63.33 | **+6.13** +/-4.98 |
+| MATH 7B | 76.40 | 75.20 | -1.20 [-3.60, +1.00] | 81.13 | **+5.93** +/-4.27 |
+
+Every stack effect sits inside its interval, so **the Week 1-4 frozen numbers
+stand** and nothing needs regenerating: the vllm upgrade and the
+`generation_config` fix together move accuracy by less than the noise. The gap is
+the question pool. The new splits are drawn from the datasets' train pools, and
+those questions are substantially easier for these models than the held-out
+benchmark questions, which is what the pool check was written to catch.
+
+See `prereg/PROTOCOL.md` for what the pre-registered decision rule now requires,
+including the consequence it did not anticipate: MATH `dev` and `test` are drawn
+from different pools, so for MATH the dev-to-test transfer is across pools and
+`test` should be expected to read roughly 6 points below `dev`.
+
+All four stack effects are within noise and all four pool effects are real, on two
+datasets and two model sizes, which is as clean as this separation gets.
+
+Reproduce a re-measurement with the input-file form, which never touches the
+frozen Week 1 outputs:
+
+```bash
+modal run scripts/modal_gen.py --model small --dataset gsm8k --split dev --input-path data/gsm8k_test.jsonl --run-name small-gsm8k-canonical-restack
+```
+
+### The shared stage 1 question sample
+
+`prereg/stage1_ids_gsm8k.json` and `prereg/stage1_ids_math.json` fix the 100 dev
+questions per dataset that every stage 1 condition runs on, drawn with seed 10703
+and stratified by level and subject. Reproduce either with the committed code path:
+
+```bash
+python scripts/run_gateway.py --backend mock --mode fixed --fixed-worker small --input data/splits/gsm8k_dev.jsonl --limit 100 --seed 10703 --output-dir runs/idcheck
+```
+
+The `ids.json` that writes is identical to the committed file. Pass the committed
+file to every real condition with `--ids-file`, so nobody's run draws its own
+sample and the comparisons stay matched.
 
 ### Matched comparisons across runs
 

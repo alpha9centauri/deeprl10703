@@ -192,6 +192,32 @@ Fixed now, before the numbers exist:
   shift at the resolution available and pairs that bound with covariates an order
   of magnitude smaller than the bound, which is as far as the data goes.
 
+### Outcome, recorded 2026-11-18
+
+The check was run early, on `dev` rather than `test`, because the dev generations
+existed first and `dev` is drawn from the same train pool. Both differences fall
+**outside** the bounds: small +11.42 against a bound of 2.91, large +3.79 against
+1.82. `tables/w5_pool_check.csv`.
+
+Two things had changed at once, so the gap was split (`scripts/stack_and_pool.py`,
+`tables/w5_stack_vs_pool.csv`). Re-running the Week 1 question sets on the current
+stack scores 74.00 on GSM8K against Week 1's 74.91, and 57.20 on MATH-500 against
+54.80. Paired on the same questions, both stack effects sit inside their intervals,
+so the generation stack is not the cause and the Week 1-4 frozen numbers stand. The
+remainder is the pool: +12.34 on GSM8K and +6.13 on MATH-500, both real.
+
+The decision rule therefore binds. GSM8K is reported as a train-pool result and no
+claim carries over to the canonical split. Two consequences the rule did not
+anticipate:
+
+- The same applies to MATH `train` and `dev`, which are also train-pool draws.
+- MATH `dev` and `test` come from *different* pools, so unlike GSM8K the dev-to-test
+  transfer is not within-pool. The level and subject matching in this protocol
+  equalises the marginals but demonstrably not the difficulty: MATH-500 and the new
+  MATH `dev` have nearly identical level shares and still differ by about 6 points.
+  Expect `test` to read roughly 6 points below `dev`, and treat any operating point
+  selected on `dev` as needing that shift checked rather than assumed.
+
 ## Reporting rules
 
 1. Every accuracy carries a 95% paired bootstrap interval (`bootstrap_ci.py`).
