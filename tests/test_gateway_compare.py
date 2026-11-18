@@ -143,6 +143,20 @@ class CompareTests(unittest.TestCase):
         self.assertEqual(ref.bracket_high, "medium=0.75 large=0.25")
         self.assertEqual(ref.reference_accuracy, 63.02)   # 62.5 + (12.5/75) * (65.625 - 62.5)
 
+    def test_a_gap_below_the_blind_control_is_not_called_a_tie(self):
+        """Regression: one-sided flag printed a significant loss as not distinguishable."""
+        pair = ("small", "large")
+        dirs = (self.condition("small", "gsm8k", "small", 4, [100] * 8, pair),
+                self.condition("large", "gsm8k", "large", 6, [500] * 8, pair),
+                self.condition("gw", "gsm8k", None, 1, [250] * 8, pair))
+        result = self.compare(*dirs)
+        ref = self.table("equal_cost_reference").iloc[0]
+        self.assertLess(ref.gap, 0)
+        self.assertFalse(ref.beats_blind_at_05)
+        self.assertEqual(bool(ref.loses_to_blind_at_05), bool(ref.gap_ci_high < 0))
+        self.assertTrue(ref.loses_to_blind_at_05)
+        self.assertIn("LOSES to blind", result.stdout)
+
     def test_mismatched_question_sets_are_refused(self):
         pair = ("small", "large")
         a = self.condition("small", "gsm8k", "small", 4, [100] * 8, pair)

@@ -299,6 +299,7 @@ def main():
                 "gap": round(observed, 2),
                 "gap_ci_low": round(lo, 2), "gap_ci_high": round(hi, 2),
                 "beats_blind_at_05": bool(lo > 0),
+                "loses_to_blind_at_05": bool(hi < 0),
                 "n": n, "B": B, "boot_seed": BOOT_SEED,
                 "note": "descriptive analytic reference, not a held-out deployed policy",
             })
@@ -342,7 +343,9 @@ def main():
                 print(f"  {r['dataset']:8s} {r['condition']:26s} cost "
                       f"{r['achieved_mean_cost']:7.1f}  outside the blind range")
                 continue
-            mark = "beats blind" if r["beats_blind_at_05"] else "not distinguishable"
+            mark = ("beats blind" if r["beats_blind_at_05"] else
+                    "LOSES to blind" if r["loses_to_blind_at_05"] else
+                    "not distinguishable")
             print(f"  {r['dataset']:8s} {r['condition']:26s} {r['accuracy']:6.2f} at "
                   f"{r['achieved_mean_cost']:7.1f}  gap {r['gap']:+5.2f} "
                   f"[{r['gap_ci_low']:+5.2f}, {r['gap_ci_high']:+5.2f}]  {mark}")

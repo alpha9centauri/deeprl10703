@@ -1,0 +1,6 @@
+dataset,condition,achieved_mean_cost,in_range,bracket_low,bracket_high,accuracy,reference_accuracy,gap,gap_ci_low,gap_ci_high,beats_blind_at_05,loses_to_blind_at_05,n,B,boot_seed,note
+gsm8k,s1-gsm8k-gw2,470.2,True,small=0.5 medium=0.5,small=0.25 medium=0.75,88.0,90.75,-2.75,-6.55,0.38,False,False,100.0,10000.0,20261116.0,"descriptive analytic reference, not a held-out deployed policy"
+gsm8k,s1-gsm8k-gw3,296.7,False,,,,,,,,,,,,,achieved cost lies outside the registered blind range; an equal-cost comparison is unavailable
+gsm8k,s1-gsm8k-gw3-initial,297.4,False,,,,,,,,,,,,,achieved cost lies outside the registered blind range; an equal-cost comparison is unavailable
+gsm8k,s1-gsm8k-conf2,388.7,True,small=0.75 medium=0.25,small=0.5 medium=0.5,90.0,89.36,0.64,-3.75,4.74,False,False,100.0,10000.0,20261116.0,"descriptive analytic reference, not a held-out deployed policy"
+gsm8k,s1-gsm8k-conf3,315.9,True,small=1,small=0.75 medium=0.25,90.0,88.12,1.88,-1.96,5.76,False,False,100.0,10000.0,20261116.0,"descriptive analytic reference, not a held-out deployed policy"
