@@ -1,0 +1,7 @@
+dataset,worker,n,unbudgeted_accuracy,budgeted_accuracy,diff,ci_low,ci_high,real,budget_limit,token_limit,B,boot_seed
+gsm8k,small,100,88.0,88.0,0.0,-3.0,3.0,False,0,1,10000,20261116
+gsm8k,medium,100,95.0,93.0,-2.0,-5.0,0.0,False,1,0,10000,20261116
+gsm8k,large,100,94.0,89.0,-5.0,-10.0,-1.0,True,10,0,10000,20261116
+math,small,100,65.0,58.0,-7.0,-12.0,-3.0,True,0,9,10000,20261116
+math,medium,100,74.0,72.0,-2.0,-8.0,3.0,False,14,0,10000,20261116
+math,large,100,84.0,45.0,-39.0,-49.0,-29.0,True,64,0,10000,20261116

@@ -1,0 +1,7 @@
+dataset,condition,mode,mean_switches,first_workers,transitions
+gsm8k,s1-gsm8k-small,fixed,0.0,"{""small"": 100}",{}
+gsm8k,s1-gsm8k-medium,fixed,0.0,"{""medium"": 100}",{}
+gsm8k,s1-gsm8k-large,fixed,0.0,"{""large"": 100}",{}
+gsm8k,s1-gsm8k-gw2,checkpoint,0.12,"{""small"": 82, ""large"": 18}","{""large->small"": 12}"
+gsm8k,s1-gsm8k-gw3,checkpoint,0.03,"{""small"": 100}","{""small->medium"": 2, ""small->large"": 1}"
+gsm8k,s1-gsm8k-gw3-initial,initial,0.0,"{""small"": 100}",{}

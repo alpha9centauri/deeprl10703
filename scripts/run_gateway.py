@@ -11,7 +11,7 @@ import sys
 import time
 from collections import defaultdict
 from dataclasses import asdict
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from common import INSTRUCTION, ROOT, read_jsonl, write_jsonl
@@ -329,7 +329,7 @@ def main():
     write_json(args.output_dir / "ids.json", [e.id for e in episodes])
     manifest = {
         "schema_version": 1, "status": "initializing", "synthetic": args.backend == "mock",
-        "created_at_utc": datetime.now(UTC).isoformat(),
+        "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "token_unit": "mock_character" if args.backend == "mock" else "model_token",
         "config": asdict(config), "arguments": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
         "input_path": str(args.input.resolve()), "input_sha256": hashlib.sha256(args.input.read_bytes()).hexdigest(),
