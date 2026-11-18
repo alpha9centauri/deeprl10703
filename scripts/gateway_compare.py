@@ -115,19 +115,25 @@ def interval(draws):
 
 
 def envelope(scored):
-    """Best expected accuracy at each distinct policy cost, as (cost, index) pairs.
+    """The blind frontier as (cost, index) pairs: what is actually buyable at a cost.
 
-    Several registered policies can land on the same cost, and interpolating from
-    whichever one happened to be enumerated first would make the control arbitrary.
-    Taking the strongest blind policy at each cost is the choice that cannot flatter
-    the router.
+    Several registered policies can land on the same cost, so the strongest at each
+    cost wins; and a policy that costs more while scoring less is dominated, because
+    the cheaper one is always available instead. Dropping those keeps the frontier
+    non-decreasing. Both rules push the reference up, which is the direction that
+    cannot flatter the router.
     """
     best = {}
     for i, acc, cost in scored:
         key = round(cost, 6)
         if key not in best or acc > best[key][1]:
             best[key] = (i, acc)
-    return sorted((cost, i) for cost, (i, _) in best.items())
+    out, ceiling = [], float("-inf")
+    for cost, (i, acc) in sorted(best.items()):
+        if acc > ceiling:
+            out.append((cost, i))
+            ceiling = acc
+    return out
 
 
 def bracket(target, curve):

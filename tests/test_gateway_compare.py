@@ -138,7 +138,10 @@ class CompareTests(unittest.TestCase):
         self.assertCountEqual(tied, ["medium=1", "small=0.75 large=0.25"])
         ref = self.table("equal_cost_reference").iloc[0]
         self.assertEqual(ref.bracket_low, "medium=1")
-        self.assertEqual(ref.reference_accuracy, 60.94)   # 62.5 + 0.5 * (59.375 - 62.5)
+        # the policy at cost 225 scores 59.38, below what cost 200 already buys, so
+        # it is dominated and the frontier skips to the next policy that improves
+        self.assertEqual(ref.bracket_high, "medium=0.75 large=0.25")
+        self.assertEqual(ref.reference_accuracy, 63.02)   # 62.5 + (12.5/75) * (65.625 - 62.5)
 
     def test_mismatched_question_sets_are_refused(self):
         pair = ("small", "large")
