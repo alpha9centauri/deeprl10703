@@ -44,6 +44,10 @@ class CompareTests(unittest.TestCase):
                 for i, q in enumerate(IDS)]
         events = [{"event": "segment", "id": q, "worker": worker, "prior_worker": None,
                    "validation_error": None} for q in IDS]
+        (d / "summary.json").write_text(json.dumps({
+            "router_p50_wall_s": 0.02, "router_p95_wall_s": 0.05, "fallback_rate": 0.0,
+            "capped_rate": 0.0, "memory": {"peak_used_bytes": 1234}, "wall_s": 60.0,
+            "timing_scope": "offline_measured"}))
         (d / "scored.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
         (d / "events.jsonl").write_text("".join(json.dumps(e) + "\n" for e in events))
         return d
@@ -73,6 +77,10 @@ class CompareTests(unittest.TestCase):
         self.assertEqual(ci.loc["small", "achieved_mean_cost"], 100.0)
         self.assertEqual(ci.loc["gw", "budget_cap_per_question"], 2048)
         self.assertEqual(ci.loc["gw", "cost_accounting"], COST_SCOPE)
+        # the controller and memory measures the report needs come from summary.json
+        self.assertEqual(ci.loc["gw", "router_p95_s"], 0.05)
+        self.assertEqual(ci.loc["gw", "peak_memory_bytes"], 1234)
+        self.assertEqual(ci.loc["gw", "timing_scope"], "offline_measured")
 
         # pairs are built in the order the runs were passed, so a is small here
         pairs = self.table("gateway_pairs")

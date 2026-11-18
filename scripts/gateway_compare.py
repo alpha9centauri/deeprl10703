@@ -48,6 +48,9 @@ def load_condition(directory):
     rows = sorted(read_jsonl(directory / "scored.jsonl"), key=lambda r: r["id"])
     events = read_jsonl(directory / "events.jsonl")
     cfg = manifest["config"]
+    # gateway_summary.py wrote this alongside scored.jsonl; the controller timing and
+    # memory the report needs are measured there, not recoverable from the rows
+    summary = json.loads((directory / "summary.json").read_text())
 
     first = {}
     for e in events:
@@ -75,6 +78,13 @@ def load_condition(directory):
         "first_workers": Counter(first.get(r["id"]) for r in rows),
         "transitions": switched,
         "cost_is_lower_bound": any(not r["accounting_complete"] for r in rows),
+        "router_p50_s": summary["router_p50_wall_s"],
+        "router_p95_s": summary["router_p95_wall_s"],
+        "fallback_rate": summary["fallback_rate"],
+        "capped_rate": summary["capped_rate"],
+        "peak_memory_bytes": (summary["memory"] or {}).get("peak_used_bytes"),
+        "run_wall_s": summary["wall_s"],
+        "timing_scope": summary["timing_scope"],
     }
 
 
@@ -178,7 +188,11 @@ def main():
                 "cost_is_lower_bound": c["cost_is_lower_bound"],
                 "cost_accounting": c["cost_scope"],
                 "eos_rate": round(float(c["eos"].mean()), 4),
+                "capped_rate": c["capped_rate"], "fallback_rate": c["fallback_rate"],
                 "mean_switches": round(float(c["switches"].mean()), 3),
+                "router_p50_s": c["router_p50_s"], "router_p95_s": c["router_p95_s"],
+                "peak_memory_bytes": c["peak_memory_bytes"],
+                "run_wall_s": c["run_wall_s"], "timing_scope": c["timing_scope"],
                 **{f"tokens_{w}": t for w, t in c["tokens"].items()},
                 "n": n, "B": B, "boot_seed": BOOT_SEED,
             })

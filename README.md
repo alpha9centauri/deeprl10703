@@ -890,7 +890,7 @@ point of sharing one `ids.json`.
 
 | Table | Contents |
 |---|---|
-| `w5_gateway_ci.csv` | Accuracy with a 95% paired bootstrap interval, achieved mean and p95 cost against the per-question cap, emitted tokens by model |
+| `w5_gateway_ci.csv` | Accuracy with a 95% paired bootstrap interval, achieved mean and p95 cost against the per-question cap, emitted tokens by model, completion and fallback rates, controller p50/p95 time, peak memory and run duration |
 | `w5_gateway_pairs.csv` | Paired bootstrap difference for every pair of conditions |
 | `w5_gateway_power.csv` | Discordance per pair, questions needed for 80% power at 1 point, and the difference the current n can actually resolve |
 | `w5_blind_mixtures.csv` | The registered blind policies on the 0.25 simplex, with expected accuracy and cost |
