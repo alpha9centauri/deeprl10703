@@ -872,6 +872,44 @@ are logged separately. Real peak memory is sampled device-wide with NVML every
 100 ms. It can include other processes and miss shorter peaks. Memory must return
 near its pre-load level before another worker loads. The scheduler measures
 offline throughput, not interactive request latency. It does not expose separate
-TTFT/prefill/decode timings. Paired comparisons, blind-mixture controls and report
-plots remain later analysis work. The single-run summaries do not establish a
-routing gain.
+TTFT/prefill/decode timings. The single-run summaries do not establish a routing
+gain on their own; the comparison below is what does.
+
+### Matched comparisons across runs
+
+`gateway_compare.py` joins finished runs by question ID and writes the report
+tables. Score each run first, then pass the directories:
+
+```bash
+python scripts/gateway_compare.py runs/s1-gsm8k-small runs/s1-gsm8k-medium runs/s1-gsm8k-large runs/s1-gsm8k-gw3
+```
+
+Conditions are grouped by dataset and must cover the same questions. A mismatch is
+refused rather than quietly intersected, since the matched comparison is the whole
+point of sharing one `ids.json`.
+
+| Table | Contents |
+|---|---|
+| `w5_gateway_ci.csv` | Accuracy with a 95% paired bootstrap interval, achieved mean and p95 cost against the per-question cap, emitted tokens by model |
+| `w5_gateway_pairs.csv` | Paired bootstrap difference for every pair of conditions |
+| `w5_gateway_power.csv` | Discordance per pair, questions needed for 80% power at 1 point, and the difference the current n can actually resolve |
+| `w5_blind_mixtures.csv` | The registered blind policies on the 0.25 simplex, with expected accuracy and cost |
+| `w5_equal_cost_reference.csv` | Each routed condition against the blind reference interpolated at its achieved cost |
+| `w5_gateway_routing.csv` | First worker, mean switches and transition counts |
+
+B = 10000 resamples drawn from one shared index matrix per dataset, seed 20261116,
+the same methodology as `bootstrap_ci.py`, so every difference is paired on the
+same questions.
+
+Blind mixtures need no extra generation. A blind policy picks its worker without
+seeing the question, so its expected per-question correctness is the weighted mean
+of the standalone outcomes and its cost the weighted mean of theirs. Where several
+registered policies land on the same cost, the reference takes the most accurate of
+them, which is the choice that cannot flatter the router. A routed condition whose
+achieved cost falls outside the registered blind range is reported as having no
+equal-cost comparison rather than compared against an extrapolation.
+
+Dev intervals here are descriptive. At 100 questions the smallest paired difference
+this design can resolve is roughly 5 to 8 points, so stage 1 establishes mechanics
+and the claims need the expansion stage. The accuracy-versus-cost plot is still to
+come, in its own `plots_week5.py` to match the other weeks.
