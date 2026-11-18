@@ -2,9 +2,8 @@
 import json
 from dataclasses import dataclass, field
 
-# MODELS lives in common.py so the gateway, the batch generation path and the
-# Modal workers cannot disagree about which three models these are. Its order is
-# the capability ranking that --upward-only depends on.
+# MODELS lives in common.py so the gateway, the batch path and the Modal workers
+# cannot disagree about which three models these are.
 from common import MODELS
 WEIGHTS = {"small": 1, "medium": 2, "large": 5}
 ROUTER_MODEL = "convaiinnovations/laya-multilingual"

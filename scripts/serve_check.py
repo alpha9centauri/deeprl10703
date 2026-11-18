@@ -1,24 +1,15 @@
 """Send one question to a deployed model worker and check what comes back.
 
-A standing check on the serving contract in modal_serve.py, and a worked example of
-it for the gateway: the request carries REQUEST_DEFAULTS, the user message is built
-by common.user_message, a 503 is retried rather than treated as a failure, and the
-token count is read off the response.
+A standing check on modal_serve.py's serving contract, and a worked example of it:
+REQUEST_DEFAULTS on the request, the user message from common.user_message, 503
+retried rather than failed, the token count read off the response, and the answer
+scored against the split's gold so fluent nonsense does not read as healthy.
 
     python scripts/serve_check.py --url https://...modal.direct --model small
 
-Two ways to authenticate, because the endpoints are not public:
-
-    --auth modal-curl   the default. Signs with your local Modal CLI login, so it
-                        needs no credential of its own. Modal's own docs call it
-                        debugging-only, since the API round trip adds latency.
-    --auth headers      Modal-Key / Modal-Secret from the environment, read from
-                        MODAL_KEY and MODAL_SECRET. This is the path a gateway
-                        takes: create a proxy-auth token in the Modal dashboard
-                        under Settings -> Proxy Auth Tokens. Never commit it.
-
-Scores the answer against the split's gold, so a worker returning fluent nonsense
-does not read as healthy.
+The endpoints are not public. --auth modal-curl, the default, signs with your local
+Modal CLI login and needs no credential of its own. --auth headers reads MODAL_KEY
+and MODAL_SECRET, which is the path the gateway takes.
 """
 import argparse
 import json
@@ -39,7 +30,7 @@ BACKOFF = 15
 
 
 def post(endpoint, body, auth):
-    """One POST. Returns (status, text) rather than raising, so 503 can be retried."""
+    """One POST, returning (status, text) rather than raising so 503 can be retried."""
     payload = json.dumps(body)
     if auth == "modal-curl":
         r = subprocess.run(
@@ -70,9 +61,8 @@ def post(endpoint, body, auth):
 def ask(url, model, question, auth):
     """POST one chat completion, retrying while the container is still cold.
 
-    Modal servers answer 503 until a container is listening and do not queue the
-    request meanwhile, so the retry is the caller's job -- the gateway needs this
-    same loop. A cold start is a weight load plus a vllm engine init.
+    Modal answers 503 until a container is listening and does not queue the request
+    meanwhile, so retrying is the caller's job. The gateway needs this same loop.
     """
     body = {"model": model,
             "messages": [{"role": "user", "content": user_message(question)}],

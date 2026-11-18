@@ -333,9 +333,8 @@ def main():
         "worker_instruction": INSTRUCTION, "precision": "synthetic" if args.backend == "mock" else "bfloat16",
         "decoding": {"temperature": 0, "generation_config": "vllm", "skip_special_tokens": True},
         "execution": "offline_rounds",
-        # remote wall time includes queueing and cold starts on someone else's
-        # machine, and device memory is not observable at all, so it is not the
-        # same measurement as the in-process backend's
+        # remote wall time includes queueing and cold starts, so it is not the same
+        # measurement as the in-process backend's
         "timing_scope": {"mock": "mock_host_only", "vllm": "offline_measured",
                          "remote": "remote_wall_includes_queue_and_cold_start"}[args.backend],
         "cost_scope": "weighted emitted worker tokens; excludes controller, prefill, and loading",

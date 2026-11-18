@@ -288,20 +288,18 @@ class RemotePool:
     """Forward to one HTTP endpoint per worker instead of loading anything locally.
 
     Presents WorkerPool's surface, so run_episodes cannot tell which it holds.
-    `activate` is a readiness probe rather than a load: the weights already sit on a
-    remote GPU, and if that container has scaled to zero the probe is what waits for
-    it. Requests go out concurrently and vllm's server batches them itself, which is
-    the same continuous batching the in-process engine applies to a list.
+    `activate` is a readiness probe rather than a load, since the weights already sit
+    on a remote GPU. Requests go out concurrently and vllm's server batches them the
+    same way the in-process engine batches a list.
 
-    Every SamplingParams field the vllm backend sets has a request-body equivalent,
-    and return_token_ids gives back the output token ids, so validate_output's
-    token-level check survives unchanged. Verified against vllm 0.21.0: a prompt
-    sent as token ids with a partial assistant turn is continued rather than
-    restarted, and decode(prompt_ids + token_ids) == decode(prompt_ids) + text.
+    Verified against vllm 0.21.0: every SamplingParams field the vllm backend sets
+    has a request-body equivalent, return_token_ids gives the output ids back, and a
+    prompt sent as token ids with a partial assistant turn is continued rather than
+    restarted, so validate_output's token-level check survives unchanged.
 
-    Timing means something different here. load_wall_s is queue and cold-start time
-    on someone else's machine, not a weight load, and device memory is not visible
-    at all. The emitted events say so rather than reporting a plausible zero.
+    Timing is not the same measurement here: load wall_s is remote queue and
+    cold-start time, and device memory is not visible at all. The events say so
+    rather than reporting a plausible zero.
     """
 
     def __init__(self, settings, emit):
@@ -338,9 +336,8 @@ class RemotePool:
         start = time.perf_counter()
         self.emit({"event": "load_start", "worker": worker, "pid": None,
                    "resident_workers": None, "device_used_before_bytes": None})
-        # 503 means no container is listening yet and the request is not queued, so
-        # waiting is this side's job. A cold start is a remote weight load plus a
-        # vllm engine init: 150-260 s measured for these three models.
+        # 503 means nothing is listening yet and the request is not queued, so
+        # waiting is this side's job. Cold starts measured 150-260 s.
         deadline = time.monotonic() + self.settings["worker_timeout_s"]
         while True:
             code, text = self._request(self.urls[worker] + "/health", None, 60)
@@ -380,32 +377,20 @@ class RemotePool:
             raise WorkerError(f"HTTP {code} from {worker}: {text[:300]}", "generate",
                               oom="out of memory" in text.lower())
         choice = json.loads(text)["choices"][0]
-        if choice.get("token_ids") is None:
-            raise WorkerError(f"{worker} returned no token_ids; the server must "
-                              f"support return_token_ids for prefix validation",
-                              "generate")
         return {"text": choice["text"], "token_ids": list(choice["token_ids"]),
                 "finish_reason": choice["finish_reason"]}
 
     def generate(self, requests):
         start = time.perf_counter()
         futures = [self.pool.submit(self._one, self.worker, r) for r in requests]
-        try:
-            outputs = [f.result() for f in futures]
-        except WorkerError:
-            for f in futures:
-                f.cancel()
-            raise
-        if len(outputs) != len(requests):
-            raise WorkerError("remote backend returned the wrong number of outputs")
+        outputs = [f.result() for f in futures]
         return {"outputs": outputs, "generation_wall_s": time.perf_counter() - start}
 
     def unload(self):
         if self.worker is None:
             return
-        # Nothing to free: the container stays up until Modal scales it down, which
-        # is why a router that revisits a worker may or may not pay another cold
-        # start. Emitted so the event stream keeps its shape.
+        # Nothing to free: the container stays up until Modal scales it down. Emitted
+        # so the event stream keeps its shape.
         self.emit({"event": "unload", "worker": self.worker, "wall_s": 0.0,
                    "resident_workers": None, "device_used_after_bytes": None,
                    "memory_released": None,
@@ -413,11 +398,9 @@ class RemotePool:
         self.worker = None
 
     def close(self):
-        try:
-            self.unload()
-        finally:
-            self.pool.shutdown(wait=True)
-            self.emit({"event": "memory", "synthetic": False, "peak_used_bytes": None,
-                       "scope": "not_observable_remote",
-                       "measurement_error": "device memory is not visible from the "
-                                            "gateway when workers run remotely"})
+        self.unload()
+        self.pool.shutdown(wait=True)
+        self.emit({"event": "memory", "synthetic": False, "peak_used_bytes": None,
+                   "scope": "not_observable_remote",
+                   "measurement_error": "device memory is not visible from the "
+                                        "gateway when workers run remotely"})

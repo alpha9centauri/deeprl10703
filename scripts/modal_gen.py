@@ -1,25 +1,20 @@
 """Batch generation on Modal: three-model baselines over the Week 5 splits.
 
-run_gen.py cannot do this. It refuses to start unless CUDA_VISIBLE_DEVICES is "1",
-and requirements-gpu.txt pins vllm to 0.19.1 because the lab box runs driver 530.
-Modal has current drivers, so the pin goes away here.
+run_gen.py cannot do this: it refuses to start unless CUDA_VISIBLE_DEVICES is "1",
+and requirements-gpu.txt pins vllm to 0.19.1 for the lab box's driver 530. Modal has
+current drivers, so the pin goes away here. The cost of that is real: batched greedy
+decoding is not bit-for-bit reproducible across vllm versions, so these generations
+are not comparable to the Week 1-4 numbers. All three models are generated here with
+the version on every row, which is what PROTOCOL.md rule 2 needs to be checkable.
 
-That has a cost worth stating plainly: vllm's batched greedy decoding is not
-bit-for-bit reproducible across versions, so these generations are NOT comparable
-to the Week 1-4 numbers, which came from 0.19.1 on the lab box. Every number in one
-table has to come from one stack (PROTOCOL.md rule 2). All three models are
-generated here, with the version recorded on every row, so the stack is auditable.
-
-Output goes to a Modal volume in exactly the shape score.py reads, so the whole
-CPU analysis path works unchanged:
+Output lands on a Modal volume in the shape score.py already reads:
 
     modal run scripts/modal_gen.py --model small --dataset gsm8k --split dev
     modal volume get handoff-rl-results small-gsm8k-dev.jsonl results/raw/
     python scripts/score.py --run small-gsm8k-dev
 
-One container per model, each holding a whole GPU, so there is nothing to split and
-no memory contention. This is batch generation only — the live endpoints the
-gateway routes to are a separate concern and do not belong in a measurement path.
+One container per model, each holding a whole GPU. Batch generation only; the live
+endpoints in modal_serve.py are a separate path and never share a table with this one.
 """
 import json
 import sys
@@ -43,10 +38,6 @@ from common import (
     split_file,
 )
 
-# The vllm pin, the model ids and the GPU each model gets all live in common.py,
-# shared with modal_serve.py so the demo cannot drift from the measurements.
-GPUS = MODAL_GPUS
-
 CHUNK = 256
 TIMEOUT = 4 * 60 * 60          # max allowed is 24 h; a split should take well under 1
 APP = "handoff-rl-gen"
@@ -57,8 +48,7 @@ image = (
     .entrypoint([])
     .uv_pip_install(f"vllm=={VLLM_VERSION}", f"transformers=={TRANSFORMERS_VERSION}")
     .env({"HF_XET_HIGH_PERFORMANCE": "1"})
-    # the prompt must be built by the same code the frozen runs used, so the
-    # repo's own common.py goes in rather than a copy of its constants
+    # the repo's own common.py, so prompts are built by the code the frozen runs used
     .add_local_file(str(SCRIPTS / "common.py"), "/root/common.py")
 )
 
@@ -76,12 +66,10 @@ app = modal.App(APP)
 
 
 def generate(model_key, rows, run_name, dataset, split, logprobs):
-    """Greedy-decode every row and write results/<run_name>.jsonl to the volume.
+    """Greedy-decode every row and write /outputs/<run_name>.jsonl on the volume.
 
-    Runs inside the container. Rewrites the whole file each chunk, like
-    run_gen.py, so a crash mid-run leaves a readable partial file rather than
-    nothing. Record shape matches run_gen.py's baseline mode exactly, plus the
-    stack provenance the comparability rule needs.
+    Rewrites the file each chunk, like run_gen.py, so a crash leaves a readable
+    partial. Record shape is run_gen.py's baseline mode plus stack provenance.
     """
     sys.path.insert(0, "/root")
     from common import MAX_MODEL_LEN, MAX_TOKENS, TEMPERATURE, GPU_MEM_UTIL, chat_prefix
@@ -94,12 +82,10 @@ def generate(model_key, rows, run_name, dataset, split, logprobs):
     tok = AutoTokenizer.from_pretrained(model_id)
     prompts = [chat_prefix(tok, r["question"]) for r in rows]
 
-    # generation_config="vllm" ignores the model's own generation_config.json.
-    # Qwen2.5-Instruct ships do_sample with temperature 0.7, top_p 0.8, top_k 20 and
-    # a repetition_penalty of 1.1 (1.5B) or 1.05 (3B, 7B). temperature=0 below
-    # overrides the temperature but NOT the repetition penalty, which reweights the
-    # logits and so changes which token is argmax -- greedy decoding stops being
-    # greedy. gateway_workers.py passes the same, so all Week 5 paths agree.
+    # Qwen2.5-Instruct ships a repetition_penalty of 1.1 (1.5B) or 1.05 (3B, 7B),
+    # which temperature=0 does not override: it reweights the logits and changes
+    # which token is argmax, so greedy stops being greedy. generation_config="vllm"
+    # ignores the checkpoint's defaults. All three Week 5 paths pass this.
     llm = LLM(model=model_id, max_model_len=MAX_MODEL_LEN,
               gpu_memory_utilization=GPU_MEM_UTIL, generation_config="vllm")
     sp = SamplingParams(temperature=TEMPERATURE, max_tokens=MAX_TOKENS,
@@ -130,10 +116,9 @@ def generate(model_key, rows, run_name, dataset, split, logprobs):
                 "gen_token_ids": list(c.token_ids),
                 "finish_reason": c.finish_reason,
                 "full_answer": c.text,
-                # provenance: which stack produced this, so tables cannot mix two
                 "split": split,
                 "vllm_version": vllm.__version__,
-                "gpu": GPUS[model_key],
+                "gpu": MODAL_GPUS[model_key],
             }
             if logprobs:
                 lp = []
@@ -165,23 +150,22 @@ def generate(model_key, rows, run_name, dataset, split, logprobs):
           f"hit the {MAX_TOKENS}-token cap {trunc}")
     return {"run_name": run_name, "n": len(done), "wall_min": wall / 60,
             "mean_gen_tokens": mean_tok, "hit_cap": trunc,
-            "vllm_version": vllm.__version__, "gpu": GPUS[model_key],
+            "vllm_version": vllm.__version__, "gpu": MODAL_GPUS[model_key],
             "model": model_id}
 
 
-# One function per model because Modal fixes gpu= at decoration time. Three thin
-# wrappers beat a factory here: the GPU each model gets is visible in the source.
-@app.function(image=image, gpu=GPUS["small"], volumes=VOLUMES, timeout=TIMEOUT)
+# One function per model because Modal fixes gpu= at decoration time.
+@app.function(image=image, gpu=MODAL_GPUS["small"], volumes=VOLUMES, timeout=TIMEOUT)
 def gen_small(rows, run_name, dataset, split, logprobs):
     return generate("small", rows, run_name, dataset, split, logprobs)
 
 
-@app.function(image=image, gpu=GPUS["medium"], volumes=VOLUMES, timeout=TIMEOUT)
+@app.function(image=image, gpu=MODAL_GPUS["medium"], volumes=VOLUMES, timeout=TIMEOUT)
 def gen_medium(rows, run_name, dataset, split, logprobs):
     return generate("medium", rows, run_name, dataset, split, logprobs)
 
 
-@app.function(image=image, gpu=GPUS["large"], volumes=VOLUMES, timeout=TIMEOUT)
+@app.function(image=image, gpu=MODAL_GPUS["large"], volumes=VOLUMES, timeout=TIMEOUT)
 def gen_large(rows, run_name, dataset, split, logprobs):
     return generate("large", rows, run_name, dataset, split, logprobs)
 
@@ -216,7 +200,7 @@ def main(model: str, dataset: str, split: str, logprobs: bool = False,
                          f"or pass --run-name to generate under a different name.")
 
     print(f"{run_name}: {len(rows)} questions from {path.name} -> {MODELS[model]} "
-          f"on {GPUS[model]}, vllm {VLLM_VERSION}")
+          f"on {MODAL_GPUS[model]}, vllm {VLLM_VERSION}")
     summary = FUNCS[model].remote(rows, run_name, dataset, split, logprobs)
     print(json.dumps(summary, indent=2))
     print(f"\nnow bring it down and score it:\n"

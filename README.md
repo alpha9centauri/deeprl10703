@@ -319,7 +319,7 @@ produced, and not needed to rebuild anything:
 
 `modal_gen.py`, `modal_serve.py` and `serve_check.py` are the exceptions: the GPU
 work happens in Modal containers, so the machine you launch them from needs no GPU
-— only `requirements-modal.txt`.
+just `requirements-modal.txt`.
 
 `score.py` is CPU-only but scores a raw run, so it is listed with generation.
 
@@ -617,7 +617,7 @@ log-prob of each generated token and does not change decoding, which stays greed
 container each. This is the path the decision-model gateway routes to; it is **not**
 the path report numbers come from, and the gap is measured rather than assumed.
 `gsm8k-train-04730` through both paths gives an identical 103-token prompt, the same
-model, temperature 0 and the same correct answer — in **425** completion tokens
+model, temperature 0 and the same correct answer, in **425** completion tokens
 served against **443** batched. The difference is real, and it is on the project's
 own cost axis. Its *cause* is not established: both runs predate the
 `--generation-config vllm` fix noted below, and offline `LLM()` and `vllm serve` may
@@ -631,7 +631,7 @@ tables, not a measurement of batching.
 a `repetition_penalty` of 1.1 for the 1.5B and 1.05 for the 3B and 7B. Current vLLM
 reads that file by default. Asking for `temperature: 0` overrides the temperature
 but **not** the repetition penalty, which reweights the logits and therefore changes
-which token is argmax — so "greedy" decoding silently stops being greedy, by a
+which token is argmax, so "greedy" decoding silently stops being greedy, by a
 different amount per model. Both Modal paths now pass `generation_config=vllm` to
 ignore the file, matching what `gateway_workers.py` already did locally. Any run
 produced before that is on a different sampling path.
@@ -645,8 +645,8 @@ modal deploy scripts/modal_serve.py
 ```
 
 One URL per model, each requiring a Modal proxy-auth token, so the credits behind
-them are not public. `model` in the request body is the short key — `small`, `medium`
-or `large` — not the Hugging Face id; each server answers to its own key only.
+them are not public. `model` in the request body is the short key (`small`, `medium`
+or `large`), not the Hugging Face id; each server answers to its own key only.
 
 Four things a caller has to get right, none of them enforceable server-side:
 
@@ -658,7 +658,7 @@ Four things a caller has to get right, none of them enforceable server-side:
   caller too would apply it twice.
 - keep the workers warm for the length of a routing run. `min_containers` is 0, so
   an idle worker scales down after `scaledown_window` (5 min) and the next request
-  to it pays a full cold start — measured at 150 s, 194 s and 256 s for the 1.5B, 3B
+  to it pays a full cold start, measured at 150 s, 194 s and 256 s for the 1.5B, 3B
   and 7B. A router that returns to a worker after a gap would pay that repeatedly,
   which is worse than the ~110 s a local reload costs. Serving only beats loading
   in-process if all three stay resident, and three resident GPUs bill while idle.
@@ -702,7 +702,7 @@ repeat the flag. `modal_serve.WORKER_URLS` holds the current ones.
 The remote path is a faithful translation, not an approximation. It posts
 `prompt_token_ids` straight through as an integer array, asks for
 `return_token_ids`, and every `SamplingParams` field the in-process backend sets has
-a request-body equivalent — so `validate_output`'s token-level prefix check works
+a request-body equivalent, so `validate_output`'s token-level prefix check works
 unchanged. Verified against vLLM 0.21.0: a prompt carrying a partial assistant turn
 is continued rather than restarted, and
 `decode(prompt_ids + token_ids) == decode(prompt_ids) + text` holds.
