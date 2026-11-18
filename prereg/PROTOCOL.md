@@ -311,6 +311,27 @@ by 9.0 points [1.0, 17.0] while spending 27% less. Controller latency is not the
 obstacle either way: the confidence rule costs microseconds at p95 against Laya's
 0.28 to 1.11 s, and the chat's 20 ms hypothesis is comfortable for both.
 
+### How much was available to win
+
+`tables/w5_s1_routing_ceiling.csv`. Picking the cheapest worker that gets each
+question right reaches 96.0 [92.0, 99.0] on GSM8K at an oracle cost of 334, and
+79.0 [71.0, 87.0] on MATH at 732. The MATH figure is the striking one: a perfect
+per-question chooser scores 16 points above the three-worker confidence controller
+while spending slightly *less* than it does, so the headroom is real and is not
+bought with budget.
+
+The two datasets differ in how much of that is reachable. All three workers agree
+on 82% of GSM8K questions and no worker answers 4%, leaving 14% where the choice
+can matter at all. On MATH the unanimous share is 33% and 21% are answered by
+nobody, leaving 46%. This is the cleaner explanation of why GSM8K resolves nothing
+at n = 100: there is little there to resolve, and raising n is the wrong lever.
+
+Measured as the share of the gap between always-small and the ceiling, the
+three-worker controller captures 0.24 on MATH and 0.25 on GSM8K, and always-medium
+captures 0.67 and 0.62. The best fixed policy captures more of the routing gap than
+the router does, on both datasets. That is the bar, and it is the number the report
+leads with rather than the margin over always-small.
+
 ### A verdict bug, and the rule it changes
 
 `gateway_compare.py` tested the blind gap one-sided, so `beats_blind_at_05` read
@@ -332,7 +353,13 @@ is checked against a known loss, not only a known win, before it is trusted.
    any n this project will ever have.
 4. Every routing system is also reported against the blind random-routing line at
    equal cost (`random_routing.py`). Beating small-alone and big-alone is not
-   enough; the floor is what a coin flip buys at the same budget.
+   enough; the floor is what a coin flip buys at the same budget. It is reported
+   against the ceiling too (`routing_ceiling.py`): the policy that picks the
+   cheapest worker that gets each question right, which bounds every
+   one-worker-per-question policy and makes a routing gain legible as a share of
+   what was available rather than as a bare point difference. A checkpoint policy
+   may exceed that ceiling, since switching mid-solution can assemble an answer no
+   single worker produced, and that would be a finding rather than an error.
 5. `c_b` is swept over {3, 5, 10} with 5 as the headline, and every table states
    its cost accounting — `week1_prefix` or `week2_full_small` for Weeks 1-4,
    `week5_unbudgeted_weighted_tokens` for the uncapped Week 5 baselines, and for

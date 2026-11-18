@@ -1,0 +1,17 @@
+dataset,n,ceiling_accuracy,ceiling_ci_low,ceiling_ci_high,oracle_mean_cost,unanimous_rate,none_right_rate,cost_accounting,B,boot_seed,oracle_picks_small,oracle_picks_medium,oracle_picks_large,condition,accuracy,mean_cost,headroom,headroom_ci_low,headroom_ci_high,share_of_gap_captured
+gsm8k,100,96.0,92.0,99.0,334.1,0.82,0.04,"weighted emitted worker tokens; excludes controller, prefill, and loading",10000,20261116,91,8,1,s1-gsm8k-conf2,90.0,388.7,6.0,2.0,11.0,0.25
+gsm8k,100,96.0,92.0,99.0,334.1,0.82,0.04,"weighted emitted worker tokens; excludes controller, prefill, and loading",10000,20261116,91,8,1,s1-gsm8k-conf3,90.0,315.9,6.0,2.0,11.0,0.25
+gsm8k,100,96.0,92.0,99.0,334.1,0.82,0.04,"weighted emitted worker tokens; excludes controller, prefill, and loading",10000,20261116,91,8,1,s1-gsm8k-gw2,88.0,470.2,8.0,3.0,14.0,0.0
+gsm8k,100,96.0,92.0,99.0,334.1,0.82,0.04,"weighted emitted worker tokens; excludes controller, prefill, and loading",10000,20261116,91,8,1,s1-gsm8k-gw3,87.0,296.7,9.0,4.0,15.0,-0.125
+gsm8k,100,96.0,92.0,99.0,334.1,0.82,0.04,"weighted emitted worker tokens; excludes controller, prefill, and loading",10000,20261116,91,8,1,s1-gsm8k-gw3-initial,88.0,297.4,8.0,3.0,14.0,0.0
+gsm8k,100,96.0,92.0,99.0,334.1,0.82,0.04,"weighted emitted worker tokens; excludes controller, prefill, and loading",10000,20261116,91,8,1,s1-gsm8k-large,89.0,1421.2,7.0,2.0,12.0,0.125
+gsm8k,100,96.0,92.0,99.0,334.1,0.82,0.04,"weighted emitted worker tokens; excludes controller, prefill, and loading",10000,20261116,91,8,1,s1-gsm8k-medium,93.0,602.2,3.0,0.0,7.0,0.625
+gsm8k,100,96.0,92.0,99.0,334.1,0.82,0.04,"weighted emitted worker tokens; excludes controller, prefill, and loading",10000,20261116,91,8,1,s1-gsm8k-small,88.0,308.7,8.0,3.0,14.0,0.0
+math,100,79.0,71.0,87.0,732.1,0.33,0.21,"weighted emitted worker tokens; excludes controller, prefill, and loading",10000,20261116,72,19,9,s1-math-conf2,61.0,985.9,18.0,11.0,26.0,0.143
+math,100,79.0,71.0,87.0,732.1,0.33,0.21,"weighted emitted worker tokens; excludes controller, prefill, and loading",10000,20261116,72,19,9,s1-math-conf3,63.0,781.5,16.0,9.0,24.0,0.238
+math,100,79.0,71.0,87.0,732.1,0.33,0.21,"weighted emitted worker tokens; excludes controller, prefill, and loading",10000,20261116,72,19,9,s1-math-gw2,62.0,775.2,17.0,9.0,25.0,0.19
+math,100,79.0,71.0,87.0,732.1,0.33,0.21,"weighted emitted worker tokens; excludes controller, prefill, and loading",10000,20261116,72,19,9,s1-math-gw3,60.0,661.2,19.0,11.0,27.0,0.095
+math,100,79.0,71.0,87.0,732.1,0.33,0.21,"weighted emitted worker tokens; excludes controller, prefill, and loading",10000,20261116,72,19,9,s1-math-gw3-initial,58.0,645.8,21.0,13.0,29.0,0.0
+math,100,79.0,71.0,87.0,732.1,0.33,0.21,"weighted emitted worker tokens; excludes controller, prefill, and loading",10000,20261116,72,19,9,s1-math-large,45.0,1861.2,34.0,25.0,43.0,-0.619
+math,100,79.0,71.0,87.0,732.1,0.33,0.21,"weighted emitted worker tokens; excludes controller, prefill, and loading",10000,20261116,72,19,9,s1-math-medium,72.0,1074.9,7.0,3.0,12.0,0.667
+math,100,79.0,71.0,87.0,732.1,0.33,0.21,"weighted emitted worker tokens; excludes controller, prefill, and loading",10000,20261116,72,19,9,s1-math-small,58.0,647.5,21.0,13.0,29.0,0.0
