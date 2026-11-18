@@ -19,6 +19,7 @@ ROUTER_FIELDS = (
     "question", "prefix", "current_worker", "legal_workers", "generated_tokens",
     "tokens_by_worker", "remaining_tokens", "remaining_budget", "cost_weights",
 )
+CONFIDENCE_FIELDS = ROUTER_FIELDS + ("last_mean_logprob", "min_logprob")
 
 
 @dataclass(frozen=True)
@@ -66,10 +67,26 @@ class Episode:
     fallbacks: int = 0
     switches: int = 0
     accounting_complete: bool = True
+    logprobs: list = field(default_factory=list)
+    segment_means: list = field(default_factory=list)
 
     @property
     def generated_tokens(self):
         return sum(self.tokens_by_worker.values())
+
+    @property
+    def last_mean_logprob(self):
+        return self.segment_means[-1] if self.segment_means else None
+
+    @property
+    def min_logprob(self):
+        return min(self.logprobs) if self.logprobs else None
+
+    def observe(self, logprobs):
+        """Record one segment's per-token logprobs and its mean."""
+        self.logprobs.extend(logprobs)
+        if logprobs:
+            self.segment_means.append(sum(logprobs) / len(logprobs))
 
     @property
     def cost(self):
@@ -79,9 +96,9 @@ class Episode:
         self.status = "failed" if failed else "finished"
         self.stop_reason = reason
 
-    def router_state(self, legal_workers, config):
+    def router_state(self, legal_workers, config, fields=ROUTER_FIELDS):
         # Explicit whitelist: never serialize a dataset row or the whole Episode.
-        return {
+        available = {
             "question": self.question,
             "prefix": self.prefix,
             "current_worker": self.current_worker,
@@ -91,7 +108,10 @@ class Episode:
             "remaining_tokens": config.max_tokens - self.generated_tokens,
             "remaining_budget": config.budget - self.cost,
             "cost_weights": {w: WEIGHTS[w] for w in config.workers},
+            "last_mean_logprob": self.last_mean_logprob,
+            "min_logprob": self.min_logprob,
         }
+        return {key: available[key] for key in fields}
 
     def record(self, synthetic):
         return {
@@ -116,6 +136,8 @@ def choice_question(legal_workers):
 
 class MockRouter:
     """Scripted choices for each episode. Invalid choices permit fallback checks."""
+    fields = ROUTER_FIELDS
+
     def __init__(self, sequence, chunk_tokens):
         if not sequence or any(not item for item in sequence):
             raise ValueError("mock route sequence cannot be empty")
@@ -128,6 +150,8 @@ class MockRouter:
 
 
 class LayaRouter:
+    fields = ROUTER_FIELDS
+
     def __init__(self, revision, max_tokens=8192):
         import laya
 
@@ -157,3 +181,38 @@ class LayaRouter:
         answer = result["answers"]["worker"]
         return answer["choice"], {"state_tokens": state_tokens, "usage": usage,
                                   "answer": answer, "synthetic": False}
+
+
+class ConfidenceRouter:
+    """Escalate when the worker's own tokens came out unconfident.
+
+    The signal is the mean logprob of the segment just generated, which is the Week 2
+    handoff feature read at a checkpoint instead of after a finished answer. At or
+    above the threshold the episode stays on its worker; below it, the episode moves
+    one step up the cost order, which is as far as a single decision can take it.
+
+    The threshold is tuned on train questions by tune_confidence.py and passed in.
+    Nothing here sees a label.
+    """
+    fields = CONFIDENCE_FIELDS
+
+    def __init__(self, threshold, workers):
+        self.threshold = float(threshold)
+        self.order = sorted(workers, key=WEIGHTS.__getitem__)
+
+    def choose(self, state):
+        legal = [w for w in self.order if w in state["legal_workers"]]
+        if not legal:
+            raise ValueError("no legal worker to choose from")
+        current, signal = state["current_worker"], state["last_mean_logprob"]
+        meta = {"threshold": self.threshold, "signal": signal, "synthetic": False}
+        if current is None or signal is None:
+            return legal[0], {**meta, "reason": "initial"}
+        if current not in legal:
+            return legal[0], {**meta, "reason": "current_masked"}
+        if signal >= self.threshold:
+            return current, {**meta, "reason": "stay"}
+        above = [w for w in self.order[self.order.index(current) + 1:] if w in legal]
+        if not above:
+            return current, {**meta, "reason": "no_headroom"}
+        return above[0], {**meta, "reason": "escalate"}

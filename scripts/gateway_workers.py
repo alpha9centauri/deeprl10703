@@ -84,9 +84,19 @@ def _mock_generate(worker, requests, settings):
             # Depend on the actual mixed prefix, independently of chunk boundaries.
             h = hashlib.sha256((expected + text).encode()).digest()
             text += alphabet[int.from_bytes(h[:2], "big") % len(alphabet)]
-        outputs.append({"text": text, "token_ids": tok.encode(text),
+        ids = tok.encode(text)
+        outputs.append({"text": text, "token_ids": ids,
+                        "logprobs": [-(i % 7) / 7.0 for i in range(len(ids))],
                         "finish_reason": "stop" if len(r["prefix"]) + count >= settings["mock_eos_after"] else "length"})
     return outputs, {"synthetic_peak_used_bytes": int(used_mib * 1024**2)}
+
+
+def sampled_logprobs(output):
+    """The logprob of each token actually emitted, from vllm's per-position maps."""
+    if not output.logprobs:
+        return []
+    return [float(entry[tid].logprob)
+            for tid, entry in zip(output.token_ids, output.logprobs) if tid in entry]
 
 
 def _worker_main(conn, worker, settings):
@@ -128,11 +138,13 @@ def _worker_main(conn, worker, settings):
             else:
                 params = [SamplingParams(temperature=0, max_tokens=r["max_tokens"],
                                          seed=settings["seed"], skip_special_tokens=True,
-                                         spaces_between_special_tokens=False) for r in requests]
+                                         spaces_between_special_tokens=False,
+                                         logprobs=0) for r in requests]
                 generated = llm.generate([{"prompt_token_ids": r["prompt_ids"]} for r in requests],
                                          params, use_tqdm=False)
                 outputs = [{"text": o.outputs[0].text, "token_ids": list(o.outputs[0].token_ids),
-                            "finish_reason": o.outputs[0].finish_reason} for o in generated]
+                            "finish_reason": o.outputs[0].finish_reason,
+                            "logprobs": sampled_logprobs(o.outputs[0])} for o in generated]
                 metrics = {}
             conn.send({"outputs": outputs, "generation_wall_s": time.perf_counter() - start, **metrics})
     except BaseException as exc:  # noqa: BLE001 -- transport any worker exit to the parent, then exit
@@ -363,7 +375,8 @@ class RemotePool:
         payload = {"model": worker, "prompt": request["prompt_ids"],
                    "max_tokens": request["max_tokens"], "temperature": 0,
                    "seed": self.settings["seed"], "skip_special_tokens": True,
-                   "spaces_between_special_tokens": False, "return_token_ids": True}
+                   "spaces_between_special_tokens": False, "return_token_ids": True,
+                   "logprobs": 0}
         deadline = time.monotonic() + self.settings["worker_timeout_s"]
         while True:
             code, text = self._request(self.urls[worker] + "/v1/completions", payload,
@@ -377,8 +390,11 @@ class RemotePool:
             raise WorkerError(f"HTTP {code} from {worker}: {text[:300]}", "generate",
                               oom="out of memory" in text.lower())
         choice = json.loads(text)["choices"][0]
+        # logprobs=0 asks for the sampled token only, which is the confidence signal
+        logprobs = (choice.get("logprobs") or {}).get("token_logprobs") or []
         return {"text": choice["text"], "token_ids": list(choice["token_ids"]),
-                "finish_reason": choice["finish_reason"]}
+                "finish_reason": choice["finish_reason"],
+                "logprobs": [v for v in logprobs if v is not None]}
 
     def generate(self, requests):
         start = time.perf_counter()

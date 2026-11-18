@@ -16,11 +16,13 @@ from pathlib import Path
 
 from common import INSTRUCTION, ROOT, read_jsonl, write_jsonl
 from gateway import (
+    CONFIDENCE_FIELDS,
     MODELS,
     ROUTER_FIELDS,
     ROUTER_INSTRUCTION,
     ROUTER_MODEL,
     WEIGHTS,
+    ConfidenceRouter,
     Config,
     Episode,
     LayaRouter,
@@ -99,7 +101,8 @@ def run_episodes(episodes, config, router, tokenizers, pool, recorder):
                 episode.finish("no_legal_worker")
                 recorder.emit({"event": "termination", "id": episode.id, "reason": episode.stop_reason})
                 continue
-            state = episode.router_state(possible, config)
+            state = episode.router_state(possible, config,
+                                         router.fields if router else ROUTER_FIELDS)
             fallback = None
             metadata = {}
             proposed = None
@@ -178,6 +181,7 @@ def run_episodes(episodes, config, router, tokenizers, pool, recorder):
                     episode.tokens_by_worker[worker] += count
                     episode.accounting_complete = True
                     episode.segments += 1
+                    episode.observe(output.get("logprobs") or [])
                     error = None
                     try:
                         if count > request["max_tokens"]:
@@ -285,6 +289,11 @@ def parse_args():
     parser.add_argument("--router-max-tokens", type=int, default=8192)
     parser.add_argument("--revisions", type=Path, help="JSON map of worker/router names to HF revisions")
     parser.add_argument("--mock-route-sequence", default="small,medium,large,small,large,medium,small")
+    parser.add_argument("--router", default="laya", choices=("laya", "confidence"),
+                        help="which controller drives the routing modes")
+    parser.add_argument("--confidence-threshold", type=float,
+                        help="mean segment logprob below which --router confidence "
+                             "escalates; tune_confidence.py picks it on train")
     parser.add_argument("--scripted-router", action="store_true",
                         help="drive --mock-route-sequence against real workers, for "
                              "exercising switches without the decision model")
@@ -301,6 +310,8 @@ def parse_args():
         parser.error("vllm requires --gpu-device N and CUDA_VISIBLE_DEVICES=N (one explicitly selected GPU)")
     if args.scripted_router and args.mode == "fixed":
         parser.error("--scripted-router needs a routing mode; --mode fixed makes no decisions")
+    if args.router == "confidence" and args.confidence_threshold is None:
+        parser.error("--router confidence needs --confidence-threshold")
     args.worker_urls = dict(pair.split("=", 1) for pair in args.worker_url)
     if args.backend == "remote":
         if not args.worker_urls:
@@ -320,9 +331,11 @@ def main():
     if not rows or any(not isinstance(r.get("question"), str) or not r["question"] for r in rows):
         raise ValueError("select at least one question, with nonempty question text")
     episodes = [Episode(r["id"], r["question"]) for r in rows]
-    # the mock backend is always scripted; a real backend only when asked, which is
-    # how stage 0 exercises worker switches before the decision model is ready
-    scripted = args.backend == "mock" or args.scripted_router
+    # the mock backend is scripted by default, so lifecycle drills need no controller;
+    # asking for a controller by name drives it on synthetic logprobs instead, which
+    # is how the confidence router is exercised without a GPU. A real backend is
+    # scripted only when asked, which is how stage 0 checks switches.
+    scripted = args.scripted_router or (args.backend == "mock" and args.router == "laya")
     args.output_dir.mkdir(parents=True, exist_ok=False)
     recorder = Recorder(args.output_dir, episodes, args.backend == "mock")
     recorder.snapshot()
@@ -335,11 +348,14 @@ def main():
         "input_path": str(args.input.resolve()), "input_sha256": hashlib.sha256(args.input.read_bytes()).hexdigest(),
         "ids": [e.id for e in episodes], "provenance": provenance(),
         "models": {w: MODELS[w] for w in config.workers}, "weights": WEIGHTS,
-        "router": "none" if config.mode == "fixed" else ("scripted" if scripted else "laya"),
-        "router_model": None if config.mode == "fixed" or scripted else ROUTER_MODEL,
+        "router": "none" if config.mode == "fixed" else ("scripted" if scripted else args.router),
+        "router_model": (ROUTER_MODEL if config.mode != "fixed" and not scripted
+                         and args.router == "laya" else None),
         "route_sequence": args.mock_route_sequence if scripted and config.mode != "fixed" else None,
         "router_device": "cpu", "router_instruction": ROUTER_INSTRUCTION,
-        "router_fields": ROUTER_FIELDS, "choice_schema": choice_question(config.workers),
+        "router_fields": (CONFIDENCE_FIELDS if args.router == "confidence" and not scripted
+                          and config.mode != "fixed" else ROUTER_FIELDS),
+        "choice_schema": choice_question(config.workers),
         "worker_instruction": INSTRUCTION, "precision": "synthetic" if args.backend == "mock" else "bfloat16",
         "decoding": {"temperature": 0, "generation_config": "vllm", "skip_special_tokens": True},
         "execution": "offline_rounds",
@@ -365,7 +381,7 @@ def main():
         else:
             from huggingface_hub import HfApi
             model_ids = dict(manifest["models"])
-            if config.mode != "fixed" and not scripted:
+            if config.mode != "fixed" and not scripted and args.router == "laya":
                 model_ids["router"] = ROUTER_MODEL
             revisions = {w: HfApi().model_info(model, revision=requested.get(w, "main")).sha
                          for w, model in model_ids.items()}
@@ -378,8 +394,12 @@ def main():
         router = None
         before = time.perf_counter()
         if config.mode != "fixed":
-            router = (MockRouter(args.mock_route_sequence.split(","), config.chunk_tokens)
-                      if scripted else LayaRouter(revisions["router"], args.router_max_tokens))
+            if scripted:
+                router = MockRouter(args.mock_route_sequence.split(","), config.chunk_tokens)
+            elif args.router == "confidence":
+                router = ConfidenceRouter(args.confidence_threshold, config.workers)
+            else:
+                router = LayaRouter(revisions["router"], args.router_max_tokens)
         recorder.emit({"event": "router_load", "wall_s": time.perf_counter() - before})
         settings = {**vars(args), "revisions": revisions}
         pool = (RemotePool if args.backend == "remote" else WorkerPool)(settings, recorder.emit)
