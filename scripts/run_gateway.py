@@ -285,6 +285,9 @@ def parse_args():
     parser.add_argument("--router-max-tokens", type=int, default=8192)
     parser.add_argument("--revisions", type=Path, help="JSON map of worker/router names to HF revisions")
     parser.add_argument("--mock-route-sequence", default="small,medium,large,small,large,medium,small")
+    parser.add_argument("--scripted-router", action="store_true",
+                        help="drive --mock-route-sequence against real workers, for "
+                             "exercising switches without the decision model")
     parser.add_argument("--mock-eos-after", type=int, default=768)
     parser.add_argument("--mock-gpu-mib", type=int, default=24576)
     parser.add_argument("--mock-fail-worker", choices=MODELS)
@@ -296,6 +299,8 @@ def parse_args():
     if args.backend == "vllm" and (args.gpu_device is None or args.gpu_device < 0 or
                                     os.environ.get("CUDA_VISIBLE_DEVICES") != str(args.gpu_device)):
         parser.error("vllm requires --gpu-device N and CUDA_VISIBLE_DEVICES=N (one explicitly selected GPU)")
+    if args.scripted_router and args.mode == "fixed":
+        parser.error("--scripted-router needs a routing mode; --mode fixed makes no decisions")
     args.worker_urls = dict(pair.split("=", 1) for pair in args.worker_url)
     if args.backend == "remote":
         if not args.worker_urls:
@@ -315,6 +320,9 @@ def main():
     if not rows or any(not isinstance(r.get("question"), str) or not r["question"] for r in rows):
         raise ValueError("select at least one question, with nonempty question text")
     episodes = [Episode(r["id"], r["question"]) for r in rows]
+    # the mock backend is always scripted; a real backend only when asked, which is
+    # how stage 0 exercises worker switches before the decision model is ready
+    scripted = args.backend == "mock" or args.scripted_router
     args.output_dir.mkdir(parents=True, exist_ok=False)
     recorder = Recorder(args.output_dir, episodes, args.backend == "mock")
     recorder.snapshot()
@@ -327,7 +335,9 @@ def main():
         "input_path": str(args.input.resolve()), "input_sha256": hashlib.sha256(args.input.read_bytes()).hexdigest(),
         "ids": [e.id for e in episodes], "provenance": provenance(),
         "models": {w: MODELS[w] for w in config.workers}, "weights": WEIGHTS,
-        "router_model": ROUTER_MODEL if config.mode != "fixed" else None,
+        "router": "none" if config.mode == "fixed" else ("scripted" if scripted else "laya"),
+        "router_model": None if config.mode == "fixed" or scripted else ROUTER_MODEL,
+        "route_sequence": args.mock_route_sequence if scripted and config.mode != "fixed" else None,
         "router_device": "cpu", "router_instruction": ROUTER_INSTRUCTION,
         "router_fields": ROUTER_FIELDS, "choice_schema": choice_question(config.workers),
         "worker_instruction": INSTRUCTION, "precision": "synthetic" if args.backend == "mock" else "bfloat16",
@@ -355,7 +365,7 @@ def main():
         else:
             from huggingface_hub import HfApi
             model_ids = dict(manifest["models"])
-            if config.mode != "fixed":
+            if config.mode != "fixed" and not scripted:
                 model_ids["router"] = ROUTER_MODEL
             revisions = {w: HfApi().model_info(model, revision=requested.get(w, "main")).sha
                          for w, model in model_ids.items()}
@@ -369,7 +379,7 @@ def main():
         before = time.perf_counter()
         if config.mode != "fixed":
             router = (MockRouter(args.mock_route_sequence.split(","), config.chunk_tokens)
-                      if args.backend == "mock" else LayaRouter(revisions["router"], args.router_max_tokens))
+                      if scripted else LayaRouter(revisions["router"], args.router_max_tokens))
         recorder.emit({"event": "router_load", "wall_s": time.perf_counter() - before})
         settings = {**vars(args), "revisions": revisions}
         pool = (RemotePool if args.backend == "remote" else WorkerPool)(settings, recorder.emit)

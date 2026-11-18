@@ -793,7 +793,20 @@ python scripts/run_gateway.py --backend mock \
 Use `--mock-route-sequence small,large` for the two-worker mock condition.
 `--mock-fail-worker large`, a smaller `--mock-gpu-mib`, or an invalid label in
 `--mock-route-sequence` exercise worker failures, OOM handling and router fallback.
-These options affect only mock execution.
+Those three affect only mock execution.
+
+`--scripted-router` replays `--mock-route-sequence` against real workers, so the
+directed-handoff check above can run on the Modal endpoints before the decision
+model is ready. This is the stage 0 switch check in `prereg/PLAN_gateway_midway.md`:
+
+```bash
+python scripts/run_gateway.py --backend remote --scripted-router \
+    --input data/splits/math_train.jsonl --limit 12 \
+    --output-dir runs/gateway/switches-remote
+```
+
+The manifest then records `router: scripted`, the sequence it replayed, and no
+router model, so a scripted run cannot be read later as a Laya one.
 
 ### Run real models on the GPU host
 
