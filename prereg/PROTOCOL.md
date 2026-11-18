@@ -218,6 +218,109 @@ anticipate:
   Expect `test` to read roughly 6 points below `dev`, and treat any operating point
   selected on `dev` as needing that shift checked rather than assumed.
 
+## Run-to-run drift on the gateway, recorded 2026-11-18
+
+Rule 7 required re-measuring generation noise on the new splits. Stage 1 supplied
+an accidental replicate: the `gw3-initial` condition routed 100 of 100 questions to
+the small worker and never switched, which makes it the same policy as the
+standalone `small` condition, run separately against the same 100 ids.
+
+At temperature 0.0 the two runs disagree on 4 of 100 answers on both datasets, and
+on roughly half the token counts (53 of 100 on GSM8K, 45 on MATH). The paired
+replicate difference is +0.0 [-4.0, +4.0] on each. Segment counts rule out a
+chunking artifact: 1.72 against 1.69 segments per question on GSM8K and 3.03
+against 2.96 on MATH, so the two runs chunk identically and the disagreement is
+non-determinism in the worker pool.
+
+The drift floor at n = 100 is therefore ±4 points, far above the 1.60 and 0.08
+measured on the frozen sets. Rule 7 now carries that figure. The replicate is free
+and should be kept: whenever a routing condition degenerates to a single worker,
+pair it against that worker's standalone run rather than discarding it.
+
+## The two gateway controllers, recorded 2026-11-18
+
+Stage 1 of `PLAN_gateway_midway.md` ran eight conditions on the frozen 100 dev
+questions per dataset: three standalone workers, three Laya-driven gateway modes
+and two confidence-driven ones. Self route 2 is Varun's and is not here, and
+Gateway 2 ran unrestricted because matching Varun needs his first-worker and
+escalation rules, which the plan permits so the 2-versus-3 comparison changes only
+the roster. All conditions completed with no fallbacks. Cost below is the budgeted
+gateway accounting in rule 5, and never shares an axis with the unbudgeted
+baselines.
+
+### The budget inverts the worker ordering
+
+`tables/w5_s1_budget_effect.csv` pairs each standalone condition against its
+uncapped dev run on the same ids. The 2,048-unit cap allows the large worker at
+most 409 tokens, and that binds: MATH large falls 84.0 to 45.0, a drop of 39.0
+[-49.0, -29.0], with 64 of 100 questions stopped on the budget. GSM8K large falls
+94.0 to 89.0 and MATH small 65.0 to 58.0, both real. GSM8K small reads 88.0 either
+way, so forced-stay chunking costs nothing measurable on its own.
+
+Under the cap the 7B is the *worst* single worker on MATH, 13 points below the 1.5B
+[2, 24], and the 3B is the best single worker on both datasets. Every routing claim
+here is therefore a claim about routing under a budget that penalises the large
+worker. It is stated that way, and the uncapped column is reported beside it so a
+reader can see which ordering they are looking at.
+
+### Laya is near-degenerate and is not carried forward
+
+Measured on 30 train questions per dataset before any GPU time was spent: the
+controller picks `small` 30/30 on GSM8K in canonical option order but 26/30 with
+the options reversed, and 29/30 against 25/30 on MATH. It is sensitive to option
+ordering and insensitive to the question, which is not reading the state. Adding
+the 3B as a third option made it more degenerate, not less. Inside the gateway it
+does switch, 0.12 to 0.18 times per question, and buys nothing resolvable. Any
+future off-the-shelf controller gets this permutation check before it gets a run.
+
+### The confidence controller
+
+Escalates one step up the cost order when the mean logprob of the segment just
+emitted falls below a threshold. The threshold is a fit, so it is chosen on `train`
+by Youden's J over 300 questions (`tune_confidence.py`): -0.0854 on GSM8K at AUC
+0.759, -0.0727 on MATH at AUC 0.789. On GSM8K 117 of 300 train questions finish
+inside their first segment and so can never be routed at all, against 26 on MATH,
+which bounds what any checkpoint controller can do on GSM8K before it starts.
+
+| condition | GSM8K acc / cost | MATH acc / cost | blind gap GSM8K / MATH |
+|---|---|---|---|
+| small | 88.0 / 309 | 58.0 / 648 | n/a |
+| medium | 93.0 / 602 | **72.0** / 1075 | n/a |
+| large | 89.0 / 1421 | 45.0 / 1861 | n/a |
+| gateway 2, Laya | 88.0 / 470 | 62.0 / 775 | -2.75 / -0.18 |
+| gateway 3, Laya | 87.0 / 297 | 60.0 / 661 | unavailable / +1.55 |
+| confidence 2 | 90.0 / 389 | 61.0 / 986 | +0.64 / **-8.08** |
+| confidence 3 | 90.0 / 316 | 63.0 / 782 | +1.88 / +0.61 |
+
+On MATH the three-worker confidence controller beats always-small by 5.0 points
+[1.0, 10.0], the first resolved routing gain in this project, and it is the only
+condition with an equal-cost blind comparison available on both datasets that sits
+above the control in both. Its lower bound sits exactly at the drift floor, so
+under rule 7 it is reported with that caveat and is not settled by this run. GSM8K
+resolves 0 of 28 pairs at n = 100; MATH resolves 15 of 28.
+
+Two-worker confidence **loses** to the blind control by 8.08 [1.26, 17.58]. With
+only the 1.5B and 7B on the roster, escalation has to jump to a worker that cannot
+finish inside the cap, and it stops at the cap on 21 of 100 questions against 13
+for the three-worker version. So the 3B earns its place as a survivable escalation
+target rather than as a destination, which is a sharper answer to the plan's
+value-of-3B question than the roster comparison alone gives.
+
+Nothing yet beats always using the 3B, which the three-worker controller loses to
+by 9.0 points [1.0, 17.0] while spending 27% less. Controller latency is not the
+obstacle either way: the confidence rule costs microseconds at p95 against Laya's
+0.28 to 1.11 s, and the chat's 20 ms hypothesis is comfortable for both.
+
+### A verdict bug, and the rule it changes
+
+`gateway_compare.py` tested the blind gap one-sided, so `beats_blind_at_05` read
+false both for a genuine tie and for a significant loss, and the printout called
+both "not distinguishable". The two-worker loss above was being displayed as a tie.
+The table now carries `loses_to_blind_at_05`, the printout separates the three
+cases, and `tests/test_gateway_compare.py` holds a regression test. Rule 4 is a
+floor, so a result below it has to be legible as a failure: every comparison helper
+is checked against a known loss, not only a known win, before it is trusted.
+
 ## Reporting rules
 
 1. Every accuracy carries a 95% paired bootstrap interval (`bootstrap_ci.py`).
@@ -231,13 +334,24 @@ anticipate:
    equal cost (`random_routing.py`). Beating small-alone and big-alone is not
    enough; the floor is what a coin flip buys at the same budget.
 5. `c_b` is swept over {3, 5, 10} with 5 as the headline, and every table states
-   its cost accounting — `week1_prefix` or `week2_full_small`.
+   its cost accounting — `week1_prefix` or `week2_full_small` for Weeks 1-4,
+   `week5_unbudgeted_weighted_tokens` for the uncapped Week 5 baselines, and for
+   anything run through the gateway `weighted emitted worker tokens; excludes
+   controller, prefill, and loading`, which `run_gateway.py` writes into every
+   manifest. Two accountings never share a table or a cost axis. The gateway
+   tables are tagged `w5_s1_*` and `w5_s1b_*` to keep them apart from the
+   unbudgeted `w5_*` ones.
 6. Reading `test` more than once for the same claim, or selecting anything after
    seeing it, voids the number. If it happens, say so in the write-up rather than
    quietly re-running.
 7. Run-to-run generation noise was 1.60 points on MATH-500 and 0.08 on GSM8K
-   (`w2_run_noise.csv`). It must be re-measured on the new splits before any
-   sub-2-point claim on MATH.
+   (`w2_run_noise.csv`). It has now been re-measured on the gateway stack at
+   ±4.0 points on both datasets, which supersedes those figures for every
+   gateway result; see the drift section above. A gateway interval whose nearer
+   bound sits inside 4 points of zero is not separable from drift, whatever the
+   bootstrap reads, because the bootstrap resamples questions and not runs. Such
+   a margin is reported with that caveat attached, and settling it needs a repeat
+   run or a larger n.
 8. Every GSM8K result carries the pool check's outcome, stated once, so a reader
    knows the test questions came from the train pool and knows what that was
    measured to cost.
