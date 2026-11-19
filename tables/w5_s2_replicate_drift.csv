@@ -1,0 +1,9 @@
+policy,replicate,n,accuracy_a,accuracy_b,diff,ci_low,ci_high,resolved_at_05,answers_flipped,token_counts_differ,cost_a,cost_b,mode,B,boot_seed
+s1-math-small,s1c-math-small-rep,100,58.0,63.0,5.0,1.0,10.0,True,5,51,647.5,603.8,fixed,10000,20261116
+s1-math-medium,s1r-math-medium,100,72.0,71.0,-1.0,-5.0,3.0,False,5,49,1074.9,1096.6,fixed,10000,20261116
+s1-math-large,s1r-math-large,100,45.0,42.0,-3.0,-8.0,1.0,False,5,15,1861.2,1871.5,fixed,10000,20261116
+s1-math-gw2,s1r-math-gw2,100,62.0,63.0,1.0,-3.0,5.0,False,5,50,775.2,755.3,checkpoint,10000,20261116
+s1-math-gw3,s1r-math-gw3,100,60.0,64.0,4.0,1.0,8.0,True,4,54,661.2,647.5,checkpoint,10000,20261116
+s1-math-gw3-initial,s1r-math-gw3-initial,100,58.0,60.0,2.0,-2.0,6.0,False,4,59,645.8,622.6,initial,10000,20261116
+s1-math-conf2,s1r-math-conf2,100,61.0,63.0,2.0,-2.0,6.0,False,4,48,985.9,900.6,checkpoint,10000,20261116
+s1-math-conf3,s1c-math-conf3-rep,100,63.0,61.0,-2.0,-6.0,2.0,False,4,53,781.5,781.8,checkpoint,10000,20261116
