@@ -1,0 +1,42 @@
+{
+  "drift_mean_abs_diff_math": 2.5,
+  "drift_max_abs_diff_math": 6.0,
+  "drift_pairs_resolved_at_05": 2,
+  "drift_pairs_total": 8,
+  "drift_flipped_answers_low": 3,
+  "drift_flipped_answers_high": 8,
+  "drift_fixed_cost_moves_more_than_checkpoint": true,
+
+  "acc_math_small_b1024": 52,
+  "acc_math_medium_b1024": 55,
+  "acc_math_large_b1024": 18,
+  "acc_math_gw3_b1024": 54,
+  "acc_math_conf3_b1024": 54,
+
+  "acc_math_small_b4096": 63,
+  "acc_math_medium_b4096": 74,
+  "acc_math_large_b4096": 74,
+  "acc_math_gw3_b4096": 62,
+  "acc_math_conf3_b4096": 64,
+
+  "acc_gsm8k_small_b1024": 87,
+  "acc_gsm8k_medium_b1024": 90,
+  "acc_gsm8k_large_b1024": 48,
+  "acc_gsm8k_gw3_b1024": 86,
+  "acc_gsm8k_conf3_b1024": 88,
+
+  "acc_gsm8k_small_b4096": 88,
+  "acc_gsm8k_medium_b4096": 94,
+  "acc_gsm8k_large_b4096": 94,
+  "acc_gsm8k_gw3_b4096": 87,
+  "acc_gsm8k_conf3_b4096": 90,
+
+  "math_ordering_reinverts_by_b4096": true,
+  "large_is_steepest_curve": true,
+  "conf3_edge_over_small_is_non_monotone_peaking_at_b2048": true,
+  "conf3_within_2_points_of_small_at_b1024": true,
+  "nothing_beats_always_medium_on_math_at_any_budget": true,
+  "gsm8k_inversion_only_at_b1024": true,
+  "gsm8k_resolves_no_pair_at_any_budget": true,
+  "some_gateway_condition_leaves_blind_range_at_b4096": true
+}
