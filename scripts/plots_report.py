@@ -62,7 +62,7 @@ def legend_above(ax, ncol):
 
 def gateway_stack():
     """A picture of the thing, since the report describes it in prose only."""
-    fig, ax = plt.subplots(figsize=(7.2, 3.4), dpi=200)
+    fig, ax = plt.subplots(figsize=(7.2, 2.8), dpi=200)
     fig.patch.set_facecolor(SURFACE)
     ax.set_facecolor(SURFACE)
     ax.set_xlim(0, 100)
@@ -101,13 +101,7 @@ def gateway_stack():
     ax.set_title("The gateway: one question, three workers, one budget in weighted tokens",
                  fontsize=11, color=INK, loc="left", pad=6)
 
-    fig.subplots_adjust(bottom=0.26, top=0.88)
-    fig.text(0.012, 0.03,
-             "The controller is re-asked every 256 tokens and may switch workers "
-             "mid-answer. A question stops when the\nanswer ends, when the 2,048 token "
-             "cap is hit, or when the 2,048 weighted units are spent, which buys 2,048\n"
-             "tokens from the 1.5B, 1,024 from the 3B or 409 from the 7B.",
-             fontsize=7.5, color=INK2, va="bottom", linespacing=1.6)
+    fig.subplots_adjust(bottom=0.02, top=0.90)
     out = PLOTS / "w5_report_gateway_stack.png"
     fig.savefig(out, facecolor=SURFACE)
     plt.close(fig)
@@ -127,7 +121,7 @@ def ceiling_panels():
     if ceil is None:
         print("skipping the ceiling figure: no w5_s1_routing_ceiling.csv")
         return
-    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.6), dpi=200)
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.2), dpi=200)
     fig.patch.set_facecolor(SURFACE)
 
     for ax, ds in zip(axes, ("math", "gsm8k")):
@@ -177,13 +171,7 @@ def ceiling_panels():
     for t in leg.get_texts():
         t.set_color(INK2)
 
-    fig.subplots_adjust(top=0.80, bottom=0.26, wspace=0.80, right=0.90)
-    fig.text(0.012, 0.015,
-             "Bars are 95% paired bootstrap intervals; the number beside each row is "
-             "accuracy and, in brackets, mean\nweighted cost. Budgeted gateway "
-             "accounting, 2,048 units per question. On MATH the hindsight pick beats "
-             "every\nreal policy while spending less than the 3B does.",
-             fontsize=7, color=REF_INK, va="bottom", linespacing=1.6)
+    fig.subplots_adjust(top=0.80, bottom=0.14, wspace=0.80, right=0.90)
     out = PLOTS / "w5_report_ceiling.png"
     fig.savefig(out, facecolor=SURFACE)
     plt.close(fig)
@@ -198,7 +186,7 @@ def budget_curve(tag):
     series = [("small", "1.5B", S1, "-", "o"), ("medium", "3B", S2, "-", "s"),
               ("large", "7B", S3, "-", "^"), ("gw3", "Laya 3", INK2, "--", "D"),
               ("conf3", "conf 3", INK2, ":", "v")]
-    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.4), dpi=200)
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.0), dpi=200)
     fig.patch.set_facecolor(SURFACE)
 
     for ax, ds in zip(axes, ("math", "gsm8k")):
@@ -229,13 +217,7 @@ def budget_curve(tag):
     for t in leg.get_texts():
         t.set_color(INK2)
 
-    fig.subplots_adjust(top=0.80, bottom=0.26, wspace=0.26)
-    fig.text(0.012, 0.015,
-             "The 2,048 token cap and the 4,096 context are fixed at every budget, so at "
-             "4,096 units the 1.5B and 3B are\nbound by the cap and not by the budget: "
-             "their curves saturate by construction. Only the 7B is budget bound\nacross "
-             "the whole range, and it is the only curve that moves.",
-             fontsize=7, color=REF_INK, va="bottom", linespacing=1.6)
+    fig.subplots_adjust(top=0.80, bottom=0.16, wspace=0.26)
     out = PLOTS / "w5_report_budget_curve.png"
     fig.savefig(out, facecolor=SURFACE)
     plt.close(fig)
@@ -248,7 +230,7 @@ def drift(tag):
         print(f"skipping the drift figure: no {tag}_replicate_drift.csv")
         return
     table = table.iloc[::-1].reset_index(drop=True)
-    fig, ax = plt.subplots(figsize=(7.2, 3.5), dpi=200)
+    fig, ax = plt.subplots(figsize=(7.2, 3.0), dpi=200)
     fig.patch.set_facecolor(SURFACE)
     style(ax)
     ax.axvline(0, color=GRID, linewidth=1.2, zorder=1)
@@ -284,12 +266,7 @@ def drift(tag):
     for t in leg.get_texts():
         t.set_color(INK2)
 
-    fig.subplots_adjust(top=0.80, bottom=0.22)
-    fig.text(0.012, 0.015,
-             "Bars are 95% paired bootstrap intervals on the difference between a policy "
-             "and itself, so every interval\nthat misses zero is a false positive. Two of "
-             "eight miss it, at a nominal 5%.",
-             fontsize=7, color=REF_INK, va="bottom", linespacing=1.6)
+    fig.subplots_adjust(top=0.80, bottom=0.15)
     out = PLOTS / "w5_report_drift.png"
     fig.savefig(out, facecolor=SURFACE)
     plt.close(fig)
