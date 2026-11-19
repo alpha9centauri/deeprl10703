@@ -33,6 +33,10 @@ def load(run):
     return {r["id"]: r for r in map(json.loads, path.read_text().splitlines())}
 
 
+def mode(run):
+    return json.loads((Path(run) / "manifest.json").read_text())["config"]["mode"]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("pairs", nargs="+", metavar="A=B",
@@ -65,10 +69,11 @@ def main():
             "accuracy_b": round(100.0 * float(right_b.mean()), 2),
             "diff": round(100.0 * float((right_b - right_a).mean()), 2),
             "ci_low": round(lo, 2), "ci_high": round(hi, 2),
+            "resolved_at_05": bool(lo > 0 or hi < 0),
             "answers_flipped": flipped, "token_counts_differ": int(tokens),
             "cost_a": round(float(np.mean([a[i]["worker_cost"] for i in ids])), 1),
             "cost_b": round(float(np.mean([b[i]["worker_cost"] for i in ids])), 1),
-            "B": B, "boot_seed": BOOT_SEED,
+            "mode": mode(first), "B": B, "boot_seed": BOOT_SEED,
         })
 
     table = pd.DataFrame(rows)
@@ -78,11 +83,33 @@ def main():
 
     print("=== the same policy, run twice ===")
     for r in rows:
+        mark = "  RESOLVED, and it is a false positive" if r["resolved_at_05"] else ""
         print(f"  {r['policy']:24} {r['accuracy_a']:6.2f} -> {r['accuracy_b']:6.2f}  "
-              f"{r['diff']:+6.2f} [{r['ci_low']:+6.2f}, {r['ci_high']:+6.2f}]")
+              f"{r['diff']:+6.2f} [{r['ci_low']:+6.2f}, {r['ci_high']:+6.2f}]{mark}")
         print(f"  {'':24} {r['answers_flipped']:3} of {r['n']} answers flipped, "
               f"{r['token_counts_differ']:3} token counts differ, "
               f"cost {r['cost_a']:.0f} -> {r['cost_b']:.0f}")
+
+    if len(rows) < 2:
+        return
+    sizes = np.array([abs(r["diff"]) for r in rows])
+    resolved = [r for r in rows if r["resolved_at_05"]]
+    cost_move = np.array([abs(r["cost_b"] - r["cost_a"]) / r["cost_a"] for r in rows])
+    print(f"\n=== the drift floor, over {len(rows)} policies run twice ===")
+    print(f"  mean absolute difference   {sizes.mean():.2f} points")
+    print(f"  median                     {np.median(sizes):.2f}")
+    print(f"  largest                    {sizes.max():.2f} "
+          f"({max(rows, key=lambda r: abs(r['diff']))['policy']})")
+    print(f"  called resolved at 0.05    {len(resolved)} of {len(rows)}"
+          + (": " + ", ".join(r["policy"] for r in resolved) if resolved else ""))
+    print(f"  mean cost movement         {100 * cost_move.mean():.1f}% of the bill")
+    for name, group in (("fixed", [r for r in rows if r["mode"] == "fixed"]),
+                        ("routed", [r for r in rows if r["mode"] != "fixed"])):
+        if group:
+            g = np.array([abs(r["cost_b"] - r["cost_a"]) / r["cost_a"] for r in group])
+            a = np.array([abs(r["diff"]) for r in group])
+            print(f"    {name:7} n={len(group)}  accuracy {a.mean():.2f} pt, "
+                  f"cost {100 * g.mean():.1f}%")
 
 
 if __name__ == "__main__":

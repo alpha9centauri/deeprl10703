@@ -1,0 +1,5 @@
+dataset,budget,condition,n,gap_over_small,ci_low,ci_high,resolved_at_05,B,boot_seed
+gsm8k,2048,gw3,100,-1.0,-3.0,0.0,False,10000,20261116
+gsm8k,2048,conf3,100,2.0,-2.0,6.0,False,10000,20261116
+math,2048,gw3,100,2.0,-2.0,6.0,False,10000,20261116
+math,2048,conf3,100,5.0,1.0,10.0,True,10000,20261116
