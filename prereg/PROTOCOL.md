@@ -348,8 +348,8 @@ nobody, leaving 46%. This is the cleaner explanation of why GSM8K resolves nothi
 at n = 100: there is little there to resolve, and raising n is the wrong lever.
 
 Measured as the share of the gap between always-small and the ceiling, the
-three-worker controller captures 0.24 on MATH and 0.25 on GSM8K, and always-medium
-captures 0.67 and 0.62. The best fixed policy captures more of the routing gap than
+three-worker controller captures 0.238 on MATH and 0.25 on GSM8K, and always-medium
+captures 0.667 and 0.625. The best fixed policy captures more of the routing gap than
 the router does, on both datasets. That is the bar, and it is the number the report
 leads with rather than the margin over always-small.
 
