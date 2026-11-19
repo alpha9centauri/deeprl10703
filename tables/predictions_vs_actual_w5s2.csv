@@ -1,0 +1,36 @@
+quantity,predicted,actual,difference,note
+drift_mean_abs_diff_math,2.5,2.5,0.0,
+drift_max_abs_diff_math,6.0,5.0,-1.0,
+drift_pairs_resolved_at_05,2,2,0.0,
+drift_pairs_total,8,8,0.0,
+drift_flipped_answers_low,3,4,1.0,
+drift_flipped_answers_high,8,5,-3.0,
+drift_fixed_cost_moves_more_than_checkpoint,True,False,MISS,fixed 3.1% vs routed 3.4%; fixed did drift more in accuracy
+acc_math_small_b1024,52,60.0,8.0,
+acc_math_medium_b1024,55,53.0,-2.0,
+acc_math_large_b1024,18,9.0,-9.0,
+acc_math_gw3_b1024,54,59.0,5.0,
+acc_math_conf3_b1024,54,60.0,6.0,
+acc_math_small_b4096,63,63.0,0.0,
+acc_math_medium_b4096,74,75.0,1.0,
+acc_math_large_b4096,74,75.0,1.0,
+acc_math_gw3_b4096,62,60.0,-2.0,
+acc_math_conf3_b4096,64,66.0,2.0,
+acc_gsm8k_small_b1024,87,89.0,2.0,
+acc_gsm8k_medium_b1024,90,93.0,3.0,
+acc_gsm8k_large_b1024,48,27.0,-21.0,
+acc_gsm8k_gw3_b1024,86,88.0,2.0,
+acc_gsm8k_conf3_b1024,88,89.0,1.0,
+acc_gsm8k_small_b4096,88,88.0,0.0,
+acc_gsm8k_medium_b4096,94,95.0,1.0,
+acc_gsm8k_large_b4096,94,93.0,-1.0,
+acc_gsm8k_gw3_b4096,87,87.0,0.0,
+acc_gsm8k_conf3_b4096,90,89.0,-1.0,
+math_ordering_reinverts_by_b4096,True,True,hit,"3B 75, 7B 75, 1.5B 63; the 7B ties the 3B rather than passing it, and at 75 it is still 9 points under its uncapped 84, so 4,096 units does not fully unbind it"
+large_is_steepest_curve,True,True,hit,7B gains +66 on MATH and +66 on GSM8K; the 1.5B gains +3 and -1
+conf3_edge_over_small_is_non_monotone_peaking_at_b2048,True,True,hit,"MATH +0.00 / +5.00 / +3.00; GSM8K peaks at 2,048 too"
+conf3_within_2_points_of_small_at_b1024,True,True,hit,"MATH gap +0.00 [-4.00, +4.00]"
+nothing_beats_always_medium_on_math_at_any_budget,True,False,MISS,small beats the 3B at 1024 by 7; gw3 beats the 3B at 1024 by 6; conf3 beats the 3B at 1024 by 7
+gsm8k_inversion_only_at_b1024,True,False,MISS,"the 7B collapse is only at 1,024 (27.0, under the predicted 55), but the 3B stays above the 7B at every budget, and does so on these 100 questions uncapped too (95.0 vs 94.0), so the residual inversion is the question sample and not the budget"
+gsm8k_resolves_no_pair_at_any_budget,True,False,MISS,"7 of 20 pairs resolve at 1,024 and 4,096, every one of them against the 7B at 1,024, where it scores 27.0; no pair among the cheap workers and the controllers resolves"
+some_gateway_condition_leaves_blind_range_at_b4096,True,True,hit,"s2-gsm8k-b4096-gw3; s2-math-b1024-conf3; s2-math-b1024-gw3 spend outside the registered blind range, so no equal-cost comparison exists for them"

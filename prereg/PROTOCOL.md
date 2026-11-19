@@ -258,6 +258,72 @@ A degenerate replicate is still free and should be kept: whenever a routing
 condition collapses to a single worker, pair it against that worker's standalone run
 rather than discarding it.
 
+## The budget curve, recorded 2026-11-18
+
+The 2,048-unit cap inverted the worker ordering on MATH, which is a claim about one
+budget. Sweeping 1,024 / 2,048 / 4,096 on both datasets turns it into a claim about
+budgets, and the claim narrows: `tables/w5_s2_budget_curve.csv`.
+
+| budget | MATH 1.5B / 3B / 7B | GSM8K 1.5B / 3B / 7B |
+|---|---|---|
+| 1,024 | 60.0 / 53.0 / 9.0 | 89.0 / 93.0 / 27.0 |
+| 2,048 | 58.0 / 72.0 / 45.0 | 88.0 / 93.0 / 89.0 |
+| 4,096 | 63.0 / 75.0 / 75.0 | 88.0 / 95.0 / 93.0 |
+
+**The budget is a dial on one worker.** The 1.5B gains 3 points on MATH and loses 1 on
+GSM8K across a fourfold range, because 1,024 tokens already covers its mean answer. The
+7B gains 66 points on both. Only the most expensive worker is ever budget bound here, so
+"the budget inverts the ordering" is better stated as "the budget removes the expensive
+worker", and the inversion is what is left when it goes.
+
+The cap does not fully lift at 4,096: the 7B reads 75.0 on MATH against its uncapped
+84.0 on the same questions, because 4,096 units buys it only 819 tokens. The 1.5B and
+3B are bound by the 2,048 token cap rather than the budget at that point, so their top
+end saturates by construction and must not be read as a finding.
+
+### The controller's edge is a window, not a trend
+
+conf 3 against always-small, paired inside each budget
+(`tables/w5_s2_gap_over_small.csv`):
+
+| budget | MATH | GSM8K |
+|---|---|---|
+| 1,024 | +0.00 [-4.00, +4.00] | +0.00 [-4.00, +4.00] |
+| 2,048 | +5.00 [+1.00, +10.00] | +2.00 [-2.00, +6.00] |
+| 4,096 | +3.00 [-1.00, +8.00] | +1.00 [+0.00, +3.00] |
+
+Non-monotone on both datasets, peaking at 2,048, as pre-registered. At 1,024 escalating
+costs 2 units a token against a 1,024-unit allowance and is close to unaffordable; at
+4,096 choosing an expensive worker up front beats routing to it late. **Routing under a
+budget is useful in a window, and the window is where the cheap worker can finish and
+the expensive one cannot.** The one resolved reading, +5.00 at 2,048, sits inside the
+drift floor measured above and is not a finding on its own.
+
+At 4,096 the blind control resolves against us a second time: Laya 3 on MATH reads
+-5.55 [-9.83, -2.17] against its equal-cost blind reference
+(`tables/w5_s2_b4096_equal_cost_reference.csv`). Two of the resolved equal-cost
+comparisons across the whole experiment are controller losses and none is a win.
+
+### What the pre-registration got right and wrong
+
+`tables/predictions_vs_actual_w5s2.csv`, written by `scripts/score_stage2.py`. Mean
+absolute error 2.81 points over 26 numeric predictions, and 5 of 9 claims held.
+
+The drift predictions were almost exact (mean 2.5 predicted against 2.50, two of eight
+resolved against two). The misses are worth keeping:
+
+- **The cheap workers were underrated at low budget.** MATH 1.5B predicted 52, actual
+  60.0; the 7B predicted 18, actual 9.0; GSM8K 7B predicted 48, actual 27.0. The
+  expensive worker degrades faster under truncation than predicted and the cheap one
+  does not degrade at all.
+- **Always-3B is not unbeatable on MATH.** At 1,024 always-small reads 60.0 against its
+  53.0. The best fixed policy depends on the budget.
+- **Fixed conditions do not move more in cost than routed ones** (3.1% against 3.4%);
+  they move more in accuracy.
+- **GSM8K resolves pairs after all**, 7 of 20, every one of them against the 7B at
+  1,024. Among the cheap workers and the controllers nothing resolves, which was the
+  intent of the prediction but not what it said.
+
 ## The two gateway controllers, recorded 2026-11-18
 
 Stage 1 of `PLAN_gateway_midway.md` ran eight conditions on the frozen 100 dev

@@ -114,7 +114,10 @@ gateway policies are flat: on MATH \emph{Laya 3} $+1.55$ $[-3.10, +7.06]$ and
 \emph{conf 3} $+0.61$ $[-4.48, +5.55]$, on GSM8K \emph{conf 3} $+1.88$
 $[-1.96, +5.76]$. The one resolved comparison is a loss: the two-worker confidence
 controller on MATH reads $-8.08$ $[-17.58, -1.26]$ against its equal-cost blind
-reference, because dropping the 3B leaves escalation no affordable step.
+reference, because dropping the 3B leaves escalation no affordable step. At the 4{,}096
+budget a second loss resolves, \emph{Laya 3} on MATH at $-5.55$ $[-9.83, -2.17]$. Across
+the whole experiment two equal-cost comparisons resolve and both are controller losses;
+none is a win.
 
 \paragraph{What was there to win.} Choosing the best single worker per question with
 hindsight, under the same budget, scores 96.0 on GSM8K at cost 334 and 79.0 on MATH at
@@ -134,14 +137,22 @@ always-3B's 72.0 at 1{,}075, a difference of $+1.0$ $[-6.0, +8.0]$ at 2\% more s
 De-escalation works as a cost lever and only where there is somewhere cheaper to go.
 
 \paragraph{The budget is a dial on one worker.} Sweeping the budget over
-1{,}024 / 2{,}048 / 4{,}096 (Figure~\ref{fig:budget-curve}) shows the 1.5B flat across a
-fourfold range on both datasets, since 1{,}024 tokens already covers its mean answer,
-while the 7B moves from 9.0 to 45.0 on MATH and from 27.0 to 89.0 on GSM8K. At 1{,}024
-units the cheap worker wins outright on MATH, 60.0 against the 3B's 53.0. The
-controller's edge over always-small is $+0.00$ $[-4.00, +4.00]$ at 1{,}024 and
-$+5.00$ $[+1.00, +10.00]$ at 2{,}048, consistent with routing being useful in a budget
-window rather than in general: the window is where the cheap worker can finish and the
-expensive one cannot.
+1{,}024 / 2{,}048 / 4{,}096 (Figure~\ref{fig:budget-curve}) shows the 1.5B gaining 3
+points on MATH and losing 1 on GSM8K across a fourfold range, since 1{,}024 tokens
+already covers its mean answer, while the 7B gains 66 points on both and only catches
+the 3B at the top. \textbf{Only the most expensive worker is ever budget bound}, so the
+inversion above is better read as the budget removing the 7B than as the budget
+reordering three workers. At 1{,}024 units the cheapest worker wins outright on MATH,
+60.0 against the 3B's 53.0, so even the best \emph{fixed} policy depends on the budget.
+
+The controller's edge over always-small is non-monotone and peaks in the middle, on both
+datasets: on MATH $+0.00$ $[-4.00, +4.00]$ at 1{,}024, $+5.00$ $[+1.00, +10.00]$ at
+2{,}048 and $+3.00$ $[-1.00, +8.00]$ at 4{,}096. At 1{,}024 escalating costs 2 units a
+token against a 1{,}024-unit allowance and is close to unaffordable; at 4{,}096 choosing
+an expensive worker up front beats routing to it late. \textbf{Routing under a budget is
+useful in a window, not in general}, and the window is where the cheap worker can finish
+and the expensive one cannot. The one resolved reading in that table sits inside the
+drift floor of Section~\ref{sec:power} and is not a finding on its own.
 
 \paragraph{Preregistration.} The gateway stages follow a committed protocol
 (\texttt{prereg/PROTOCOL.md}) and plan (\texttt{prereg/PLAN\_gateway\_midway.md}), and
@@ -150,9 +161,12 @@ runs started (\texttt{prereg/PREREG\_week5\_stage2.md}); actuals are scored in
 \texttt{tables/predictions\_vs\_actual\_w5s2.csv}.
 ```
 
-**Note on the last sentence:** `tables/predictions_vs_actual_w5s2.csv` does not exist yet.
-It is named in the preregistration and I will write it when the budget curve finishes.
-Either wait for it or cut that clause.
+**That table now exists.** `tables/predictions_vs_actual_w5s2.csv`, written by
+`scripts/score_stage2.py`: mean absolute error 2.81 points over 26 numeric predictions,
+and 5 of 9 claims held. If you want one sentence of it in the report, the honest one is
+that the drift predictions were nearly exact while the low-budget accuracy predictions
+were not, because we underrated how badly truncation hurts the 7B and how little it
+hurts the 1.5B.
 
 ---
 
@@ -291,10 +305,8 @@ do, at a nominal 5\%.}
 
 ### `plots/w5_report_budget_curve.png`
 
-Accuracy against the weighted budget. **Currently partial**: the three MATH runs at
-budget 4,096 are being redone after a DNS failure killed them, and the GSM8K 4,096 runs
-are still generating. Regenerate with
-`python scripts/plots_report.py` once `tables/w5_s2_budget_curve.csv` is complete.
+Accuracy against the weighted budget. All 26 stage 2 runs are in. The 7B line is the
+only one that moves on either panel, which is the whole point of the figure.
 
 ```latex
 \begin{figure}[t]
@@ -538,11 +550,7 @@ These are the ways this section can accidentally become wrong.
 - [ ] Section 5: fix Connor's "add details" placeholder
 - [ ] Section 5: replace Cady's contribution list
 - [ ] Section 6: rewrite feedback question (3), add the reflection sentence
-- [ ] Regenerate `plots/w5_report_budget_curve.png` once the 4,096 runs land
-- [ ] Write `tables/predictions_vs_actual_w5s2.csv` or cut the clause citing it
 
-### Still generating, so not yet in this document
-
-- GSM8K at budget 4,096 (3 of 5 runs left)
-- MATH at budget 4,096 for 7B, Laya 3 and conf 3 (being redone after a DNS failure)
-- The scored prediction table for stage 2
+All 26 stage 2 runs are complete, the figures are regenerated from them, and
+`tables/predictions_vs_actual_w5s2.csv` exists. Nothing in this document is waiting on a
+run.
