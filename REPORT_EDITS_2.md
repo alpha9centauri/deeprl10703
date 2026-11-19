@@ -130,22 +130,25 @@ of the whole gateway section and costs you no extra line.
 
 ---
 
-## 6. Figures: re-copy all five PNGs
+## 6. Figures: one file to re-copy
 
-Every figure file changed since you merged, for two reasons.
-
-- **All five** are now saved as the plot alone. The explanatory block that used to be
-  drawn at the bottom of each image is gone; that text lives in the `\caption{}` blocks
-  you already pasted, so the figures no longer duplicate their own captions. Each image
-  is also shorter by the space that block took.
-- **`w5_report_budget_curve.png`** additionally has the three missing MATH points at
-  4,096.
-
-Re-copy from `plots/`:
+**If you copied the caption-free set, you need `w5_report_budget_curve.png` and nothing
+else.** It gained the three MATH points at 4,096. Every other figure is byte-identical
+to what you already have.
 
 ```bash
-cp plots/w5_report_{gateway_stack,ceiling,sensitivity,drift,budget_curve}.png <your report's figure dir>
+cp plots/w5_report_budget_curve.png <your report's figure dir>
 ```
+
+If you are not sure which set you copied, the caption-free ones have no grey paragraph
+of text under the plot. Where they do, re-copy these four as well:
+
+```bash
+cp plots/w5_report_{gateway_stack,ceiling,drift}.png <your report's figure dir>
+```
+
+`w5_report_sensitivity.png` has not changed since the first version either way; it never
+carried a caption block to strip.
 
 The captions in `REPORT_EDITS.md` are unchanged except for the budget curve one, which
 lost its "currently partial" note. If you pasted that note, delete it.
@@ -188,7 +191,7 @@ Section~\ref{sec:power}.}
 - [ ] §2.6: add the pre-registration scoring sentence (part 3, optional but recommended)
 - [ ] Abstract: six-word fix in item (vii) (part 4)
 - [ ] Takeaways: replace the first new bullet (part 5)
-- [ ] Re-copy all five figure PNGs (part 6)
+- [ ] Re-copy `w5_report_budget_curve.png`, and only that, if you took the caption-free set (part 6)
 - [ ] Delete the "currently partial" note from the budget-curve caption if you pasted it
 - [ ] Optional: add the window table (part 7)
 
