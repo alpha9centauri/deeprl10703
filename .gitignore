@@ -35,3 +35,6 @@ __pycache__/
 
 # Local lock for the single experiment credit ledger
 experiments/gateway_final/artifacts/accounting/.lock
+
+# Final experiment shards and manifests are reporting artifacts.
+!experiments/gateway_final/artifacts/runs/

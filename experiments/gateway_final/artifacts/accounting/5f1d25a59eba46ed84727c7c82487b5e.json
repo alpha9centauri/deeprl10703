@@ -1,0 +1,13 @@
+{
+  "app_id": "ap-Rk4pkthxQUdvZ1uxjWM08T",
+  "billing_evidence": "ap-Rk4pkthxQUdvZ1uxjWM08T-billing-snapshot.txt",
+  "bound_usd": 0.05,
+  "ended_utc": "2026-11-29T03:54:52.961759+00:00",
+  "hourly_bound_usd": 5.0,
+  "minutes": 30,
+  "name": "gw-train-0-0-100",
+  "original_reservation_usd": 2.6666666666666665,
+  "started_utc": "2026-11-29T03:52:33.183386+00:00",
+  "status": "stopped_before_gpu",
+  "test": false
+}

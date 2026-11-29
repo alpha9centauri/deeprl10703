@@ -28,3 +28,13 @@ The runner sends only questions and generated prefixes to the GPU workers. Each 
 The runner reuses completed shards only within the same run settings. It terminates the attached Modal app on exit. An interrupted launch keeps its full reservation until someone reconciles the bill. Billing reservations are upper estimates. Actual Modal billing records take precedence for reporting.
 
 Fresh blocks shuffle batch order independently. Train and dev ID files are nested, stratified samples from the committed splits. Each run directory includes its selected IDs and source hashes. The test set stays sealed until policy selection and power analysis are complete.
+
+## Score, select and confirm
+
+Score each complete train or dev bank with `score_branches.py RUN_DIRECTORY`. It records paired outcomes, output-token cost, early final answers and the accuracy ceiling at 80% of 7B cost. The ceiling uses only stay and switch outcomes from a shared prefix.
+
+Give `policies.py` disjoint train and dev run directories. Choose `--family AB` if the development ceiling passes the feasibility screen. Otherwise choose `--family A`. Its freeze directory records fitted estimators, hashes, all development operating points, the selected policy and its quality qualification.
+
+After sizing the evaluation, run `confirm.py lock` with the final sample size, block count, audit size and power/cost rationale. Commit the frozen design before running `confirm.py run`. Each block runs the chosen policy and direct references. The audit includes fresh actions for matched controls. Run `report.py FREEZE_DIRECTORY` only after all scheduled blocks finish. It calculates paired quality and cost intervals over shared questions and launches.
+
+The two local regression checks protect the hindsight budget bound and decision-time information boundary. Run them with `.venv/bin/python -m unittest discover -s experiments/gateway_final -v`.
