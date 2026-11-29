@@ -17,6 +17,12 @@ The named profile must have access to the workspace that holds the course credit
 
 The archived baseline analysis reads all 1,500 development questions. Its JSON contains the source hashes, paired correctness counts, and analytic blind-mixture accuracies. These are historical standalone generations.
 
+Run `.venv/bin/python experiments/gateway_final/audit_prefix.py` to check the archived 3B output at token 256. Of 1,500 answers, 1,400 extended past the checkpoint. All 1,400 prefixes matched the archived text and survived encoding and decoding with the pinned 7B tokenizer. The [audit record](artifacts/archived-prefix-audit.json) includes the input hashes and tokenizer versions.
+
+## Execution status on November 29, 2026 (UTC)
+
+The 100-question training pilot built the Modal image. Modal rejected the first GPU allocation because the workspace required a payment method. The app stopped with zero generations. Its [billing snapshot](artifacts/accounting/ap-Rk4pkthxQUdvZ1uxjWM08T-billing-snapshot.txt) records $0.00493 in resource usage and zero billed dollars at the time of the check. The collection command below resumes this pilot after the workspace gains GPU access. Training, development selection and held-out evaluation are pending.
+
 ## Collect branches
 
 ```sh

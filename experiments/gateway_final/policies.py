@@ -135,7 +135,7 @@ def freeze(train,dev,output,include_b):
     strata=stratified_draws(va,2000,SEED)
     interval=np.quantile(difference[strata].mean(axis=1),[.025,.975]).tolist()
     def hashes(paths):
-        return {str(p.relative_to(ART)):sha(p/"scored.json.gz") for p in paths}
+        return {str(p.resolve().relative_to(ART)):sha(p/"scored.json.gz") for p in paths}
     registry={"primary":primary,"qualified_on_dev":qualified,"family_finalists":finalists,
               "paired_discordance":float(np.mean(y!=y7)),"paired_accuracy_gap":float(difference.mean()),
               "accuracy_gap_95pct_dev_descriptive":interval,"cost_ratio":float(c.mean()/c7.mean()),

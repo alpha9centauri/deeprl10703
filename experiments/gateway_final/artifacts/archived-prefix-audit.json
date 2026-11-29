@@ -1,0 +1,20 @@
+{
+  "checkpoint": 256,
+  "counts": {
+    "exact_7b_text_round_trip": 1400,
+    "past_checkpoint": 1400,
+    "prefix_matches_archived_output": 1400
+  },
+  "failures": [],
+  "n": 1500,
+  "revisions": {
+    "large": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "medium": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+  },
+  "source_sha256": "ab9a7ebe8f8ab7d54869d7b85430e1d684711510eb1dc301c92a9b3f03815401",
+  "tokenizer_json_sha256": {
+    "large": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "medium": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "tokenizers_version": "0.23.3"
+}
