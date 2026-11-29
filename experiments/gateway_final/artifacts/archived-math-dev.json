@@ -1,0 +1,42 @@
+{
+  "3b_longer_than_checkpoint": 1400,
+  "blind_mixtures": [
+    {
+      "cost_fraction_7b": 0.6,
+      "expected_accuracy": 0.758761664577789,
+      "probability_7b": 0.3317160751413858
+    },
+    {
+      "cost_fraction_7b": 0.8,
+      "expected_accuracy": 0.7850474989555611,
+      "probability_7b": 0.6658580375706931
+    }
+  ],
+  "correctness_3b_7b": {
+    "00": 240,
+    "01": 161,
+    "10": 43,
+    "11": 1056
+  },
+  "files_sha256": {
+    "results/scored/large-math-dev.jsonl": "12f687072a36edfeba29aff8ec6ec111d8bb8d9059c1e8284f2da9fa3eba1995",
+    "results/scored/medium-math-dev.jsonl": "1c3068f18a1b630cb218f70881e1f00353325343bbbba97124e244710f9543fa",
+    "results/scored/small-math-dev.jsonl": "74f87b6d73538eb257dfbf3bebc1a6fc68f99ed34121d1504278e5c9848d4beb"
+  },
+  "n": 1500,
+  "source": "archived direct completions, no weighted cap",
+  "workers": {
+    "large": {
+      "accuracy": 0.8113333333333334,
+      "mean_cost": 3061.5033333333336
+    },
+    "medium": {
+      "accuracy": 0.7326666666666667,
+      "mean_cost": 1229.0466666666666
+    },
+    "small": {
+      "accuracy": 0.6333333333333333,
+      "mean_cost": 607.9113333333333
+    }
+  }
+}

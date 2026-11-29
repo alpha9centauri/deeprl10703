@@ -32,3 +32,6 @@ __pycache__/
 .env
 .env.*
 *.secret
+
+# Local lock for the single experiment credit ledger
+experiments/gateway_final/artifacts/accounting/.lock
