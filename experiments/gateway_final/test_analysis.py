@@ -4,10 +4,25 @@ import numpy as np
 from scipy.optimize import linprog
 
 from policies import decide, fit_policy
-from score_branches import oracle
+from score_branches import bank_report, oracle
 
 
 class AnalysisTests(unittest.TestCase):
+    def test_screen_keeps_all_paired_ids_with_partial_restart_coverage(self):
+        rows = []
+        for y in (1, 0):
+            arms = {arm: {"y": y, "cost": cost} for arm, cost in
+                    (("direct3", 2), ("direct7", 10), ("stay", 2), ("switch", 8))}
+            rows.append({"subject": "Algebra", "level": 1, "eligible": True,
+                         "stay_exact_match": True, "arms": arms})
+        rows[0]["arms"]["restart"] = {"y": 0, "cost": 7}
+        for order in (rows, rows[::-1]):
+            report = bank_report(order, resamples=20)
+            self.assertEqual(report["n"], 2)
+            self.assertEqual(report["arms"]["restart"]["n"], 1)
+            self.assertEqual(report["arms"]["direct7"]["accuracy"], .5)
+            self.assertEqual(report["hindsight_gap_at_80pct"], 0)
+
     def test_hindsight_bound_with_cheaper_switches_and_fractional_budget(self):
         # Switching can repair an answer, harm it, or save tokens on an equally good answer.
         a = np.array([[0,1,1,0,0],[5,8,4,2,9]])

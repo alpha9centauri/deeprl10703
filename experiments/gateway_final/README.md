@@ -39,6 +39,15 @@ Fresh blocks shuffle batch order independently. Train and dev ID files are neste
 
 Score each complete train or dev bank with `score_branches.py RUN_DIRECTORY`. It records paired outcomes, output-token cost, early final answers and the accuracy ceiling at 80% of 7B cost. The ceiling uses only stay and switch outcomes from a shared prefix.
 
+Run the development screen after collecting the first 300 registered development questions. Enable the restart arm for the first 100 questions only.
+
+```sh
+exp=experiments/gateway_final
+.venv/bin/python "$exp/score_branches.py" --dev-screen "$exp/artifacts/runs/dev-b00/0000-0100" "$exp/artifacts/runs/dev-b00/0100-0300"
+```
+
+`artifacts/dev-screen.json` records the paired ceiling, its interval, and the continuation versus restart results for eligible questions. Check the number of infeasible bootstrap draws before choosing which policy families to train.
+
 Give `policies.py` disjoint train and dev run directories. Choose `--family AB` if the development ceiling passes the feasibility screen. Otherwise choose `--family A`. Its freeze directory records fitted estimators, hashes, all development operating points, the selected policy and its quality qualification.
 
 After sizing the evaluation, run `confirm.py lock` with the final sample size, block count, audit size and power/cost rationale. Commit the frozen design before running `confirm.py run`. Each block runs the chosen policy and direct references. The audit includes fresh actions for matched controls. Run `report.py FREEZE_DIRECTORY` only after all scheduled blocks finish. It calculates paired quality and cost intervals over shared questions and launches.

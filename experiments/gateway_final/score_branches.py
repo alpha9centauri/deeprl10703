@@ -99,7 +99,10 @@ def oracle(stay,switch,budget):
 
 
 def bank_report(rows, resamples=2000):
-    a = {key:arrays(rows,key) for key in rows[0]["arms"]}
+    a = {arm: arrays(rows, arm) for arm in ("direct3", "direct7", "stay", "switch")}
+    restart_rows = [row for row in rows if "restart" in row["arms"]]
+    if restart_rows:
+        a["restart"] = arrays(restart_rows, "restart")
     stay,switch,big = a["stay"],a["switch"],a["direct7"]
     def gap(idx):
         cap = .8*big[1,idx].mean()
@@ -111,17 +114,59 @@ def bank_report(rows, resamples=2000):
     return {"n":len(rows),"eligible":sum(r["eligible"] for r in rows),
             "stay_exact_matches":sum(r["stay_exact_match"] for r in rows),
             "stay_direct_discordance":float(np.mean(a["direct3"][0]!=stay[0])),
-            "arms":{key:{"accuracy":float(v[0].mean()),"mean_weighted_cost":float(v[1].mean())} for key,v in a.items()},
+            "arms":{key:{"n":v.shape[1],"accuracy":float(v[0].mean()),"mean_weighted_cost":float(v[1].mean())} for key,v in a.items()},
             "paired_stay_switch_eligible":dict(Counter(f"{int(stay[0,i])}{int(switch[0,i])}" for i,r in enumerate(rows) if r["eligible"])),
             "hindsight_gap_at_80pct":point,
             "hindsight_gap_95pct_question_interval":np.quantile(valid,[.025,.975]).tolist() if valid else None,
             "infeasible_bootstrap_draws":len(draws)-len(valid),"resamples":resamples,"seed":SEED}
 
 
+def dev_screen(paths, rows):
+    ids_file = ART / "dev-ids.json"
+    screen_ids = load(ids_file)["ids"][:300]
+    by_id = {row["id"]: row for row in rows}
+    if len(rows) != 300 or set(by_id) != set(screen_ids):
+        raise ValueError("The screen requires the first 300 registered dev IDs exactly once")
+    restart_ids = {row["id"] for row in rows if "restart" in row["arms"]}
+    if restart_ids != set(screen_ids[:100]):
+        raise ValueError("The restart audit requires the first 100 registered dev IDs")
+    settings = [load(path / "manifest.json")["settings"] for path in paths]
+    common = [{k: v for k, v in cfg.items() if k not in ("ids", "restart", "shard")} for cfg in settings]
+    if common[0]["split"] != "dev" or common[0]["ids_file"] != sha(ids_file):
+        raise ValueError("The screen requires the registered development split")
+    if any(cfg != common[0] for cfg in common):
+        raise ValueError("Screen banks must share a dev split, launch block and generation settings")
+    report = bank_report([by_id[i] for i in screen_ids])
+    audit = [by_id[i] for i in screen_ids[:100] if by_id[i]["eligible"]]
+    diagnostic = {"scheduled": 100, "eligible": len(audit)}
+    if audit:
+        delta = arrays(audit, "switch") - arrays(audit, "restart")
+        indices = stratified_draws(audit, report["resamples"], SEED)
+        for metric, values in zip(("accuracy", "weighted_cost"), delta):
+            diagnostic[metric + "_continuation_minus_restart"] = {
+                "mean": float(values.mean()),
+                "ci95": np.quantile(values[indices].mean(axis=1), [.025, .975]).tolist(),
+            }
+        diagnostic["correct_only_with_continuation"] = int((delta[0] > 0).sum())
+        diagnostic["correct_only_with_restart"] = int((delta[0] < 0).sum())
+    interval = report["hindsight_gap_95pct_question_interval"]
+    if report["hindsight_gap_at_80pct"] is None or report["infeasible_bootstrap_draws"]:
+        decision = "review_infeasible_draws"
+    else:
+        decision = "drop_B" if interval[1] < -.02 else "retain_B"
+    report.update(decision=decision, restart_audit=diagnostic, block=common[0]["block"], ids_sha256=sha(ids_file),
+                  analysis_sha256=sha(Path(__file__)),
+                  input_banks=[{"manifest_sha256": sha(path / "manifest.json"),
+                                "scored_sha256": sha(path / "scored.json.gz")} for path in paths])
+    return report
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("directory",type=Path,nargs="+")
+    p.add_argument("--dev-screen", action="store_true", help="Pool the 300 registered dev IDs and write artifacts/dev-screen.json")
     args=p.parse_args()
+    screen_rows = []
     for path in args.directory:
         rows=score_bank(path)
         save(path/"scored.json.gz",rows)
@@ -130,6 +175,12 @@ def main():
                        "analysis_sha256":sha(Path(__file__)), "local_lock_sha256":sha(HERE/"local-requirements.lock")})
         save(path/"summary.json",report)
         print(path,report["n"],report["arms"],flush=True)
+        if args.dev_screen:
+            screen_rows.extend(rows)
+    if args.dev_screen:
+        report = dev_screen(args.directory, screen_rows)
+        save(ART / "dev-screen.json", report)
+        print("Pooled dev screen:", report["decision"], report["hindsight_gap_95pct_question_interval"])
 
 
 if __name__ == "__main__":
