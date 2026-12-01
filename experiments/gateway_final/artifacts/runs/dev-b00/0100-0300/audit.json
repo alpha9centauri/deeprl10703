@@ -1,0 +1,113 @@
+{
+  "first": {
+    "app_id": "ap-gzUcsW4Otr0tlk6JztQJie",
+    "containers": {
+      "ta-01M8QG0ST64BK8G1NVFV2RW28R": {
+        "block": "gw-dev-0-100-200",
+        "container": "ta-01M8QG0ST64BK8G1NVFV2RW28R",
+        "cuda": "13.0",
+        "gpu": "NVIDIA A10",
+        "load_seconds": 165.627640321,
+        "model": "Qwen/Qwen2.5-3B-Instruct",
+        "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.8.1",
+        "vllm": "0.21.0",
+        "worker": "medium"
+      },
+      "ta-01M8QGC2E3SDPS3BWSN55TTA8R": {
+        "block": "gw-dev-0-100-200",
+        "container": "ta-01M8QGC2E3SDPS3BWSN55TTA8R",
+        "cuda": "13.0",
+        "gpu": "NVIDIA A10G",
+        "load_seconds": 155.352122733,
+        "model": "Qwen/Qwen2.5-3B-Instruct",
+        "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.8.1",
+        "vllm": "0.21.0",
+        "worker": "medium"
+      },
+      "ta-01M8QGM0F0W736CJQY4FZGB36R": {
+        "block": "gw-dev-0-100-200",
+        "container": "ta-01M8QGM0F0W736CJQY4FZGB36R",
+        "cuda": "13.0",
+        "gpu": "NVIDIA L40S",
+        "load_seconds": 140.537535712,
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.8.1",
+        "vllm": "0.21.0",
+        "worker": "large"
+      }
+    },
+    "early_stops": 16,
+    "eligible": 184,
+    "ids": 200,
+    "manifest_sha256": "412dafd474ea2c87349ef76e36a1197fc2c7e2afa12b6da504b7f2160b90d7b4",
+    "resources_by_arm": {
+      "large-direct": {
+        "answers": 200,
+        "finished_length": 1,
+        "finished_stop": 199,
+        "generation_seconds": 153.78996849000004,
+        "input_tokens": 21396,
+        "nonempty_calls": 4,
+        "output_tokens": 119306
+      },
+      "large-switch": {
+        "answers": 184,
+        "finished_length": 4,
+        "finished_stop": 180,
+        "generation_seconds": 144.16691600699994,
+        "input_tokens": 67146,
+        "nonempty_calls": 4,
+        "output_tokens": 69779
+      },
+      "medium-direct": {
+        "answers": 200,
+        "finished_length": 5,
+        "finished_stop": 195,
+        "generation_seconds": 120.655163015,
+        "input_tokens": 21396,
+        "nonempty_calls": 4,
+        "output_tokens": 122875
+      },
+      "medium-prefix": {
+        "answers": 200,
+        "finished_length": 184,
+        "finished_stop": 16,
+        "generation_seconds": 20.448614386999964,
+        "input_tokens": 21396,
+        "nonempty_calls": 4,
+        "output_tokens": 50617
+      },
+      "medium-stay": {
+        "answers": 184,
+        "finished_length": 5,
+        "finished_stop": 179,
+        "generation_seconds": 114.30000867300004,
+        "input_tokens": 67146,
+        "nonempty_calls": 4,
+        "output_tokens": 71992
+      }
+    },
+    "score_notes": {
+      "direct3": {
+        "scored": 200
+      },
+      "direct7": {
+        "scored": 200
+      },
+      "stay": {
+        "scored": 200
+      },
+      "switch": {
+        "scored": 200
+      }
+    },
+    "scored_sha256": "867df968cfa65e80b9fea14712d4c4368219255a0a936f450f02e3d71c56ffbe",
+    "stay_matches_direct_tokens": 65
+  }
+}

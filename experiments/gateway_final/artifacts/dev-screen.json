@@ -1,0 +1,81 @@
+{
+  "analysis_sha256": "ff4de6c5ee0bfb62b3a4b7e6f13572b051fd0d8f284a0aee3152668638ff4c07",
+  "arms": {
+    "direct3": {
+      "accuracy": 0.73,
+      "mean_weighted_cost": 1249.7733333333333,
+      "n": 300
+    },
+    "direct7": {
+      "accuracy": 0.81,
+      "mean_weighted_cost": 3023.9333333333334,
+      "n": 300
+    },
+    "restart": {
+      "accuracy": 0.81,
+      "mean_weighted_cost": 3551.77,
+      "n": 100
+    },
+    "stay": {
+      "accuracy": 0.7433333333333333,
+      "mean_weighted_cost": 1220.8733333333332,
+      "n": 300
+    },
+    "switch": {
+      "accuracy": 0.78,
+      "mean_weighted_cost": 2256.22,
+      "n": 300
+    }
+  },
+  "block": 0,
+  "decision": "retain_B",
+  "eligible": 280,
+  "hindsight_gap_95pct_question_interval": [
+    -0.039999999999999925,
+    0.023333333333333317
+  ],
+  "hindsight_gap_at_80pct": -0.00666666666666671,
+  "ids_sha256": "1207343f08365c5ba8aec3f63882ae92c40b69be168d26b35aa2440b02c30bbf",
+  "infeasible_bootstrap_draws": 0,
+  "input_banks": [
+    {
+      "manifest_sha256": "769e3fbe5ebefddbfbfd3e1df8444448db9ef715dc77f8221ec476af5f38ded7",
+      "scored_sha256": "c50a8e7275bc36883bf7d353b73fca04f5fdf3158b87ab664c096b0c1388d0ef"
+    },
+    {
+      "manifest_sha256": "412dafd474ea2c87349ef76e36a1197fc2c7e2afa12b6da504b7f2160b90d7b4",
+      "scored_sha256": "867df968cfa65e80b9fea14712d4c4368219255a0a936f450f02e3d71c56ffbe"
+    }
+  ],
+  "n": 300,
+  "paired_stay_switch_eligible": {
+    "00": 58,
+    "01": 18,
+    "10": 7,
+    "11": 197
+  },
+  "resamples": 2000,
+  "restart_audit": {
+    "accuracy_continuation_minus_restart": {
+      "ci95": [
+        -0.09375,
+        0.03125
+      ],
+      "mean": -0.03125
+    },
+    "correct_only_with_continuation": 5,
+    "correct_only_with_restart": 8,
+    "eligible": 96,
+    "scheduled": 100,
+    "weighted_cost_continuation_minus_restart": {
+      "ci95": [
+        -1554.37890625,
+        -1095.9127604166667
+      ],
+      "mean": -1337.9166666666667
+    }
+  },
+  "seed": 10703,
+  "stay_direct_discordance": 0.07333333333333333,
+  "stay_exact_matches": 104
+}

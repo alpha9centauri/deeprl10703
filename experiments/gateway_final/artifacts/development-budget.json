@@ -1,0 +1,24 @@
+{
+  "basis": "Measured pilot, replication and two development screen banks; 90th percentile stage times with 20% margin and cold-start allowance.",
+  "planned": [
+    {
+      "initial_reservation_usd": 6.166666666666667,
+      "offset": 100,
+      "projected_compute_usd": 2.4845830615569944,
+      "sample_count": 900,
+      "split": "train",
+      "timeout_minutes": 72
+    },
+    {
+      "initial_reservation_usd": 2.9166666666666665,
+      "offset": 300,
+      "projected_compute_usd": 1.187442954851766,
+      "sample_count": 300,
+      "split": "dev",
+      "timeout_minutes": 33
+    }
+  ],
+  "pretest_cap_usd": 20.0,
+  "prior_pretest_reservations_usd": 5.373404973388889,
+  "sum_with_initial_reservations_usd": 14.456738306722222
+}
