@@ -1,0 +1,31 @@
+{
+  "audit": 300,
+  "blocks": 5,
+  "count": 1400,
+  "development_commit": "4de7975c4fb44228864afaac61ded892a1d61e95",
+  "initial_reservation_usd_per_block": 8.916666666666666,
+  "inputs_sha256": {
+    "experiments/gateway_final/artifacts/accounting/041bd034698243a0b50a6f9a178100b3.json": "02823271ce9b8a92a3b86686f951f07d198216ed9658ae3691b2ff1fa4d2ff04",
+    "experiments/gateway_final/artifacts/accounting/59ee47ad134c4bd3a37be6aec0fef146.json": "ee8e6bb15b65658b17684eb0b397c776ae9637f1f710e40c48e5a956ae16f2ae",
+    "experiments/gateway_final/artifacts/accounting/5f1d25a59eba46ed84727c7c82487b5e.json": "07a3d1436942df4225c015af2e8dec77d395507d8a43982ede5edf0c8a2ced1c",
+    "experiments/gateway_final/artifacts/accounting/ac444b80ca88409aa53bf3142b32d299.json": "389b91c524587c53d346d69570ec59dae213f546d7d6cd9d738cb5939323895b",
+    "experiments/gateway_final/artifacts/accounting/acabf4effc5f414292c79088526f29c7.json": "c1e064a39414d4589c6519cf529cd11a89160cfa05a4f450cb94d92b59b4d5bc",
+    "experiments/gateway_final/artifacts/accounting/ca8908d45892437a83756d4ec8f908ee.json": "665a3d3d51729341af64f9097db777a411f31949d3826cf974f733f2f09f2356",
+    "experiments/gateway_final/artifacts/accounting/fd93dc95115d447bb7137a72caeb86b1.json": "a8afbed70f859c8d6a4e3a0d0c2fcebf03cc1a616f5f21c4ee0f4905360d22bc",
+    "experiments/gateway_final/artifacts/billing/pre-design.json": "50a8d2b59dabcf97ed0a8d97af4356ab2507e805fd4b66ecb4216bf993adaea5",
+    "experiments/gateway_final/artifacts/billing/workspace-rates.json": "5295a74a10ab5a2b93c5bcf38f96de4c313c6d7ff7a73dc68130452358051469",
+    "experiments/gateway_final/artifacts/freeze-v1/cost-designs.json": "c0a596127ec76f8dbbc24e51a3a82e42be1f832bee908038b483c71420dd71c2",
+    "experiments/gateway_final/artifacts/freeze-v1/freeze.json": "e3198fa060f2c422290df1c98cecda5e8de7b5841cad912a1e5036f79dc32a6b",
+    "experiments/gateway_final/artifacts/freeze-v1/precision.json": "ee3ece4d3634a6ec748d0135ad5b79cb353785913d242153cf6a1005a9d7476c",
+    "experiments/gateway_final/precision.py": "054b2cbd8b94871fd834996153c167b4a550e70fd80accbfde8391ee1536dd6f",
+    "experiments/gateway_final/price_design.py": "f0b8d8c613861edb7651f095dc81719d9fa4a5487bc500c954d522afcb047044"
+  },
+  "minutes_per_block": 105,
+  "peak_reservation_with_settled_prior_blocks_usd": 35.63666666666666,
+  "prior_compute_reservation_usd": 8.329566178023612,
+  "projected_compute_usd": 27.808482196728473,
+  "rationale": "Largest design in the 50-question grid affordable for five launches after reconciling completed blocks. N=1400, five fresh launches with independently shuffled batches of 50, 300 paired audit IDs and 32 matched timing/replay IDs. Prior compute ledger $8.33, remaining $36.62 after a $0.05 probe buffer. Five projected resource costs total $27.81 and initial reservations total $44.58 before reconciliation. Peak forecast ledger $35.64, with 105 minutes per launch. Each launch still requires its full reservation; stop before a block if the ledger cannot fund it after project charges have settled. Dev paired disagreement 0.0467, gap -0.0167, cost ratio 0.7067. Simulated joint power 0.065 at a true one-point deficit, the observed dev cost ratio, and the pilot-estimated run variability. Two pilot blocks give an uncertain run-variance estimate. See precision.json for zero and doubled run variation, other quality gaps and cost ratios. No test scores entered policy selection, pricing or sizing.",
+  "remaining_compute_reservation_usd": 36.62043382197639,
+  "shard": 50,
+  "sum_of_initial_reservations_usd": 44.58333333333333
+}

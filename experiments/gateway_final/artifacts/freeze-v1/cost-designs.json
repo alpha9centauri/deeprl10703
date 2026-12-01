@@ -1,0 +1,2702 @@
+{
+  "batch_p90_seconds": {
+    "large-direct": 46.828293553,
+    "large-restart": 41.244469193000015,
+    "large-switch": 40.92996071680013,
+    "medium-direct": 36.12050047849999,
+    "medium-prefix": 5.765752279999958,
+    "medium-stay": 31.68244215620001
+  },
+  "calibration_app_ids": [
+    "ap-nZaTHNDZdUqkXEtuFSPjoq",
+    "ap-Ka8RUFSWP5TQoBIDetKhvY",
+    "ap-JFKQLAlKmMBkNFlNRoRD0S",
+    "ap-gzUcsW4Otr0tlk6JztQJie",
+    "ap-NzUXFzpO6OXqwp2MFjUJsG",
+    "ap-Ku0XJyCu32RT7SiyMNzlPZ"
+  ],
+  "designs": [
+    {
+      "audit": 100,
+      "blocks": 1,
+      "count": 100,
+      "initial_reservation_usd_per_block": 2.8333333333333335,
+      "minutes_per_block": 32,
+      "peak_reservation_with_settled_prior_blocks_usd": 2.8333333333333335,
+      "projected_compute_usd": 1.2989880086621253,
+      "sum_of_initial_reservations_usd": 2.8333333333333335
+    },
+    {
+      "audit": 100,
+      "blocks": 3,
+      "count": 100,
+      "initial_reservation_usd_per_block": 2.8333333333333335,
+      "minutes_per_block": 32,
+      "peak_reservation_with_settled_prior_blocks_usd": 5.953333333333333,
+      "projected_compute_usd": 3.896964025986376,
+      "sum_of_initial_reservations_usd": 8.5
+    },
+    {
+      "audit": 100,
+      "blocks": 5,
+      "count": 100,
+      "initial_reservation_usd_per_block": 2.8333333333333335,
+      "minutes_per_block": 32,
+      "peak_reservation_with_settled_prior_blocks_usd": 9.073333333333334,
+      "projected_compute_usd": 6.494940043310626,
+      "sum_of_initial_reservations_usd": 14.166666666666668
+    },
+    {
+      "audit": 150,
+      "blocks": 1,
+      "count": 150,
+      "initial_reservation_usd_per_block": 3.0833333333333335,
+      "minutes_per_block": 35,
+      "peak_reservation_with_settled_prior_blocks_usd": 3.0833333333333335,
+      "projected_compute_usd": 1.4629391566843732,
+      "sum_of_initial_reservations_usd": 3.0833333333333335
+    },
+    {
+      "audit": 150,
+      "blocks": 3,
+      "count": 150,
+      "initial_reservation_usd_per_block": 3.0833333333333335,
+      "minutes_per_block": 35,
+      "peak_reservation_with_settled_prior_blocks_usd": 6.6033333333333335,
+      "projected_compute_usd": 4.3888174700531195,
+      "sum_of_initial_reservations_usd": 9.25
+    },
+    {
+      "audit": 150,
+      "blocks": 5,
+      "count": 150,
+      "initial_reservation_usd_per_block": 3.0833333333333335,
+      "minutes_per_block": 35,
+      "peak_reservation_with_settled_prior_blocks_usd": 10.123333333333333,
+      "projected_compute_usd": 7.314695783421866,
+      "sum_of_initial_reservations_usd": 15.416666666666668
+    },
+    {
+      "audit": 200,
+      "blocks": 1,
+      "count": 200,
+      "initial_reservation_usd_per_block": 3.25,
+      "minutes_per_block": 37,
+      "peak_reservation_with_settled_prior_blocks_usd": 3.25,
+      "projected_compute_usd": 1.6268903047066212,
+      "sum_of_initial_reservations_usd": 3.25
+    },
+    {
+      "audit": 200,
+      "blocks": 3,
+      "count": 200,
+      "initial_reservation_usd_per_block": 3.25,
+      "minutes_per_block": 37,
+      "peak_reservation_with_settled_prior_blocks_usd": 7.17,
+      "projected_compute_usd": 4.880670914119864,
+      "sum_of_initial_reservations_usd": 9.75
+    },
+    {
+      "audit": 200,
+      "blocks": 5,
+      "count": 200,
+      "initial_reservation_usd_per_block": 3.25,
+      "minutes_per_block": 37,
+      "peak_reservation_with_settled_prior_blocks_usd": 11.09,
+      "projected_compute_usd": 8.134451523533105,
+      "sum_of_initial_reservations_usd": 16.25
+    },
+    {
+      "audit": 250,
+      "blocks": 1,
+      "count": 250,
+      "initial_reservation_usd_per_block": 3.5,
+      "minutes_per_block": 40,
+      "peak_reservation_with_settled_prior_blocks_usd": 3.5,
+      "projected_compute_usd": 1.7908414527288687,
+      "sum_of_initial_reservations_usd": 3.5
+    },
+    {
+      "audit": 250,
+      "blocks": 3,
+      "count": 250,
+      "initial_reservation_usd_per_block": 3.5,
+      "minutes_per_block": 40,
+      "peak_reservation_with_settled_prior_blocks_usd": 7.8,
+      "projected_compute_usd": 5.372524358186606,
+      "sum_of_initial_reservations_usd": 10.5
+    },
+    {
+      "audit": 250,
+      "blocks": 5,
+      "count": 250,
+      "initial_reservation_usd_per_block": 3.5,
+      "minutes_per_block": 40,
+      "peak_reservation_with_settled_prior_blocks_usd": 12.1,
+      "projected_compute_usd": 8.954207263644344,
+      "sum_of_initial_reservations_usd": 17.5
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 300,
+      "initial_reservation_usd_per_block": 3.75,
+      "minutes_per_block": 43,
+      "peak_reservation_with_settled_prior_blocks_usd": 3.75,
+      "projected_compute_usd": 1.9547926007511165,
+      "sum_of_initial_reservations_usd": 3.75
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 300,
+      "initial_reservation_usd_per_block": 3.75,
+      "minutes_per_block": 43,
+      "peak_reservation_with_settled_prior_blocks_usd": 8.45,
+      "projected_compute_usd": 5.864377802253349,
+      "sum_of_initial_reservations_usd": 11.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 300,
+      "initial_reservation_usd_per_block": 3.75,
+      "minutes_per_block": 43,
+      "peak_reservation_with_settled_prior_blocks_usd": 13.15,
+      "projected_compute_usd": 9.773963003755583,
+      "sum_of_initial_reservations_usd": 18.75
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 350,
+      "initial_reservation_usd_per_block": 4.0,
+      "minutes_per_block": 46,
+      "peak_reservation_with_settled_prior_blocks_usd": 4.0,
+      "projected_compute_usd": 2.1187437487733645,
+      "sum_of_initial_reservations_usd": 4.0
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 350,
+      "initial_reservation_usd_per_block": 4.0,
+      "minutes_per_block": 46,
+      "peak_reservation_with_settled_prior_blocks_usd": 9.1,
+      "projected_compute_usd": 6.356231246320093,
+      "sum_of_initial_reservations_usd": 12.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 350,
+      "initial_reservation_usd_per_block": 4.0,
+      "minutes_per_block": 46,
+      "peak_reservation_with_settled_prior_blocks_usd": 14.2,
+      "projected_compute_usd": 10.593718743866823,
+      "sum_of_initial_reservations_usd": 20.0
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 400,
+      "initial_reservation_usd_per_block": 4.25,
+      "minutes_per_block": 49,
+      "peak_reservation_with_settled_prior_blocks_usd": 4.25,
+      "projected_compute_usd": 2.2826948967956118,
+      "sum_of_initial_reservations_usd": 4.25
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 400,
+      "initial_reservation_usd_per_block": 4.25,
+      "minutes_per_block": 49,
+      "peak_reservation_with_settled_prior_blocks_usd": 9.73,
+      "projected_compute_usd": 6.848084690386836,
+      "sum_of_initial_reservations_usd": 12.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 400,
+      "initial_reservation_usd_per_block": 4.25,
+      "minutes_per_block": 49,
+      "peak_reservation_with_settled_prior_blocks_usd": 15.21,
+      "projected_compute_usd": 11.413474483978058,
+      "sum_of_initial_reservations_usd": 21.25
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 450,
+      "initial_reservation_usd_per_block": 4.416666666666667,
+      "minutes_per_block": 51,
+      "peak_reservation_with_settled_prior_blocks_usd": 4.416666666666667,
+      "projected_compute_usd": 2.4466460448178595,
+      "sum_of_initial_reservations_usd": 4.416666666666667
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 450,
+      "initial_reservation_usd_per_block": 4.416666666666667,
+      "minutes_per_block": 51,
+      "peak_reservation_with_settled_prior_blocks_usd": 10.296666666666667,
+      "projected_compute_usd": 7.339938134453579,
+      "sum_of_initial_reservations_usd": 13.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 450,
+      "initial_reservation_usd_per_block": 4.416666666666667,
+      "minutes_per_block": 51,
+      "peak_reservation_with_settled_prior_blocks_usd": 16.176666666666666,
+      "projected_compute_usd": 12.233230224089297,
+      "sum_of_initial_reservations_usd": 22.083333333333336
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 500,
+      "initial_reservation_usd_per_block": 4.666666666666667,
+      "minutes_per_block": 54,
+      "peak_reservation_with_settled_prior_blocks_usd": 4.666666666666667,
+      "projected_compute_usd": 2.610597192840108,
+      "sum_of_initial_reservations_usd": 4.666666666666667
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 500,
+      "initial_reservation_usd_per_block": 4.666666666666667,
+      "minutes_per_block": 54,
+      "peak_reservation_with_settled_prior_blocks_usd": 10.946666666666667,
+      "projected_compute_usd": 7.831791578520324,
+      "sum_of_initial_reservations_usd": 14.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 500,
+      "initial_reservation_usd_per_block": 4.666666666666667,
+      "minutes_per_block": 54,
+      "peak_reservation_with_settled_prior_blocks_usd": 17.226666666666667,
+      "projected_compute_usd": 13.052985964200541,
+      "sum_of_initial_reservations_usd": 23.333333333333336
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 550,
+      "initial_reservation_usd_per_block": 4.916666666666667,
+      "minutes_per_block": 57,
+      "peak_reservation_with_settled_prior_blocks_usd": 4.916666666666667,
+      "projected_compute_usd": 2.7745483408623555,
+      "sum_of_initial_reservations_usd": 4.916666666666667
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 550,
+      "initial_reservation_usd_per_block": 4.916666666666667,
+      "minutes_per_block": 57,
+      "peak_reservation_with_settled_prior_blocks_usd": 11.576666666666668,
+      "projected_compute_usd": 8.323645022587066,
+      "sum_of_initial_reservations_usd": 14.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 550,
+      "initial_reservation_usd_per_block": 4.916666666666667,
+      "minutes_per_block": 57,
+      "peak_reservation_with_settled_prior_blocks_usd": 18.236666666666668,
+      "projected_compute_usd": 13.872741704311778,
+      "sum_of_initial_reservations_usd": 24.583333333333336
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 600,
+      "initial_reservation_usd_per_block": 5.166666666666667,
+      "minutes_per_block": 60,
+      "peak_reservation_with_settled_prior_blocks_usd": 5.166666666666667,
+      "projected_compute_usd": 2.938499488884587,
+      "sum_of_initial_reservations_usd": 5.166666666666667
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 600,
+      "initial_reservation_usd_per_block": 5.166666666666667,
+      "minutes_per_block": 60,
+      "peak_reservation_with_settled_prior_blocks_usd": 12.226666666666667,
+      "projected_compute_usd": 8.81549846665376,
+      "sum_of_initial_reservations_usd": 15.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 600,
+      "initial_reservation_usd_per_block": 5.166666666666667,
+      "minutes_per_block": 60,
+      "peak_reservation_with_settled_prior_blocks_usd": 19.286666666666665,
+      "projected_compute_usd": 14.692497444422933,
+      "sum_of_initial_reservations_usd": 25.833333333333336
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 650,
+      "initial_reservation_usd_per_block": 5.416666666666667,
+      "minutes_per_block": 63,
+      "peak_reservation_with_settled_prior_blocks_usd": 5.416666666666667,
+      "projected_compute_usd": 3.102450636906396,
+      "sum_of_initial_reservations_usd": 5.416666666666667
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 650,
+      "initial_reservation_usd_per_block": 5.416666666666667,
+      "minutes_per_block": 63,
+      "peak_reservation_with_settled_prior_blocks_usd": 12.876666666666667,
+      "projected_compute_usd": 9.307351910719188,
+      "sum_of_initial_reservations_usd": 16.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 650,
+      "initial_reservation_usd_per_block": 5.416666666666667,
+      "minutes_per_block": 63,
+      "peak_reservation_with_settled_prior_blocks_usd": 20.336666666666666,
+      "projected_compute_usd": 15.512253184531982,
+      "sum_of_initial_reservations_usd": 27.083333333333336
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 700,
+      "initial_reservation_usd_per_block": 5.583333333333333,
+      "minutes_per_block": 65,
+      "peak_reservation_with_settled_prior_blocks_usd": 5.583333333333333,
+      "projected_compute_usd": 3.266401784922443,
+      "sum_of_initial_reservations_usd": 5.583333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 700,
+      "initial_reservation_usd_per_block": 5.583333333333333,
+      "minutes_per_block": 65,
+      "peak_reservation_with_settled_prior_blocks_usd": 13.423333333333332,
+      "projected_compute_usd": 9.799205354767329,
+      "sum_of_initial_reservations_usd": 16.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 700,
+      "initial_reservation_usd_per_block": 5.583333333333333,
+      "minutes_per_block": 65,
+      "peak_reservation_with_settled_prior_blocks_usd": 21.263333333333332,
+      "projected_compute_usd": 16.332008924612214,
+      "sum_of_initial_reservations_usd": 27.916666666666664
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 750,
+      "initial_reservation_usd_per_block": 5.833333333333333,
+      "minutes_per_block": 68,
+      "peak_reservation_with_settled_prior_blocks_usd": 5.833333333333333,
+      "projected_compute_usd": 3.4303529328897113,
+      "sum_of_initial_reservations_usd": 5.833333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 750,
+      "initial_reservation_usd_per_block": 5.833333333333333,
+      "minutes_per_block": 68,
+      "peak_reservation_with_settled_prior_blocks_usd": 14.073333333333334,
+      "projected_compute_usd": 10.291058798669134,
+      "sum_of_initial_reservations_usd": 17.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 750,
+      "initial_reservation_usd_per_block": 5.833333333333333,
+      "minutes_per_block": 68,
+      "peak_reservation_with_settled_prior_blocks_usd": 22.313333333333333,
+      "projected_compute_usd": 17.151764664448557,
+      "sum_of_initial_reservations_usd": 29.166666666666664
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 800,
+      "initial_reservation_usd_per_block": 6.083333333333333,
+      "minutes_per_block": 71,
+      "peak_reservation_with_settled_prior_blocks_usd": 6.083333333333333,
+      "projected_compute_usd": 3.5943040805702267,
+      "sum_of_initial_reservations_usd": 6.083333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 800,
+      "initial_reservation_usd_per_block": 6.083333333333333,
+      "minutes_per_block": 71,
+      "peak_reservation_with_settled_prior_blocks_usd": 14.723333333333333,
+      "projected_compute_usd": 10.78291224171068,
+      "sum_of_initial_reservations_usd": 18.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 800,
+      "initial_reservation_usd_per_block": 6.083333333333333,
+      "minutes_per_block": 71,
+      "peak_reservation_with_settled_prior_blocks_usd": 23.363333333333333,
+      "projected_compute_usd": 17.971520402851134,
+      "sum_of_initial_reservations_usd": 30.416666666666664
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 850,
+      "initial_reservation_usd_per_block": 6.333333333333333,
+      "minutes_per_block": 74,
+      "peak_reservation_with_settled_prior_blocks_usd": 6.333333333333333,
+      "projected_compute_usd": 3.7582552269805563,
+      "sum_of_initial_reservations_usd": 6.333333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 850,
+      "initial_reservation_usd_per_block": 6.333333333333333,
+      "minutes_per_block": 74,
+      "peak_reservation_with_settled_prior_blocks_usd": 15.353333333333332,
+      "projected_compute_usd": 11.27476568094167,
+      "sum_of_initial_reservations_usd": 19.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 850,
+      "initial_reservation_usd_per_block": 6.333333333333333,
+      "minutes_per_block": 74,
+      "peak_reservation_with_settled_prior_blocks_usd": 24.37333333333333,
+      "projected_compute_usd": 18.79127613490278,
+      "sum_of_initial_reservations_usd": 31.666666666666664
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 900,
+      "initial_reservation_usd_per_block": 6.583333333333333,
+      "minutes_per_block": 77,
+      "peak_reservation_with_settled_prior_blocks_usd": 6.583333333333333,
+      "projected_compute_usd": 3.9222063688920774,
+      "sum_of_initial_reservations_usd": 6.583333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 900,
+      "initial_reservation_usd_per_block": 6.583333333333333,
+      "minutes_per_block": 77,
+      "peak_reservation_with_settled_prior_blocks_usd": 16.003333333333334,
+      "projected_compute_usd": 11.766619106676233,
+      "sum_of_initial_reservations_usd": 19.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 900,
+      "initial_reservation_usd_per_block": 6.583333333333333,
+      "minutes_per_block": 77,
+      "peak_reservation_with_settled_prior_blocks_usd": 25.423333333333332,
+      "projected_compute_usd": 19.61103184446039,
+      "sum_of_initial_reservations_usd": 32.916666666666664
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 950,
+      "initial_reservation_usd_per_block": 6.833333333333333,
+      "minutes_per_block": 80,
+      "peak_reservation_with_settled_prior_blocks_usd": 6.833333333333333,
+      "projected_compute_usd": 4.086157497486248,
+      "sum_of_initial_reservations_usd": 6.833333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 950,
+      "initial_reservation_usd_per_block": 6.833333333333333,
+      "minutes_per_block": 80,
+      "peak_reservation_with_settled_prior_blocks_usd": 16.653333333333332,
+      "projected_compute_usd": 12.258472492458743,
+      "sum_of_initial_reservations_usd": 20.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 950,
+      "initial_reservation_usd_per_block": 6.833333333333333,
+      "minutes_per_block": 80,
+      "peak_reservation_with_settled_prior_blocks_usd": 26.473333333333333,
+      "projected_compute_usd": 20.43078748743124,
+      "sum_of_initial_reservations_usd": 34.166666666666664
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1000,
+      "initial_reservation_usd_per_block": 7.0,
+      "minutes_per_block": 82,
+      "peak_reservation_with_settled_prior_blocks_usd": 7.0,
+      "projected_compute_usd": 4.250108592007885,
+      "sum_of_initial_reservations_usd": 7.0
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1000,
+      "initial_reservation_usd_per_block": 7.0,
+      "minutes_per_block": 82,
+      "peak_reservation_with_settled_prior_blocks_usd": 17.22,
+      "projected_compute_usd": 12.750325776023656,
+      "sum_of_initial_reservations_usd": 21.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1000,
+      "initial_reservation_usd_per_block": 7.0,
+      "minutes_per_block": 82,
+      "peak_reservation_with_settled_prior_blocks_usd": 27.44,
+      "projected_compute_usd": 21.250542960039425,
+      "sum_of_initial_reservations_usd": 35.0
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1050,
+      "initial_reservation_usd_per_block": 7.25,
+      "minutes_per_block": 85,
+      "peak_reservation_with_settled_prior_blocks_usd": 7.25,
+      "projected_compute_usd": 4.414059609209593,
+      "sum_of_initial_reservations_usd": 7.25
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1050,
+      "initial_reservation_usd_per_block": 7.25,
+      "minutes_per_block": 85,
+      "peak_reservation_with_settled_prior_blocks_usd": 17.85,
+      "projected_compute_usd": 13.242178827628779,
+      "sum_of_initial_reservations_usd": 21.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1050,
+      "initial_reservation_usd_per_block": 7.25,
+      "minutes_per_block": 85,
+      "peak_reservation_with_settled_prior_blocks_usd": 28.45,
+      "projected_compute_usd": 22.070298046047967,
+      "sum_of_initial_reservations_usd": 36.25
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1100,
+      "initial_reservation_usd_per_block": 7.5,
+      "minutes_per_block": 88,
+      "peak_reservation_with_settled_prior_blocks_usd": 7.5,
+      "projected_compute_usd": 4.578010467607311,
+      "sum_of_initial_reservations_usd": 7.5
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1100,
+      "initial_reservation_usd_per_block": 7.5,
+      "minutes_per_block": 88,
+      "peak_reservation_with_settled_prior_blocks_usd": 18.5,
+      "projected_compute_usd": 13.734031402821934,
+      "sum_of_initial_reservations_usd": 22.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1100,
+      "initial_reservation_usd_per_block": 7.5,
+      "minutes_per_block": 88,
+      "peak_reservation_with_settled_prior_blocks_usd": 29.5,
+      "projected_compute_usd": 22.890052338036554,
+      "sum_of_initial_reservations_usd": 37.5
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1150,
+      "initial_reservation_usd_per_block": 7.75,
+      "minutes_per_block": 91,
+      "peak_reservation_with_settled_prior_blocks_usd": 7.75,
+      "projected_compute_usd": 4.741961026041203,
+      "sum_of_initial_reservations_usd": 7.75
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1150,
+      "initial_reservation_usd_per_block": 7.75,
+      "minutes_per_block": 91,
+      "peak_reservation_with_settled_prior_blocks_usd": 19.15,
+      "projected_compute_usd": 14.225883078123609,
+      "sum_of_initial_reservations_usd": 23.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1150,
+      "initial_reservation_usd_per_block": 7.75,
+      "minutes_per_block": 91,
+      "peak_reservation_with_settled_prior_blocks_usd": 30.55,
+      "projected_compute_usd": 23.709805130206014,
+      "sum_of_initial_reservations_usd": 38.75
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1200,
+      "initial_reservation_usd_per_block": 8.0,
+      "minutes_per_block": 94,
+      "peak_reservation_with_settled_prior_blocks_usd": 8.0,
+      "projected_compute_usd": 4.9059110566549355,
+      "sum_of_initial_reservations_usd": 8.0
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1200,
+      "initial_reservation_usd_per_block": 8.0,
+      "minutes_per_block": 94,
+      "peak_reservation_with_settled_prior_blocks_usd": 19.78,
+      "projected_compute_usd": 14.717733169964806,
+      "sum_of_initial_reservations_usd": 24.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1200,
+      "initial_reservation_usd_per_block": 8.0,
+      "minutes_per_block": 94,
+      "peak_reservation_with_settled_prior_blocks_usd": 31.56,
+      "projected_compute_usd": 24.52955528327468,
+      "sum_of_initial_reservations_usd": 40.0
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1250,
+      "initial_reservation_usd_per_block": 8.166666666666666,
+      "minutes_per_block": 96,
+      "peak_reservation_with_settled_prior_blocks_usd": 8.166666666666666,
+      "projected_compute_usd": 5.069860213040457,
+      "sum_of_initial_reservations_usd": 8.166666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1250,
+      "initial_reservation_usd_per_block": 8.166666666666666,
+      "minutes_per_block": 96,
+      "peak_reservation_with_settled_prior_blocks_usd": 20.346666666666664,
+      "projected_compute_usd": 15.20958063912137,
+      "sum_of_initial_reservations_usd": 24.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1250,
+      "initial_reservation_usd_per_block": 8.166666666666666,
+      "minutes_per_block": 96,
+      "peak_reservation_with_settled_prior_blocks_usd": 32.526666666666664,
+      "projected_compute_usd": 25.349301065202283,
+      "sum_of_initial_reservations_usd": 40.83333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1300,
+      "initial_reservation_usd_per_block": 8.416666666666666,
+      "minutes_per_block": 99,
+      "peak_reservation_with_settled_prior_blocks_usd": 8.416666666666666,
+      "projected_compute_usd": 5.233807994829994,
+      "sum_of_initial_reservations_usd": 8.416666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1300,
+      "initial_reservation_usd_per_block": 8.416666666666666,
+      "minutes_per_block": 99,
+      "peak_reservation_with_settled_prior_blocks_usd": 20.996666666666666,
+      "projected_compute_usd": 15.701423984489981,
+      "sum_of_initial_reservations_usd": 25.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1300,
+      "initial_reservation_usd_per_block": 8.416666666666666,
+      "minutes_per_block": 99,
+      "peak_reservation_with_settled_prior_blocks_usd": 33.57666666666667,
+      "projected_compute_usd": 26.16903997414997,
+      "sum_of_initial_reservations_usd": 42.08333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1350,
+      "initial_reservation_usd_per_block": 8.666666666666666,
+      "minutes_per_block": 102,
+      "peak_reservation_with_settled_prior_blocks_usd": 8.666666666666666,
+      "projected_compute_usd": 5.397753710379,
+      "sum_of_initial_reservations_usd": 8.666666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1350,
+      "initial_reservation_usd_per_block": 8.666666666666666,
+      "minutes_per_block": 102,
+      "peak_reservation_with_settled_prior_blocks_usd": 21.626666666666665,
+      "projected_compute_usd": 16.193261131137,
+      "sum_of_initial_reservations_usd": 26.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1350,
+      "initial_reservation_usd_per_block": 8.666666666666666,
+      "minutes_per_block": 102,
+      "peak_reservation_with_settled_prior_blocks_usd": 34.586666666666666,
+      "projected_compute_usd": 26.988768551895,
+      "sum_of_initial_reservations_usd": 43.33333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1400,
+      "initial_reservation_usd_per_block": 8.916666666666666,
+      "minutes_per_block": 105,
+      "peak_reservation_with_settled_prior_blocks_usd": 8.916666666666666,
+      "projected_compute_usd": 5.5616964393456945,
+      "sum_of_initial_reservations_usd": 8.916666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1400,
+      "initial_reservation_usd_per_block": 8.916666666666666,
+      "minutes_per_block": 105,
+      "peak_reservation_with_settled_prior_blocks_usd": 22.276666666666664,
+      "projected_compute_usd": 16.685089318037083,
+      "sum_of_initial_reservations_usd": 26.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1400,
+      "initial_reservation_usd_per_block": 8.916666666666666,
+      "minutes_per_block": 105,
+      "peak_reservation_with_settled_prior_blocks_usd": 35.63666666666666,
+      "projected_compute_usd": 27.808482196728473,
+      "sum_of_initial_reservations_usd": 44.58333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1450,
+      "initial_reservation_usd_per_block": 9.166666666666666,
+      "minutes_per_block": 108,
+      "peak_reservation_with_settled_prior_blocks_usd": 9.166666666666666,
+      "projected_compute_usd": 5.72563499694606,
+      "sum_of_initial_reservations_usd": 9.166666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1450,
+      "initial_reservation_usd_per_block": 9.166666666666666,
+      "minutes_per_block": 108,
+      "peak_reservation_with_settled_prior_blocks_usd": 22.926666666666666,
+      "projected_compute_usd": 17.17690499083818,
+      "sum_of_initial_reservations_usd": 27.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1450,
+      "initial_reservation_usd_per_block": 9.166666666666666,
+      "minutes_per_block": 108,
+      "peak_reservation_with_settled_prior_blocks_usd": 36.68666666666667,
+      "projected_compute_usd": 28.6281749847303,
+      "sum_of_initial_reservations_usd": 45.83333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1500,
+      "initial_reservation_usd_per_block": 9.333333333333334,
+      "minutes_per_block": 110,
+      "peak_reservation_with_settled_prior_blocks_usd": 9.333333333333334,
+      "projected_compute_usd": 5.88956790148409,
+      "sum_of_initial_reservations_usd": 9.333333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1500,
+      "initial_reservation_usd_per_block": 9.333333333333334,
+      "minutes_per_block": 110,
+      "peak_reservation_with_settled_prior_blocks_usd": 23.473333333333336,
+      "projected_compute_usd": 17.66870370445227,
+      "sum_of_initial_reservations_usd": 28.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1500,
+      "initial_reservation_usd_per_block": 9.333333333333334,
+      "minutes_per_block": 110,
+      "peak_reservation_with_settled_prior_blocks_usd": 37.61333333333334,
+      "projected_compute_usd": 29.447839507420447,
+      "sum_of_initial_reservations_usd": 46.66666666666667
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1550,
+      "initial_reservation_usd_per_block": 9.583333333333334,
+      "minutes_per_block": 113,
+      "peak_reservation_with_settled_prior_blocks_usd": 9.583333333333334,
+      "projected_compute_usd": 6.053493346473266,
+      "sum_of_initial_reservations_usd": 9.583333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1550,
+      "initial_reservation_usd_per_block": 9.583333333333334,
+      "minutes_per_block": 113,
+      "peak_reservation_with_settled_prior_blocks_usd": 24.123333333333335,
+      "projected_compute_usd": 18.160480039419795,
+      "sum_of_initial_reservations_usd": 28.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1550,
+      "initial_reservation_usd_per_block": 9.583333333333334,
+      "minutes_per_block": 113,
+      "peak_reservation_with_settled_prior_blocks_usd": 38.663333333333334,
+      "projected_compute_usd": 30.26746673236633,
+      "sum_of_initial_reservations_usd": 47.91666666666667
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1600,
+      "initial_reservation_usd_per_block": 9.833333333333334,
+      "minutes_per_block": 116,
+      "peak_reservation_with_settled_prior_blocks_usd": 9.833333333333334,
+      "projected_compute_usd": 6.217409178324939,
+      "sum_of_initial_reservations_usd": 9.833333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1600,
+      "initial_reservation_usd_per_block": 9.833333333333334,
+      "minutes_per_block": 116,
+      "peak_reservation_with_settled_prior_blocks_usd": 24.773333333333333,
+      "projected_compute_usd": 18.652227534974816,
+      "sum_of_initial_reservations_usd": 29.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1600,
+      "initial_reservation_usd_per_block": 9.833333333333334,
+      "minutes_per_block": 116,
+      "peak_reservation_with_settled_prior_blocks_usd": 39.71333333333333,
+      "projected_compute_usd": 31.087045891624694,
+      "sum_of_initial_reservations_usd": 49.16666666666667
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1650,
+      "initial_reservation_usd_per_block": 10.083333333333334,
+      "minutes_per_block": 119,
+      "peak_reservation_with_settled_prior_blocks_usd": 10.083333333333334,
+      "projected_compute_usd": 6.381312880224062,
+      "sum_of_initial_reservations_usd": 10.083333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1650,
+      "initial_reservation_usd_per_block": 10.083333333333334,
+      "minutes_per_block": 119,
+      "peak_reservation_with_settled_prior_blocks_usd": 25.403333333333336,
+      "projected_compute_usd": 19.143938640672186,
+      "sum_of_initial_reservations_usd": 30.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1650,
+      "initial_reservation_usd_per_block": 10.083333333333334,
+      "minutes_per_block": 119,
+      "peak_reservation_with_settled_prior_blocks_usd": 40.723333333333336,
+      "projected_compute_usd": 31.90656440112031,
+      "sum_of_initial_reservations_usd": 50.41666666666667
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1700,
+      "initial_reservation_usd_per_block": 10.333333333333334,
+      "minutes_per_block": 122,
+      "peak_reservation_with_settled_prior_blocks_usd": 10.333333333333334,
+      "projected_compute_usd": 6.545201562474865,
+      "sum_of_initial_reservations_usd": 10.333333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1700,
+      "initial_reservation_usd_per_block": 10.333333333333334,
+      "minutes_per_block": 122,
+      "peak_reservation_with_settled_prior_blocks_usd": 26.053333333333335,
+      "projected_compute_usd": 19.635604687424596,
+      "sum_of_initial_reservations_usd": 31.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1700,
+      "initial_reservation_usd_per_block": 10.333333333333334,
+      "minutes_per_block": 122,
+      "peak_reservation_with_settled_prior_blocks_usd": 41.77333333333333,
+      "projected_compute_usd": 32.72600781237433,
+      "sum_of_initial_reservations_usd": 51.66666666666667
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1750,
+      "initial_reservation_usd_per_block": 10.5,
+      "minutes_per_block": 124,
+      "peak_reservation_with_settled_prior_blocks_usd": 10.5,
+      "projected_compute_usd": 6.709071959300022,
+      "sum_of_initial_reservations_usd": 10.5
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1750,
+      "initial_reservation_usd_per_block": 10.5,
+      "minutes_per_block": 124,
+      "peak_reservation_with_settled_prior_blocks_usd": 26.62,
+      "projected_compute_usd": 20.127215877900067,
+      "sum_of_initial_reservations_usd": 31.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1750,
+      "initial_reservation_usd_per_block": 10.5,
+      "minutes_per_block": 124,
+      "peak_reservation_with_settled_prior_blocks_usd": 42.74,
+      "projected_compute_usd": 33.54535979650011,
+      "sum_of_initial_reservations_usd": 52.5
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1800,
+      "initial_reservation_usd_per_block": 10.75,
+      "minutes_per_block": 127,
+      "peak_reservation_with_settled_prior_blocks_usd": 10.75,
+      "projected_compute_usd": 6.872920431829088,
+      "sum_of_initial_reservations_usd": 10.75
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1800,
+      "initial_reservation_usd_per_block": 10.75,
+      "minutes_per_block": 127,
+      "peak_reservation_with_settled_prior_blocks_usd": 27.25,
+      "projected_compute_usd": 20.618761295487264,
+      "sum_of_initial_reservations_usd": 32.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1800,
+      "initial_reservation_usd_per_block": 10.75,
+      "minutes_per_block": 127,
+      "peak_reservation_with_settled_prior_blocks_usd": 43.75,
+      "projected_compute_usd": 34.36460215914544,
+      "sum_of_initial_reservations_usd": 53.75
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1850,
+      "initial_reservation_usd_per_block": 11.0,
+      "minutes_per_block": 130,
+      "peak_reservation_with_settled_prior_blocks_usd": 11.0,
+      "projected_compute_usd": 7.03674297681996,
+      "sum_of_initial_reservations_usd": 11.0
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1850,
+      "initial_reservation_usd_per_block": 11.0,
+      "minutes_per_block": 130,
+      "peak_reservation_with_settled_prior_blocks_usd": 27.9,
+      "projected_compute_usd": 21.110228930459883,
+      "sum_of_initial_reservations_usd": 33.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1850,
+      "initial_reservation_usd_per_block": 11.0,
+      "minutes_per_block": 130,
+      "peak_reservation_with_settled_prior_blocks_usd": 44.8,
+      "projected_compute_usd": 35.1837148840998,
+      "sum_of_initial_reservations_usd": 55.0
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1900,
+      "initial_reservation_usd_per_block": 11.25,
+      "minutes_per_block": 133,
+      "peak_reservation_with_settled_prior_blocks_usd": 11.25,
+      "projected_compute_usd": 7.200535240520068,
+      "sum_of_initial_reservations_usd": 11.25
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1900,
+      "initial_reservation_usd_per_block": 11.25,
+      "minutes_per_block": 133,
+      "peak_reservation_with_settled_prior_blocks_usd": 28.55,
+      "projected_compute_usd": 21.601605721560205,
+      "sum_of_initial_reservations_usd": 33.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1900,
+      "initial_reservation_usd_per_block": 11.25,
+      "minutes_per_block": 133,
+      "peak_reservation_with_settled_prior_blocks_usd": 45.85,
+      "projected_compute_usd": 36.00267620260034,
+      "sum_of_initial_reservations_usd": 56.25
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 1950,
+      "initial_reservation_usd_per_block": 11.5,
+      "minutes_per_block": 136,
+      "peak_reservation_with_settled_prior_blocks_usd": 11.5,
+      "projected_compute_usd": 7.364292536986994,
+      "sum_of_initial_reservations_usd": 11.5
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 1950,
+      "initial_reservation_usd_per_block": 11.5,
+      "minutes_per_block": 136,
+      "peak_reservation_with_settled_prior_blocks_usd": 29.18,
+      "projected_compute_usd": 22.092877610960983,
+      "sum_of_initial_reservations_usd": 34.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 1950,
+      "initial_reservation_usd_per_block": 11.5,
+      "minutes_per_block": 136,
+      "peak_reservation_with_settled_prior_blocks_usd": 46.86,
+      "projected_compute_usd": 36.82146268493497,
+      "sum_of_initial_reservations_usd": 57.5
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2000,
+      "initial_reservation_usd_per_block": 11.666666666666666,
+      "minutes_per_block": 138,
+      "peak_reservation_with_settled_prior_blocks_usd": 11.666666666666666,
+      "projected_compute_usd": 7.528009870144731,
+      "sum_of_initial_reservations_usd": 11.666666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2000,
+      "initial_reservation_usd_per_block": 11.666666666666666,
+      "minutes_per_block": 138,
+      "peak_reservation_with_settled_prior_blocks_usd": 29.746666666666663,
+      "projected_compute_usd": 22.584029610434193,
+      "sum_of_initial_reservations_usd": 35.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2000,
+      "initial_reservation_usd_per_block": 11.666666666666666,
+      "minutes_per_block": 138,
+      "peak_reservation_with_settled_prior_blocks_usd": 47.82666666666666,
+      "projected_compute_usd": 37.64004935072366,
+      "sum_of_initial_reservations_usd": 58.33333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2050,
+      "initial_reservation_usd_per_block": 11.916666666666666,
+      "minutes_per_block": 141,
+      "peak_reservation_with_settled_prior_blocks_usd": 11.916666666666666,
+      "projected_compute_usd": 7.691681958843833,
+      "sum_of_initial_reservations_usd": 11.916666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2050,
+      "initial_reservation_usd_per_block": 11.916666666666666,
+      "minutes_per_block": 141,
+      "peak_reservation_with_settled_prior_blocks_usd": 30.39666666666667,
+      "projected_compute_usd": 23.075045876531497,
+      "sum_of_initial_reservations_usd": 35.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2050,
+      "initial_reservation_usd_per_block": 11.916666666666666,
+      "minutes_per_block": 141,
+      "peak_reservation_with_settled_prior_blocks_usd": 48.876666666666665,
+      "projected_compute_usd": 38.458409794219165,
+      "sum_of_initial_reservations_usd": 59.58333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2100,
+      "initial_reservation_usd_per_block": 12.166666666666666,
+      "minutes_per_block": 144,
+      "peak_reservation_with_settled_prior_blocks_usd": 12.166666666666666,
+      "projected_compute_usd": 7.855303264213742,
+      "sum_of_initial_reservations_usd": 12.166666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2100,
+      "initial_reservation_usd_per_block": 12.166666666666666,
+      "minutes_per_block": 144,
+      "peak_reservation_with_settled_prior_blocks_usd": 31.026666666666664,
+      "projected_compute_usd": 23.565909792641225,
+      "sum_of_initial_reservations_usd": 36.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2100,
+      "initial_reservation_usd_per_block": 12.166666666666666,
+      "minutes_per_block": 144,
+      "peak_reservation_with_settled_prior_blocks_usd": 49.88666666666666,
+      "projected_compute_usd": 39.27651632106871,
+      "sum_of_initial_reservations_usd": 60.83333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2150,
+      "initial_reservation_usd_per_block": 12.416666666666666,
+      "minutes_per_block": 147,
+      "peak_reservation_with_settled_prior_blocks_usd": 12.416666666666666,
+      "projected_compute_usd": 8.018868018636114,
+      "sum_of_initial_reservations_usd": 12.416666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2150,
+      "initial_reservation_usd_per_block": 12.416666666666666,
+      "minutes_per_block": 147,
+      "peak_reservation_with_settled_prior_blocks_usd": 31.67666666666667,
+      "projected_compute_usd": 24.056604055908345,
+      "sum_of_initial_reservations_usd": 37.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2150,
+      "initial_reservation_usd_per_block": 12.416666666666666,
+      "minutes_per_block": 147,
+      "peak_reservation_with_settled_prior_blocks_usd": 50.93666666666667,
+      "projected_compute_usd": 40.09434009318057,
+      "sum_of_initial_reservations_usd": 62.08333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2200,
+      "initial_reservation_usd_per_block": 12.666666666666666,
+      "minutes_per_block": 150,
+      "peak_reservation_with_settled_prior_blocks_usd": 12.666666666666666,
+      "projected_compute_usd": 8.182370255722876,
+      "sum_of_initial_reservations_usd": 12.666666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2200,
+      "initial_reservation_usd_per_block": 12.666666666666666,
+      "minutes_per_block": 150,
+      "peak_reservation_with_settled_prior_blocks_usd": 32.306666666666665,
+      "projected_compute_usd": 24.54711076716863,
+      "sum_of_initial_reservations_usd": 38.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2200,
+      "initial_reservation_usd_per_block": 12.666666666666666,
+      "minutes_per_block": 150,
+      "peak_reservation_with_settled_prior_blocks_usd": 51.946666666666665,
+      "projected_compute_usd": 40.91185127861438,
+      "sum_of_initial_reservations_usd": 63.33333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2250,
+      "initial_reservation_usd_per_block": 12.833333333333334,
+      "minutes_per_block": 152,
+      "peak_reservation_with_settled_prior_blocks_usd": 12.833333333333334,
+      "projected_compute_usd": 8.345803840746296,
+      "sum_of_initial_reservations_usd": 12.833333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2250,
+      "initial_reservation_usd_per_block": 12.833333333333334,
+      "minutes_per_block": 152,
+      "peak_reservation_with_settled_prior_blocks_usd": 32.873333333333335,
+      "projected_compute_usd": 25.037411522238887,
+      "sum_of_initial_reservations_usd": 38.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2250,
+      "initial_reservation_usd_per_block": 12.833333333333334,
+      "minutes_per_block": 152,
+      "peak_reservation_with_settled_prior_blocks_usd": 52.913333333333334,
+      "projected_compute_usd": 41.72901920373148,
+      "sum_of_initial_reservations_usd": 64.16666666666667
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2300,
+      "initial_reservation_usd_per_block": 13.083333333333334,
+      "minutes_per_block": 155,
+      "peak_reservation_with_settled_prior_blocks_usd": 13.083333333333334,
+      "projected_compute_usd": 8.509162501036428,
+      "sum_of_initial_reservations_usd": 13.083333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2300,
+      "initial_reservation_usd_per_block": 13.083333333333334,
+      "minutes_per_block": 155,
+      "peak_reservation_with_settled_prior_blocks_usd": 33.52333333333333,
+      "projected_compute_usd": 25.527487503109285,
+      "sum_of_initial_reservations_usd": 39.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2300,
+      "initial_reservation_usd_per_block": 13.083333333333334,
+      "minutes_per_block": 155,
+      "peak_reservation_with_settled_prior_blocks_usd": 53.96333333333334,
+      "projected_compute_usd": 42.54581250518214,
+      "sum_of_initial_reservations_usd": 65.41666666666667
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2350,
+      "initial_reservation_usd_per_block": 13.333333333333334,
+      "minutes_per_block": 158,
+      "peak_reservation_with_settled_prior_blocks_usd": 13.333333333333334,
+      "projected_compute_usd": 8.672439855930257,
+      "sum_of_initial_reservations_usd": 13.333333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2350,
+      "initial_reservation_usd_per_block": 13.333333333333334,
+      "minutes_per_block": 158,
+      "peak_reservation_with_settled_prior_blocks_usd": 34.153333333333336,
+      "projected_compute_usd": 26.01731956779077,
+      "sum_of_initial_reservations_usd": 40.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2350,
+      "initial_reservation_usd_per_block": 13.333333333333334,
+      "minutes_per_block": 158,
+      "peak_reservation_with_settled_prior_blocks_usd": 54.973333333333336,
+      "projected_compute_usd": 43.362199279651286,
+      "sum_of_initial_reservations_usd": 66.66666666666667
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2400,
+      "initial_reservation_usd_per_block": 13.583333333333334,
+      "minutes_per_block": 161,
+      "peak_reservation_with_settled_prior_blocks_usd": 13.583333333333334,
+      "projected_compute_usd": 8.835629445924127,
+      "sum_of_initial_reservations_usd": 13.583333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2400,
+      "initial_reservation_usd_per_block": 13.583333333333334,
+      "minutes_per_block": 161,
+      "peak_reservation_with_settled_prior_blocks_usd": 34.803333333333335,
+      "projected_compute_usd": 26.50688833777238,
+      "sum_of_initial_reservations_usd": 40.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2400,
+      "initial_reservation_usd_per_block": 13.583333333333334,
+      "minutes_per_block": 161,
+      "peak_reservation_with_settled_prior_blocks_usd": 56.02333333333333,
+      "projected_compute_usd": 44.178147229620635,
+      "sum_of_initial_reservations_usd": 67.91666666666667
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2450,
+      "initial_reservation_usd_per_block": 13.833333333333334,
+      "minutes_per_block": 164,
+      "peak_reservation_with_settled_prior_blocks_usd": 13.833333333333334,
+      "projected_compute_usd": 8.998724760744931,
+      "sum_of_initial_reservations_usd": 13.833333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2450,
+      "initial_reservation_usd_per_block": 13.833333333333334,
+      "minutes_per_block": 164,
+      "peak_reservation_with_settled_prior_blocks_usd": 35.43333333333334,
+      "projected_compute_usd": 26.996174282234794,
+      "sum_of_initial_reservations_usd": 41.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2450,
+      "initial_reservation_usd_per_block": 13.833333333333334,
+      "minutes_per_block": 164,
+      "peak_reservation_with_settled_prior_blocks_usd": 57.03333333333334,
+      "projected_compute_usd": 44.99362380372466,
+      "sum_of_initial_reservations_usd": 69.16666666666667
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2500,
+      "initial_reservation_usd_per_block": 14.0,
+      "minutes_per_block": 166,
+      "peak_reservation_with_settled_prior_blocks_usd": 14.0,
+      "projected_compute_usd": 9.16171926611458,
+      "sum_of_initial_reservations_usd": 14.0
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2500,
+      "initial_reservation_usd_per_block": 14.0,
+      "minutes_per_block": 166,
+      "peak_reservation_with_settled_prior_blocks_usd": 36.0,
+      "projected_compute_usd": 27.485157798343742,
+      "sum_of_initial_reservations_usd": 42.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2500,
+      "initial_reservation_usd_per_block": 14.0,
+      "minutes_per_block": 166,
+      "peak_reservation_with_settled_prior_blocks_usd": 58.0,
+      "projected_compute_usd": 45.808596330572904,
+      "sum_of_initial_reservations_usd": 70.0
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2550,
+      "initial_reservation_usd_per_block": 14.25,
+      "minutes_per_block": 169,
+      "peak_reservation_with_settled_prior_blocks_usd": 14.25,
+      "projected_compute_usd": 9.324606429035878,
+      "sum_of_initial_reservations_usd": 14.25
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2550,
+      "initial_reservation_usd_per_block": 14.25,
+      "minutes_per_block": 169,
+      "peak_reservation_with_settled_prior_blocks_usd": 36.629999999999995,
+      "projected_compute_usd": 27.973819287107634,
+      "sum_of_initial_reservations_usd": 42.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2550,
+      "initial_reservation_usd_per_block": 14.25,
+      "minutes_per_block": 169,
+      "peak_reservation_with_settled_prior_blocks_usd": 59.01,
+      "projected_compute_usd": 46.623032145179394,
+      "sum_of_initial_reservations_usd": 71.25
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2600,
+      "initial_reservation_usd_per_block": 14.5,
+      "minutes_per_block": 172,
+      "peak_reservation_with_settled_prior_blocks_usd": 14.5,
+      "projected_compute_usd": 9.487379741475685,
+      "sum_of_initial_reservations_usd": 14.5
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2600,
+      "initial_reservation_usd_per_block": 14.5,
+      "minutes_per_block": 172,
+      "peak_reservation_with_settled_prior_blocks_usd": 37.28,
+      "projected_compute_usd": 28.462139224427055,
+      "sum_of_initial_reservations_usd": 43.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2600,
+      "initial_reservation_usd_per_block": 14.5,
+      "minutes_per_block": 172,
+      "peak_reservation_with_settled_prior_blocks_usd": 60.06,
+      "projected_compute_usd": 47.436898707378425,
+      "sum_of_initial_reservations_usd": 72.5
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2650,
+      "initial_reservation_usd_per_block": 14.75,
+      "minutes_per_block": 175,
+      "peak_reservation_with_settled_prior_blocks_usd": 14.75,
+      "projected_compute_usd": 9.650032742363221,
+      "sum_of_initial_reservations_usd": 14.75
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2650,
+      "initial_reservation_usd_per_block": 14.75,
+      "minutes_per_block": 175,
+      "peak_reservation_with_settled_prior_blocks_usd": 37.93,
+      "projected_compute_usd": 28.95009822708966,
+      "sum_of_initial_reservations_usd": 44.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2650,
+      "initial_reservation_usd_per_block": 14.75,
+      "minutes_per_block": 175,
+      "peak_reservation_with_settled_prior_blocks_usd": 61.11,
+      "projected_compute_usd": 48.25016371181611,
+      "sum_of_initial_reservations_usd": 73.75
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2700,
+      "initial_reservation_usd_per_block": 15.0,
+      "minutes_per_block": 178,
+      "peak_reservation_with_settled_prior_blocks_usd": 15.0,
+      "projected_compute_usd": 9.812559037857328,
+      "sum_of_initial_reservations_usd": 15.0
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2700,
+      "initial_reservation_usd_per_block": 15.0,
+      "minutes_per_block": 178,
+      "peak_reservation_with_settled_prior_blocks_usd": 38.56,
+      "projected_compute_usd": 29.437677113571986,
+      "sum_of_initial_reservations_usd": 45.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2700,
+      "initial_reservation_usd_per_block": 15.0,
+      "minutes_per_block": 178,
+      "peak_reservation_with_settled_prior_blocks_usd": 62.12,
+      "projected_compute_usd": 49.06279518928664,
+      "sum_of_initial_reservations_usd": 75.0
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2750,
+      "initial_reservation_usd_per_block": 15.166666666666666,
+      "minutes_per_block": 180,
+      "peak_reservation_with_settled_prior_blocks_usd": 15.166666666666666,
+      "projected_compute_usd": 9.974952319867324,
+      "sum_of_initial_reservations_usd": 15.166666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2750,
+      "initial_reservation_usd_per_block": 15.166666666666666,
+      "minutes_per_block": 180,
+      "peak_reservation_with_settled_prior_blocks_usd": 39.10666666666667,
+      "projected_compute_usd": 29.92485695960197,
+      "sum_of_initial_reservations_usd": 45.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2750,
+      "initial_reservation_usd_per_block": 15.166666666666666,
+      "minutes_per_block": 180,
+      "peak_reservation_with_settled_prior_blocks_usd": 63.04666666666667,
+      "projected_compute_usd": 49.87476159933662,
+      "sum_of_initial_reservations_usd": 75.83333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2800,
+      "initial_reservation_usd_per_block": 15.416666666666666,
+      "minutes_per_block": 183,
+      "peak_reservation_with_settled_prior_blocks_usd": 15.416666666666666,
+      "projected_compute_usd": 10.137206382837643,
+      "sum_of_initial_reservations_usd": 15.416666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2800,
+      "initial_reservation_usd_per_block": 15.416666666666666,
+      "minutes_per_block": 183,
+      "peak_reservation_with_settled_prior_blocks_usd": 39.75666666666667,
+      "projected_compute_usd": 30.41161914851293,
+      "sum_of_initial_reservations_usd": 46.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2800,
+      "initial_reservation_usd_per_block": 15.416666666666666,
+      "minutes_per_block": 183,
+      "peak_reservation_with_settled_prior_blocks_usd": 64.09666666666666,
+      "projected_compute_usd": 50.68603191418822,
+      "sum_of_initial_reservations_usd": 77.08333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2850,
+      "initial_reservation_usd_per_block": 15.666666666666666,
+      "minutes_per_block": 186,
+      "peak_reservation_with_settled_prior_blocks_usd": 15.666666666666666,
+      "projected_compute_usd": 10.299315138827481,
+      "sum_of_initial_reservations_usd": 15.666666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2850,
+      "initial_reservation_usd_per_block": 15.666666666666666,
+      "minutes_per_block": 186,
+      "peak_reservation_with_settled_prior_blocks_usd": 40.38666666666666,
+      "projected_compute_usd": 30.897945416482443,
+      "sum_of_initial_reservations_usd": 47.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2850,
+      "initial_reservation_usd_per_block": 15.666666666666666,
+      "minutes_per_block": 186,
+      "peak_reservation_with_settled_prior_blocks_usd": 65.10666666666667,
+      "projected_compute_usd": 51.496575694137405,
+      "sum_of_initial_reservations_usd": 78.33333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2900,
+      "initial_reservation_usd_per_block": 15.916666666666666,
+      "minutes_per_block": 189,
+      "peak_reservation_with_settled_prior_blocks_usd": 15.916666666666666,
+      "projected_compute_usd": 10.461272630933484,
+      "sum_of_initial_reservations_usd": 15.916666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2900,
+      "initial_reservation_usd_per_block": 15.916666666666666,
+      "minutes_per_block": 189,
+      "peak_reservation_with_settled_prior_blocks_usd": 41.03666666666667,
+      "projected_compute_usd": 31.38381789280045,
+      "sum_of_initial_reservations_usd": 47.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2900,
+      "initial_reservation_usd_per_block": 15.916666666666666,
+      "minutes_per_block": 189,
+      "peak_reservation_with_settled_prior_blocks_usd": 66.15666666666667,
+      "projected_compute_usd": 52.30636315466742,
+      "sum_of_initial_reservations_usd": 79.58333333333333
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 2950,
+      "initial_reservation_usd_per_block": 16.083333333333332,
+      "minutes_per_block": 191,
+      "peak_reservation_with_settled_prior_blocks_usd": 16.083333333333332,
+      "projected_compute_usd": 10.62307304511686,
+      "sum_of_initial_reservations_usd": 16.083333333333332
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 2950,
+      "initial_reservation_usd_per_block": 16.083333333333332,
+      "minutes_per_block": 191,
+      "peak_reservation_with_settled_prior_blocks_usd": 41.58333333333333,
+      "projected_compute_usd": 31.869219135350576,
+      "sum_of_initial_reservations_usd": 48.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 2950,
+      "initial_reservation_usd_per_block": 16.083333333333332,
+      "minutes_per_block": 191,
+      "peak_reservation_with_settled_prior_blocks_usd": 67.08333333333333,
+      "projected_compute_usd": 53.1153652255843,
+      "sum_of_initial_reservations_usd": 80.41666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3000,
+      "initial_reservation_usd_per_block": 16.333333333333332,
+      "minutes_per_block": 194,
+      "peak_reservation_with_settled_prior_blocks_usd": 16.333333333333332,
+      "projected_compute_usd": 10.784710720506078,
+      "sum_of_initial_reservations_usd": 16.333333333333332
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3000,
+      "initial_reservation_usd_per_block": 16.333333333333332,
+      "minutes_per_block": 194,
+      "peak_reservation_with_settled_prior_blocks_usd": 42.233333333333334,
+      "projected_compute_usd": 32.35413216151824,
+      "sum_of_initial_reservations_usd": 49.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3000,
+      "initial_reservation_usd_per_block": 16.333333333333332,
+      "minutes_per_block": 194,
+      "peak_reservation_with_settled_prior_blocks_usd": 68.13333333333333,
+      "projected_compute_usd": 53.92355360253039,
+      "sum_of_initial_reservations_usd": 81.66666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3050,
+      "initial_reservation_usd_per_block": 16.583333333333332,
+      "minutes_per_block": 197,
+      "peak_reservation_with_settled_prior_blocks_usd": 16.583333333333332,
+      "projected_compute_usd": 10.946180158253894,
+      "sum_of_initial_reservations_usd": 16.583333333333332
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3050,
+      "initial_reservation_usd_per_block": 16.583333333333332,
+      "minutes_per_block": 197,
+      "peak_reservation_with_settled_prior_blocks_usd": 42.86333333333333,
+      "projected_compute_usd": 32.83854047476168,
+      "sum_of_initial_reservations_usd": 49.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3050,
+      "initial_reservation_usd_per_block": 16.583333333333332,
+      "minutes_per_block": 197,
+      "peak_reservation_with_settled_prior_blocks_usd": 69.14333333333333,
+      "projected_compute_usd": 54.73090079126947,
+      "sum_of_initial_reservations_usd": 82.91666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3100,
+      "initial_reservation_usd_per_block": 16.833333333333332,
+      "minutes_per_block": 200,
+      "peak_reservation_with_settled_prior_blocks_usd": 16.833333333333332,
+      "projected_compute_usd": 11.10747602903193,
+      "sum_of_initial_reservations_usd": 16.833333333333332
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3100,
+      "initial_reservation_usd_per_block": 16.833333333333332,
+      "minutes_per_block": 200,
+      "peak_reservation_with_settled_prior_blocks_usd": 43.49333333333333,
+      "projected_compute_usd": 33.322428087095794,
+      "sum_of_initial_reservations_usd": 50.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3100,
+      "initial_reservation_usd_per_block": 16.833333333333332,
+      "minutes_per_block": 200,
+      "peak_reservation_with_settled_prior_blocks_usd": 70.15333333333334,
+      "projected_compute_usd": 55.53738014515965,
+      "sum_of_initial_reservations_usd": 84.16666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3150,
+      "initial_reservation_usd_per_block": 17.0,
+      "minutes_per_block": 202,
+      "peak_reservation_with_settled_prior_blocks_usd": 17.0,
+      "projected_compute_usd": 11.26859317924935,
+      "sum_of_initial_reservations_usd": 17.0
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3150,
+      "initial_reservation_usd_per_block": 17.0,
+      "minutes_per_block": 202,
+      "peak_reservation_with_settled_prior_blocks_usd": 44.06,
+      "projected_compute_usd": 33.80577953774805,
+      "sum_of_initial_reservations_usd": 51.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3150,
+      "initial_reservation_usd_per_block": 17.0,
+      "minutes_per_block": 202,
+      "peak_reservation_with_settled_prior_blocks_usd": 71.12,
+      "projected_compute_usd": 56.34296589624675,
+      "sum_of_initial_reservations_usd": 85.0
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3200,
+      "initial_reservation_usd_per_block": 17.25,
+      "minutes_per_block": 205,
+      "peak_reservation_with_settled_prior_blocks_usd": 17.25,
+      "projected_compute_usd": 11.429526636083038,
+      "sum_of_initial_reservations_usd": 17.25
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3200,
+      "initial_reservation_usd_per_block": 17.25,
+      "minutes_per_block": 205,
+      "peak_reservation_with_settled_prior_blocks_usd": 44.69,
+      "projected_compute_usd": 34.28857990824911,
+      "sum_of_initial_reservations_usd": 51.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3200,
+      "initial_reservation_usd_per_block": 17.25,
+      "minutes_per_block": 205,
+      "peak_reservation_with_settled_prior_blocks_usd": 72.13,
+      "projected_compute_usd": 57.14763318041519,
+      "sum_of_initial_reservations_usd": 86.25
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3250,
+      "initial_reservation_usd_per_block": 17.5,
+      "minutes_per_block": 208,
+      "peak_reservation_with_settled_prior_blocks_usd": 17.5,
+      "projected_compute_usd": 11.590271611406871,
+      "sum_of_initial_reservations_usd": 17.5
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3250,
+      "initial_reservation_usd_per_block": 17.5,
+      "minutes_per_block": 208,
+      "peak_reservation_with_settled_prior_blocks_usd": 45.32,
+      "projected_compute_usd": 34.770814834220616,
+      "sum_of_initial_reservations_usd": 52.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3250,
+      "initial_reservation_usd_per_block": 17.5,
+      "minutes_per_block": 208,
+      "peak_reservation_with_settled_prior_blocks_usd": 73.14,
+      "projected_compute_usd": 57.951358057034355,
+      "sum_of_initial_reservations_usd": 87.5
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3300,
+      "initial_reservation_usd_per_block": 17.75,
+      "minutes_per_block": 211,
+      "peak_reservation_with_settled_prior_blocks_usd": 17.75,
+      "projected_compute_usd": 11.75082350470631,
+      "sum_of_initial_reservations_usd": 17.75
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3300,
+      "initial_reservation_usd_per_block": 17.75,
+      "minutes_per_block": 211,
+      "peak_reservation_with_settled_prior_blocks_usd": 45.97,
+      "projected_compute_usd": 35.252470514118926,
+      "sum_of_initial_reservations_usd": 53.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3300,
+      "initial_reservation_usd_per_block": 17.75,
+      "minutes_per_block": 211,
+      "peak_reservation_with_settled_prior_blocks_usd": 74.19,
+      "projected_compute_usd": 58.75411752353155,
+      "sum_of_initial_reservations_usd": 88.75
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3350,
+      "initial_reservation_usd_per_block": 17.916666666666668,
+      "minutes_per_block": 213,
+      "peak_reservation_with_settled_prior_blocks_usd": 17.916666666666668,
+      "projected_compute_usd": 11.911177905062418,
+      "sum_of_initial_reservations_usd": 17.916666666666668
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3350,
+      "initial_reservation_usd_per_block": 17.916666666666668,
+      "minutes_per_block": 213,
+      "peak_reservation_with_settled_prior_blocks_usd": 46.516666666666666,
+      "projected_compute_usd": 35.73353371518726,
+      "sum_of_initial_reservations_usd": 53.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3350,
+      "initial_reservation_usd_per_block": 17.916666666666668,
+      "minutes_per_block": 213,
+      "peak_reservation_with_settled_prior_blocks_usd": 75.11666666666667,
+      "projected_compute_usd": 59.55588952531209,
+      "sum_of_initial_reservations_usd": 89.58333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3400,
+      "initial_reservation_usd_per_block": 18.166666666666668,
+      "minutes_per_block": 216,
+      "peak_reservation_with_settled_prior_blocks_usd": 18.166666666666668,
+      "projected_compute_usd": 12.071330592286776,
+      "sum_of_initial_reservations_usd": 18.166666666666668
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3400,
+      "initial_reservation_usd_per_block": 18.166666666666668,
+      "minutes_per_block": 216,
+      "peak_reservation_with_settled_prior_blocks_usd": 47.14666666666667,
+      "projected_compute_usd": 36.213991776860325,
+      "sum_of_initial_reservations_usd": 54.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3400,
+      "initial_reservation_usd_per_block": 18.166666666666668,
+      "minutes_per_block": 216,
+      "peak_reservation_with_settled_prior_blocks_usd": 76.12666666666667,
+      "projected_compute_usd": 60.35665296143388,
+      "sum_of_initial_reservations_usd": 90.83333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3450,
+      "initial_reservation_usd_per_block": 18.416666666666668,
+      "minutes_per_block": 219,
+      "peak_reservation_with_settled_prior_blocks_usd": 18.416666666666668,
+      "projected_compute_usd": 12.231277537285374,
+      "sum_of_initial_reservations_usd": 18.416666666666668
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3450,
+      "initial_reservation_usd_per_block": 18.416666666666668,
+      "minutes_per_block": 219,
+      "peak_reservation_with_settled_prior_blocks_usd": 47.77666666666667,
+      "projected_compute_usd": 36.69383261185612,
+      "sum_of_initial_reservations_usd": 55.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3450,
+      "initial_reservation_usd_per_block": 18.416666666666668,
+      "minutes_per_block": 219,
+      "peak_reservation_with_settled_prior_blocks_usd": 77.13666666666667,
+      "projected_compute_usd": 61.15638768642687,
+      "sum_of_initial_reservations_usd": 92.08333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3500,
+      "initial_reservation_usd_per_block": 18.666666666666668,
+      "minutes_per_block": 222,
+      "peak_reservation_with_settled_prior_blocks_usd": 18.666666666666668,
+      "projected_compute_usd": 12.391014901725953,
+      "sum_of_initial_reservations_usd": 18.666666666666668
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3500,
+      "initial_reservation_usd_per_block": 18.666666666666668,
+      "minutes_per_block": 222,
+      "peak_reservation_with_settled_prior_blocks_usd": 48.406666666666666,
+      "projected_compute_usd": 37.17304470517786,
+      "sum_of_initial_reservations_usd": 56.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3500,
+      "initial_reservation_usd_per_block": 18.666666666666668,
+      "minutes_per_block": 222,
+      "peak_reservation_with_settled_prior_blocks_usd": 78.14666666666666,
+      "projected_compute_usd": 61.955074508629764,
+      "sum_of_initial_reservations_usd": 93.33333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3550,
+      "initial_reservation_usd_per_block": 18.833333333333332,
+      "minutes_per_block": 224,
+      "peak_reservation_with_settled_prior_blocks_usd": 18.833333333333332,
+      "projected_compute_usd": 12.550539037079389,
+      "sum_of_initial_reservations_usd": 18.833333333333332
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3550,
+      "initial_reservation_usd_per_block": 18.833333333333332,
+      "minutes_per_block": 224,
+      "peak_reservation_with_settled_prior_blocks_usd": 48.97333333333333,
+      "projected_compute_usd": 37.65161711123817,
+      "sum_of_initial_reservations_usd": 56.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3550,
+      "initial_reservation_usd_per_block": 18.833333333333332,
+      "minutes_per_block": 224,
+      "peak_reservation_with_settled_prior_blocks_usd": 79.11333333333333,
+      "projected_compute_usd": 62.752695185396945,
+      "sum_of_initial_reservations_usd": 94.16666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3600,
+      "initial_reservation_usd_per_block": 19.083333333333332,
+      "minutes_per_block": 227,
+      "peak_reservation_with_settled_prior_blocks_usd": 19.083333333333332,
+      "projected_compute_usd": 12.709846483101636,
+      "sum_of_initial_reservations_usd": 19.083333333333332
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3600,
+      "initial_reservation_usd_per_block": 19.083333333333332,
+      "minutes_per_block": 227,
+      "peak_reservation_with_settled_prior_blocks_usd": 49.60333333333333,
+      "projected_compute_usd": 38.12953944930491,
+      "sum_of_initial_reservations_usd": 57.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3600,
+      "initial_reservation_usd_per_block": 19.083333333333332,
+      "minutes_per_block": 227,
+      "peak_reservation_with_settled_prior_blocks_usd": 80.12333333333333,
+      "projected_compute_usd": 63.54923241550818,
+      "sum_of_initial_reservations_usd": 95.41666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3650,
+      "initial_reservation_usd_per_block": 19.333333333333332,
+      "minutes_per_block": 230,
+      "peak_reservation_with_settled_prior_blocks_usd": 19.333333333333332,
+      "projected_compute_usd": 12.86893396581865,
+      "sum_of_initial_reservations_usd": 19.333333333333332
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3650,
+      "initial_reservation_usd_per_block": 19.333333333333332,
+      "minutes_per_block": 230,
+      "peak_reservation_with_settled_prior_blocks_usd": 50.233333333333334,
+      "projected_compute_usd": 38.60680189745595,
+      "sum_of_initial_reservations_usd": 58.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3650,
+      "initial_reservation_usd_per_block": 19.333333333333332,
+      "minutes_per_block": 230,
+      "peak_reservation_with_settled_prior_blocks_usd": 81.13333333333333,
+      "projected_compute_usd": 64.34466982909325,
+      "sum_of_initial_reservations_usd": 96.66666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3700,
+      "initial_reservation_usd_per_block": 19.583333333333332,
+      "minutes_per_block": 233,
+      "peak_reservation_with_settled_prior_blocks_usd": 19.583333333333332,
+      "projected_compute_usd": 13.027798395072567,
+      "sum_of_initial_reservations_usd": 19.583333333333332
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3700,
+      "initial_reservation_usd_per_block": 19.583333333333332,
+      "minutes_per_block": 233,
+      "peak_reservation_with_settled_prior_blocks_usd": 50.86333333333333,
+      "projected_compute_usd": 39.083395185217704,
+      "sum_of_initial_reservations_usd": 58.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3700,
+      "initial_reservation_usd_per_block": 19.583333333333332,
+      "minutes_per_block": 233,
+      "peak_reservation_with_settled_prior_blocks_usd": 82.14333333333333,
+      "projected_compute_usd": 65.13899197536284,
+      "sum_of_initial_reservations_usd": 97.91666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3750,
+      "initial_reservation_usd_per_block": 19.75,
+      "minutes_per_block": 235,
+      "peak_reservation_with_settled_prior_blocks_usd": 19.75,
+      "projected_compute_usd": 13.186436861683386,
+      "sum_of_initial_reservations_usd": 19.75
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3750,
+      "initial_reservation_usd_per_block": 19.75,
+      "minutes_per_block": 235,
+      "peak_reservation_with_settled_prior_blocks_usd": 51.41,
+      "projected_compute_usd": 39.559310585050156,
+      "sum_of_initial_reservations_usd": 59.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3750,
+      "initial_reservation_usd_per_block": 19.75,
+      "minutes_per_block": 235,
+      "peak_reservation_with_settled_prior_blocks_usd": 83.07,
+      "projected_compute_usd": 65.93218430841694,
+      "sum_of_initial_reservations_usd": 98.75
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3800,
+      "initial_reservation_usd_per_block": 20.0,
+      "minutes_per_block": 238,
+      "peak_reservation_with_settled_prior_blocks_usd": 20.0,
+      "projected_compute_usd": 13.344846634276387,
+      "sum_of_initial_reservations_usd": 20.0
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3800,
+      "initial_reservation_usd_per_block": 20.0,
+      "minutes_per_block": 238,
+      "peak_reservation_with_settled_prior_blocks_usd": 52.04,
+      "projected_compute_usd": 40.03453990282916,
+      "sum_of_initial_reservations_usd": 60.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3800,
+      "initial_reservation_usd_per_block": 20.0,
+      "minutes_per_block": 238,
+      "peak_reservation_with_settled_prior_blocks_usd": 84.08,
+      "projected_compute_usd": 66.72423317138194,
+      "sum_of_initial_reservations_usd": 100.0
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3850,
+      "initial_reservation_usd_per_block": 20.25,
+      "minutes_per_block": 241,
+      "peak_reservation_with_settled_prior_blocks_usd": 20.25,
+      "projected_compute_usd": 13.503025155821643,
+      "sum_of_initial_reservations_usd": 20.25
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3850,
+      "initial_reservation_usd_per_block": 20.25,
+      "minutes_per_block": 241,
+      "peak_reservation_with_settled_prior_blocks_usd": 52.67,
+      "projected_compute_usd": 40.509075467464925,
+      "sum_of_initial_reservations_usd": 60.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3850,
+      "initial_reservation_usd_per_block": 20.25,
+      "minutes_per_block": 241,
+      "peak_reservation_with_settled_prior_blocks_usd": 85.09,
+      "projected_compute_usd": 67.51512577910822,
+      "sum_of_initial_reservations_usd": 101.25
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3900,
+      "initial_reservation_usd_per_block": 20.416666666666668,
+      "minutes_per_block": 243,
+      "peak_reservation_with_settled_prior_blocks_usd": 20.416666666666668,
+      "projected_compute_usd": 13.660970039928346,
+      "sum_of_initial_reservations_usd": 20.416666666666668
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3900,
+      "initial_reservation_usd_per_block": 20.416666666666668,
+      "minutes_per_block": 243,
+      "peak_reservation_with_settled_prior_blocks_usd": 53.21666666666667,
+      "projected_compute_usd": 40.98291011978504,
+      "sum_of_initial_reservations_usd": 61.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3900,
+      "initial_reservation_usd_per_block": 20.416666666666668,
+      "minutes_per_block": 243,
+      "peak_reservation_with_settled_prior_blocks_usd": 86.01666666666667,
+      "projected_compute_usd": 68.30485019964173,
+      "sum_of_initial_reservations_usd": 102.08333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 3950,
+      "initial_reservation_usd_per_block": 20.666666666666668,
+      "minutes_per_block": 246,
+      "peak_reservation_with_settled_prior_blocks_usd": 20.666666666666668,
+      "projected_compute_usd": 13.818679066933072,
+      "sum_of_initial_reservations_usd": 20.666666666666668
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 3950,
+      "initial_reservation_usd_per_block": 20.666666666666668,
+      "minutes_per_block": 246,
+      "peak_reservation_with_settled_prior_blocks_usd": 53.846666666666664,
+      "projected_compute_usd": 41.456037200799216,
+      "sum_of_initial_reservations_usd": 62.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 3950,
+      "initial_reservation_usd_per_block": 20.666666666666668,
+      "minutes_per_block": 246,
+      "peak_reservation_with_settled_prior_blocks_usd": 87.02666666666667,
+      "projected_compute_usd": 69.09339533466536,
+      "sum_of_initial_reservations_usd": 103.33333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 4000,
+      "initial_reservation_usd_per_block": 20.916666666666668,
+      "minutes_per_block": 249,
+      "peak_reservation_with_settled_prior_blocks_usd": 20.916666666666668,
+      "projected_compute_usd": 13.976150179817717,
+      "sum_of_initial_reservations_usd": 20.916666666666668
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 4000,
+      "initial_reservation_usd_per_block": 20.916666666666668,
+      "minutes_per_block": 249,
+      "peak_reservation_with_settled_prior_blocks_usd": 54.476666666666674,
+      "projected_compute_usd": 41.92845053945315,
+      "sum_of_initial_reservations_usd": 62.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 4000,
+      "initial_reservation_usd_per_block": 20.916666666666668,
+      "minutes_per_block": 249,
+      "peak_reservation_with_settled_prior_blocks_usd": 88.03666666666668,
+      "projected_compute_usd": 69.88075089908858,
+      "sum_of_initial_reservations_usd": 104.58333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 4050,
+      "initial_reservation_usd_per_block": 21.083333333333332,
+      "minutes_per_block": 251,
+      "peak_reservation_with_settled_prior_blocks_usd": 21.083333333333332,
+      "projected_compute_usd": 14.133381479989716,
+      "sum_of_initial_reservations_usd": 21.083333333333332
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 4050,
+      "initial_reservation_usd_per_block": 21.083333333333332,
+      "minutes_per_block": 251,
+      "peak_reservation_with_settled_prior_blocks_usd": 55.023333333333326,
+      "projected_compute_usd": 42.40014443996915,
+      "sum_of_initial_reservations_usd": 63.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 4050,
+      "initial_reservation_usd_per_block": 21.083333333333332,
+      "minutes_per_block": 251,
+      "peak_reservation_with_settled_prior_blocks_usd": 88.96333333333332,
+      "projected_compute_usd": 70.66690739994857,
+      "sum_of_initial_reservations_usd": 105.41666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 4100,
+      "initial_reservation_usd_per_block": 21.333333333333332,
+      "minutes_per_block": 254,
+      "peak_reservation_with_settled_prior_blocks_usd": 21.333333333333332,
+      "projected_compute_usd": 14.290371222954144,
+      "sum_of_initial_reservations_usd": 21.333333333333332
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 4100,
+      "initial_reservation_usd_per_block": 21.333333333333332,
+      "minutes_per_block": 254,
+      "peak_reservation_with_settled_prior_blocks_usd": 55.633333333333326,
+      "projected_compute_usd": 42.871113668862435,
+      "sum_of_initial_reservations_usd": 64.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 4100,
+      "initial_reservation_usd_per_block": 21.333333333333332,
+      "minutes_per_block": 254,
+      "peak_reservation_with_settled_prior_blocks_usd": 89.93333333333332,
+      "projected_compute_usd": 71.45185611477072,
+      "sum_of_initial_reservations_usd": 106.66666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 4150,
+      "initial_reservation_usd_per_block": 21.583333333333332,
+      "minutes_per_block": 257,
+      "peak_reservation_with_settled_prior_blocks_usd": 21.583333333333332,
+      "projected_compute_usd": 14.447117813904413,
+      "sum_of_initial_reservations_usd": 21.583333333333332
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 4150,
+      "initial_reservation_usd_per_block": 21.583333333333332,
+      "minutes_per_block": 257,
+      "peak_reservation_with_settled_prior_blocks_usd": 56.263333333333335,
+      "projected_compute_usd": 43.34135344171324,
+      "sum_of_initial_reservations_usd": 64.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 4150,
+      "initial_reservation_usd_per_block": 21.583333333333332,
+      "minutes_per_block": 257,
+      "peak_reservation_with_settled_prior_blocks_usd": 90.94333333333333,
+      "projected_compute_usd": 72.23558906952206,
+      "sum_of_initial_reservations_usd": 107.91666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 4200,
+      "initial_reservation_usd_per_block": 21.833333333333332,
+      "minutes_per_block": 260,
+      "peak_reservation_with_settled_prior_blocks_usd": 21.833333333333332,
+      "projected_compute_usd": 14.6036198032558,
+      "sum_of_initial_reservations_usd": 21.833333333333332
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 4200,
+      "initial_reservation_usd_per_block": 21.833333333333332,
+      "minutes_per_block": 260,
+      "peak_reservation_with_settled_prior_blocks_usd": 56.89333333333333,
+      "projected_compute_usd": 43.8108594097674,
+      "sum_of_initial_reservations_usd": 65.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 4200,
+      "initial_reservation_usd_per_block": 21.833333333333332,
+      "minutes_per_block": 260,
+      "peak_reservation_with_settled_prior_blocks_usd": 91.95333333333333,
+      "projected_compute_usd": 73.018099016279,
+      "sum_of_initial_reservations_usd": 109.16666666666666
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 4250,
+      "initial_reservation_usd_per_block": 22.0,
+      "minutes_per_block": 262,
+      "peak_reservation_with_settled_prior_blocks_usd": 22.0,
+      "projected_compute_usd": 14.759875882143405,
+      "sum_of_initial_reservations_usd": 22.0
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 4250,
+      "initial_reservation_usd_per_block": 22.0,
+      "minutes_per_block": 262,
+      "peak_reservation_with_settled_prior_blocks_usd": 57.44,
+      "projected_compute_usd": 44.279627646430214,
+      "sum_of_initial_reservations_usd": 66.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 4250,
+      "initial_reservation_usd_per_block": 22.0,
+      "minutes_per_block": 262,
+      "peak_reservation_with_settled_prior_blocks_usd": 92.88,
+      "projected_compute_usd": 73.79937941071702,
+      "sum_of_initial_reservations_usd": 110.0
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 4300,
+      "initial_reservation_usd_per_block": 22.25,
+      "minutes_per_block": 265,
+      "peak_reservation_with_settled_prior_blocks_usd": 22.25,
+      "projected_compute_usd": 14.915884877904102,
+      "sum_of_initial_reservations_usd": 22.25
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 4300,
+      "initial_reservation_usd_per_block": 22.25,
+      "minutes_per_block": 265,
+      "peak_reservation_with_settled_prior_blocks_usd": 58.05,
+      "projected_compute_usd": 44.7476546337123,
+      "sum_of_initial_reservations_usd": 66.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 4300,
+      "initial_reservation_usd_per_block": 22.25,
+      "minutes_per_block": 265,
+      "peak_reservation_with_settled_prior_blocks_usd": 93.85,
+      "projected_compute_usd": 74.57942438952051,
+      "sum_of_initial_reservations_usd": 111.25
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 4350,
+      "initial_reservation_usd_per_block": 22.5,
+      "minutes_per_block": 268,
+      "peak_reservation_with_settled_prior_blocks_usd": 22.5,
+      "projected_compute_usd": 15.071645749559684,
+      "sum_of_initial_reservations_usd": 22.5
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 4350,
+      "initial_reservation_usd_per_block": 22.5,
+      "minutes_per_block": 268,
+      "peak_reservation_with_settled_prior_blocks_usd": 58.68,
+      "projected_compute_usd": 45.21493724867905,
+      "sum_of_initial_reservations_usd": 67.5
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 4350,
+      "initial_reservation_usd_per_block": 22.5,
+      "minutes_per_block": 268,
+      "peak_reservation_with_settled_prior_blocks_usd": 94.86,
+      "projected_compute_usd": 75.35822874779842,
+      "sum_of_initial_reservations_usd": 112.5
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 4400,
+      "initial_reservation_usd_per_block": 22.666666666666668,
+      "minutes_per_block": 270,
+      "peak_reservation_with_settled_prior_blocks_usd": 22.666666666666668,
+      "projected_compute_usd": 15.227157583316714,
+      "sum_of_initial_reservations_usd": 22.666666666666668
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 4400,
+      "initial_reservation_usd_per_block": 22.666666666666668,
+      "minutes_per_block": 270,
+      "peak_reservation_with_settled_prior_blocks_usd": 59.226666666666674,
+      "projected_compute_usd": 45.681472749950146,
+      "sum_of_initial_reservations_usd": 68.0
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 4400,
+      "initial_reservation_usd_per_block": 22.666666666666668,
+      "minutes_per_block": 270,
+      "peak_reservation_with_settled_prior_blocks_usd": 95.78666666666668,
+      "projected_compute_usd": 76.13578791658357,
+      "sum_of_initial_reservations_usd": 113.33333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 4450,
+      "initial_reservation_usd_per_block": 22.916666666666668,
+      "minutes_per_block": 273,
+      "peak_reservation_with_settled_prior_blocks_usd": 22.916666666666668,
+      "projected_compute_usd": 15.382419588096617,
+      "sum_of_initial_reservations_usd": 22.916666666666668
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 4450,
+      "initial_reservation_usd_per_block": 22.916666666666668,
+      "minutes_per_block": 273,
+      "peak_reservation_with_settled_prior_blocks_usd": 59.83666666666667,
+      "projected_compute_usd": 46.14725876428985,
+      "sum_of_initial_reservations_usd": 68.75
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 4450,
+      "initial_reservation_usd_per_block": 22.916666666666668,
+      "minutes_per_block": 273,
+      "peak_reservation_with_settled_prior_blocks_usd": 96.75666666666667,
+      "projected_compute_usd": 76.91209794048308,
+      "sum_of_initial_reservations_usd": 114.58333333333334
+    },
+    {
+      "audit": 300,
+      "blocks": 1,
+      "count": 4500,
+      "initial_reservation_usd_per_block": 23.083333333333332,
+      "minutes_per_block": 275,
+      "peak_reservation_with_settled_prior_blocks_usd": 23.083333333333332,
+      "projected_compute_usd": 15.537431091108024,
+      "sum_of_initial_reservations_usd": 23.083333333333332
+    },
+    {
+      "audit": 300,
+      "blocks": 3,
+      "count": 4500,
+      "initial_reservation_usd_per_block": 23.083333333333332,
+      "minutes_per_block": 275,
+      "peak_reservation_with_settled_prior_blocks_usd": 60.383333333333326,
+      "projected_compute_usd": 46.61229327332407,
+      "sum_of_initial_reservations_usd": 69.25
+    },
+    {
+      "audit": 300,
+      "blocks": 5,
+      "count": 4500,
+      "initial_reservation_usd_per_block": 23.083333333333332,
+      "minutes_per_block": 275,
+      "peak_reservation_with_settled_prior_blocks_usd": 97.68333333333332,
+      "projected_compute_usd": 77.68715545554012,
+      "sum_of_initial_reservations_usd": 115.41666666666666
+    }
+  ],
+  "freeze_sha256": "e3198fa060f2c422290df1c98cecda5e8de7b5841cad912a1e5036f79dc32a6b",
+  "hourly_worker_rates_at_cpu_memory_caps": {
+    "large": 2.3952,
+    "medium": 1.5452000000000001
+  },
+  "max_other_seconds_per_app": 362.0871797949992,
+  "max_worker_cold_seconds": {
+    "large": 197.02157630099998,
+    "medium": 169.29528880200002
+  },
+  "method": "Full-batch p90 for each nonempty action using dev routing fractions. Maximum observed cold start and app overhead per worker. Wall time includes all prefixes followed by concurrent GPU queues. The price includes both queues, a 20% margin and shutdown time.",
+  "shard": 50
+}
