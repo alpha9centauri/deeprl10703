@@ -1,0 +1,671 @@
+{
+  "audit_contrasts": {
+    "A": {
+      "ci95": null,
+      "outside_bracket_replicates": 1679,
+      "paired_gap": null
+    },
+    "blind": {
+      "ci95": [
+        -0.02903281144322694,
+        0.028331294473450654
+      ],
+      "outside_bracket_replicates": 0,
+      "paired_gap": 9.405357996727925e-05
+    },
+    "masked": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "outside_bracket_replicates": 0,
+      "paired_gap": 0.0
+    },
+    "random": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "outside_bracket_replicates": 0,
+      "paired_gap": 0.0
+    }
+  },
+  "audit_n": 300,
+  "blocks": 5,
+  "bootstrap": {
+    "method": "crossed launch and stratified question",
+    "repeats": 2000,
+    "seed": 10703
+  },
+  "design_sha256": "3c996a10732dce50fe52de726f54f7103db64f57b5c8c4e66e35c03ec7770962",
+  "eligible_counts_across_launches": {
+    "switched_00": 417,
+    "switched_01": 117,
+    "switched_10": 39,
+    "switched_11": 845
+  },
+  "estimates": {
+    "3b_accuracy": {
+      "ci95": [
+        0.64585,
+        0.6880071428571428
+      ],
+      "mean": 0.6674285714285715
+    },
+    "3b_cost": {
+      "ci95": [
+        1226.0418,
+        1289.7971
+      ],
+      "mean": 1256.858
+    },
+    "7b_accuracy": {
+      "ci95": [
+        0.7395678571428571,
+        0.777575
+      ],
+      "mean": 0.759
+    },
+    "7b_cost": {
+      "ci95": [
+        3053.5589107142855,
+        3187.14675
+      ],
+      "mean": 3116.8092857142856
+    },
+    "accuracy_gap": {
+      "ci95": [
+        -0.060289285714285705,
+        -0.030567857142857174
+      ],
+      "mean": -0.04600000000000004
+    },
+    "cost_minus_80pct_7b": {
+      "ci95": [
+        -389.4028000000002,
+        -263.64935714285696
+      ],
+      "mean": -324.1071428571431
+    },
+    "cost_ratio": {
+      "ci95": [
+        0.6760175674020359,
+        0.7152227696159391
+      ],
+      "mean": 0.6960131618117704
+    },
+    "gateway_accuracy": {
+      "ci95": [
+        0.6925714285714286,
+        0.7330035714285714
+      ],
+      "mean": 0.713
+    },
+    "gateway_cost": {
+      "ci95": [
+        2098.0810785714284,
+        2243.2801392857145
+      ],
+      "mean": 2169.3402857142855
+    }
+  },
+  "leave_one_block_out": [
+    {
+      "3b_accuracy": 0.6694642857142857,
+      "3b_cost": 1253.7275,
+      "7b_accuracy": 0.7573214285714286,
+      "7b_cost": 3120.3464285714285,
+      "accuracy_gap": -0.04482142857142857,
+      "cost_minus_80pct_7b": -325.23875000000044,
+      "cost_ratio": 0.6957683842338934,
+      "gateway_accuracy": 0.7125,
+      "gateway_cost": 2171.0383928571428
+    },
+    {
+      "3b_accuracy": 0.665,
+      "3b_cost": 1257.2760714285714,
+      "7b_accuracy": 0.7583928571428571,
+      "7b_cost": 3112.80625,
+      "accuracy_gap": -0.04571428571428571,
+      "cost_minus_80pct_7b": -320.3428571428576,
+      "cost_ratio": 0.6970887259228365,
+      "gateway_accuracy": 0.7126785714285714,
+      "gateway_cost": 2169.9021428571427
+    },
+    {
+      "3b_accuracy": 0.6669642857142857,
+      "3b_cost": 1258.1671428571428,
+      "7b_accuracy": 0.7592857142857142,
+      "7b_cost": 3118.510714285714,
+      "accuracy_gap": -0.04428571428571426,
+      "cost_minus_80pct_7b": -326.1716071428573,
+      "cost_ratio": 0.6954078927326803,
+      "gateway_accuracy": 0.715,
+      "gateway_cost": 2168.6369642857144
+    },
+    {
+      "3b_accuracy": 0.6692857142857143,
+      "3b_cost": 1256.2057142857143,
+      "7b_accuracy": 0.7605357142857143,
+      "7b_cost": 3115.4160714285713,
+      "accuracy_gap": -0.04946428571428574,
+      "cost_minus_80pct_7b": -324.23428571428576,
+      "cost_ratio": 0.6959258480150268,
+      "gateway_accuracy": 0.7110714285714286,
+      "gateway_cost": 2168.0985714285716
+    },
+    {
+      "3b_accuracy": 0.6664285714285715,
+      "3b_cost": 1258.9135714285715,
+      "7b_accuracy": 0.7594642857142857,
+      "7b_cost": 3116.9669642857143,
+      "accuracy_gap": -0.04571428571428571,
+      "cost_minus_80pct_7b": -324.5482142857145,
+      "cost_ratio": 0.6958769156027651,
+      "gateway_accuracy": 0.71375,
+      "gateway_cost": 2169.025357142857
+    }
+  ],
+  "limited_run_precision": false,
+  "n": 1400,
+  "per_block": [
+    {
+      "3b_accuracy": 0.6592857142857143,
+      "3b_cost": 1269.38,
+      "7b_accuracy": 0.7657142857142857,
+      "7b_cost": 3102.660714285714,
+      "accuracy_gap": -0.05071428571428571,
+      "cost_minus_80pct_7b": -319.5807142857143,
+      "cost_ratio": 0.6969978532250545,
+      "gateway_accuracy": 0.715,
+      "gateway_cost": 2162.547857142857
+    },
+    {
+      "3b_accuracy": 0.6771428571428572,
+      "3b_cost": 1255.1857142857143,
+      "7b_accuracy": 0.7614285714285715,
+      "7b_cost": 3132.8214285714284,
+      "accuracy_gap": -0.04714285714285715,
+      "cost_minus_80pct_7b": -339.1642857142856,
+      "cost_ratio": 0.6917383919105325,
+      "gateway_accuracy": 0.7142857142857143,
+      "gateway_cost": 2167.092857142857
+    },
+    {
+      "3b_accuracy": 0.6692857142857143,
+      "3b_cost": 1251.6214285714286,
+      "7b_accuracy": 0.7578571428571429,
+      "7b_cost": 3110.0035714285714,
+      "accuracy_gap": -0.052857142857142936,
+      "cost_minus_80pct_7b": -315.849285714286,
+      "cost_ratio": 0.6984408607707158,
+      "gateway_accuracy": 0.705,
+      "gateway_cost": 2172.1535714285715
+    },
+    {
+      "3b_accuracy": 0.66,
+      "3b_cost": 1259.4671428571428,
+      "7b_accuracy": 0.7528571428571429,
+      "7b_cost": 3122.3821428571428,
+      "accuracy_gap": -0.03214285714285714,
+      "cost_minus_80pct_7b": -323.59857142857163,
+      "cost_ratio": 0.6963616378062994,
+      "gateway_accuracy": 0.7207142857142858,
+      "gateway_cost": 2174.307142857143
+    },
+    {
+      "3b_accuracy": 0.6714285714285714,
+      "3b_cost": 1248.6357142857144,
+      "7b_accuracy": 0.7571428571428571,
+      "7b_cost": 3116.1785714285716,
+      "accuracy_gap": -0.04714285714285715,
+      "cost_minus_80pct_7b": -322.3428571428576,
+      "cost_ratio": 0.6965582845288987,
+      "gateway_accuracy": 0.71,
+      "gateway_cost": 2170.6
+    }
+  ],
+  "primary_minus_matched_blind": {
+    "ci95": [
+      -0.011440475117831509,
+      0.014337976522129113
+    ],
+    "outside_bracket_replicates": 0,
+    "paired_gap": 0.0006469689413522994
+  },
+  "qualified": false,
+  "registry_sha256": "e3198fa060f2c422290df1c98cecda5e8de7b5841cad912a1e5036f79dc32a6b",
+  "scorer_sha256": "2bfa8a0e8207d3fa192e12c64c07c3882a0d67064eb341e0b7728a1c8e871196",
+  "serving_by_block": [
+    {
+      "batches_by_arm": {
+        "prefix": {
+          "calls": 28,
+          "generation_seconds": 124.31561846900007,
+          "input_tokens": 33970,
+          "questions": 300
+        },
+        "primary-large": {
+          "calls": 28,
+          "generation_seconds": 961.514799197,
+          "input_tokens": 79911,
+          "questions": 676
+        },
+        "primary-medium": {
+          "calls": 28,
+          "generation_seconds": 841.8956207109986,
+          "input_tokens": 77927,
+          "questions": 724
+        },
+        "reference-large": {
+          "calls": 28,
+          "generation_seconds": 1107.570648956,
+          "input_tokens": 157838,
+          "questions": 1400
+        },
+        "reference-medium": {
+          "calls": 28,
+          "generation_seconds": 968.1273856170009,
+          "input_tokens": 157838,
+          "questions": 1400
+        },
+        "stay": {
+          "calls": 28,
+          "generation_seconds": 553.1412276550013,
+          "input_tokens": 105389,
+          "questions": 284
+        },
+        "switch": {
+          "calls": 28,
+          "generation_seconds": 687.2874082709991,
+          "input_tokens": 105388,
+          "questions": 284
+        },
+        "timed-direct7": {
+          "calls": 1,
+          "generation_seconds": 44.31786256000032,
+          "input_tokens": 3847,
+          "questions": 32
+        },
+        "timed-large": {
+          "calls": 1,
+          "generation_seconds": 23.55027664699992,
+          "input_tokens": 2141,
+          "questions": 15
+        },
+        "timed-medium": {
+          "calls": 1,
+          "generation_seconds": 34.469520743999965,
+          "input_tokens": 1706,
+          "questions": 17
+        }
+      },
+      "containers": {
+        "ta-01M8QN7Z4VQK5HK8VWPEW3BXXR": {
+          "gpu": "NVIDIA A10",
+          "load_seconds": 132.099534116,
+          "worker": "medium"
+        },
+        "ta-01M8QNMH5015NEY2J83FY6N1ER": {
+          "gpu": "NVIDIA L40S",
+          "load_seconds": 136.914547247,
+          "worker": "large"
+        }
+      },
+      "matched_7b_generation_s": 44.31786256000032,
+      "matched_gateway_generation_s": 58.019797390999884,
+      "replay": {
+        "correctness_disagreements": 2,
+        "decision_matches": 32,
+        "exact_text_matches": 11,
+        "questions": 32,
+        "total_live_minus_replay_cost": -3406
+      }
+    },
+    {
+      "batches_by_arm": {
+        "prefix": {
+          "calls": 28,
+          "generation_seconds": 124.55429885199996,
+          "input_tokens": 33970,
+          "questions": 300
+        },
+        "primary-large": {
+          "calls": 28,
+          "generation_seconds": 928.9826152719992,
+          "input_tokens": 79911,
+          "questions": 676
+        },
+        "primary-medium": {
+          "calls": 28,
+          "generation_seconds": 819.228496712,
+          "input_tokens": 77927,
+          "questions": 724
+        },
+        "reference-large": {
+          "calls": 28,
+          "generation_seconds": 1151.9013599299988,
+          "input_tokens": 157838,
+          "questions": 1400
+        },
+        "reference-medium": {
+          "calls": 28,
+          "generation_seconds": 944.5962583109999,
+          "input_tokens": 157838,
+          "questions": 1400
+        },
+        "stay": {
+          "calls": 28,
+          "generation_seconds": 482.5646825300004,
+          "input_tokens": 105356,
+          "questions": 284
+        },
+        "switch": {
+          "calls": 28,
+          "generation_seconds": 606.4318693399995,
+          "input_tokens": 105355,
+          "questions": 284
+        },
+        "timed-direct7": {
+          "calls": 1,
+          "generation_seconds": 45.061629520000224,
+          "input_tokens": 3847,
+          "questions": 32
+        },
+        "timed-large": {
+          "calls": 1,
+          "generation_seconds": 23.6765313599999,
+          "input_tokens": 2141,
+          "questions": 15
+        },
+        "timed-medium": {
+          "calls": 1,
+          "generation_seconds": 34.15184029599959,
+          "input_tokens": 1706,
+          "questions": 17
+        }
+      },
+      "containers": {
+        "ta-01M8QRG2CJTTMAPPRPRGBEJJZR": {
+          "gpu": "NVIDIA A10",
+          "load_seconds": 124.127228302,
+          "worker": "medium"
+        },
+        "ta-01M8QRR6Z50M2J8A80PRAXPEWR": {
+          "gpu": "NVIDIA L40S",
+          "load_seconds": 135.990820705,
+          "worker": "large"
+        }
+      },
+      "matched_7b_generation_s": 45.061629520000224,
+      "matched_gateway_generation_s": 57.82837165599949,
+      "replay": {
+        "correctness_disagreements": 2,
+        "decision_matches": 32,
+        "exact_text_matches": 13,
+        "questions": 32,
+        "total_live_minus_replay_cost": -2274
+      }
+    },
+    {
+      "batches_by_arm": {
+        "prefix": {
+          "calls": 28,
+          "generation_seconds": 125.13072187399999,
+          "input_tokens": 33970,
+          "questions": 300
+        },
+        "primary-large": {
+          "calls": 28,
+          "generation_seconds": 942.784721760001,
+          "input_tokens": 79911,
+          "questions": 676
+        },
+        "primary-medium": {
+          "calls": 28,
+          "generation_seconds": 852.4316042070011,
+          "input_tokens": 77927,
+          "questions": 724
+        },
+        "reference-large": {
+          "calls": 28,
+          "generation_seconds": 1093.7424006719996,
+          "input_tokens": 157838,
+          "questions": 1400
+        },
+        "reference-medium": {
+          "calls": 28,
+          "generation_seconds": 932.7612224010007,
+          "input_tokens": 157838,
+          "questions": 1400
+        },
+        "stay": {
+          "calls": 28,
+          "generation_seconds": 541.0267464199995,
+          "input_tokens": 105741,
+          "questions": 285
+        },
+        "switch": {
+          "calls": 28,
+          "generation_seconds": 659.1885689430001,
+          "input_tokens": 105740,
+          "questions": 285
+        },
+        "timed-direct7": {
+          "calls": 1,
+          "generation_seconds": 44.41982170099982,
+          "input_tokens": 3847,
+          "questions": 32
+        },
+        "timed-large": {
+          "calls": 1,
+          "generation_seconds": 20.679026614000122,
+          "input_tokens": 2141,
+          "questions": 15
+        },
+        "timed-medium": {
+          "calls": 1,
+          "generation_seconds": 34.923896356000114,
+          "input_tokens": 1706,
+          "questions": 17
+        }
+      },
+      "containers": {
+        "ta-01M8QVHY0H13TREAXSWQBF13KR": {
+          "gpu": "NVIDIA A10",
+          "load_seconds": 129.75972645500002,
+          "worker": "medium"
+        },
+        "ta-01M8QVT97VS2HZS5VG9VP3MTRR": {
+          "gpu": "NVIDIA L40S",
+          "load_seconds": 133.780516062,
+          "worker": "large"
+        }
+      },
+      "matched_7b_generation_s": 44.41982170099982,
+      "matched_gateway_generation_s": 55.602922970000236,
+      "replay": {
+        "correctness_disagreements": 4,
+        "decision_matches": 32,
+        "exact_text_matches": 9,
+        "questions": 32,
+        "total_live_minus_replay_cost": 1290
+      }
+    },
+    {
+      "batches_by_arm": {
+        "prefix": {
+          "calls": 28,
+          "generation_seconds": 119.57016879400015,
+          "input_tokens": 33970,
+          "questions": 300
+        },
+        "primary-large": {
+          "calls": 28,
+          "generation_seconds": 935.2038102450001,
+          "input_tokens": 79911,
+          "questions": 676
+        },
+        "primary-medium": {
+          "calls": 28,
+          "generation_seconds": 817.6997170229998,
+          "input_tokens": 77927,
+          "questions": 724
+        },
+        "reference-large": {
+          "calls": 28,
+          "generation_seconds": 1149.092995751999,
+          "input_tokens": 157838,
+          "questions": 1400
+        },
+        "reference-medium": {
+          "calls": 28,
+          "generation_seconds": 955.8698040020008,
+          "input_tokens": 157838,
+          "questions": 1400
+        },
+        "stay": {
+          "calls": 28,
+          "generation_seconds": 499.6370807439999,
+          "input_tokens": 105058,
+          "questions": 283
+        },
+        "switch": {
+          "calls": 28,
+          "generation_seconds": 597.5339125200001,
+          "input_tokens": 105057,
+          "questions": 283
+        },
+        "timed-direct7": {
+          "calls": 1,
+          "generation_seconds": 44.43613487999983,
+          "input_tokens": 3847,
+          "questions": 32
+        },
+        "timed-large": {
+          "calls": 1,
+          "generation_seconds": 21.766184288000204,
+          "input_tokens": 2141,
+          "questions": 15
+        },
+        "timed-medium": {
+          "calls": 1,
+          "generation_seconds": 32.89917066900034,
+          "input_tokens": 1706,
+          "questions": 17
+        }
+      },
+      "containers": {
+        "ta-01M8QYKQH4W20VDXQ2T117HAHR": {
+          "gpu": "NVIDIA A10G",
+          "load_seconds": 164.475272305,
+          "worker": "medium"
+        },
+        "ta-01M8QYXGBZR863GB994AEEX09R": {
+          "gpu": "NVIDIA L40S",
+          "load_seconds": 143.94530538700002,
+          "worker": "large"
+        }
+      },
+      "matched_7b_generation_s": 44.43613487999983,
+      "matched_gateway_generation_s": 54.665354957000545,
+      "replay": {
+        "correctness_disagreements": 2,
+        "decision_matches": 32,
+        "exact_text_matches": 14,
+        "questions": 32,
+        "total_live_minus_replay_cost": 350
+      }
+    },
+    {
+      "batches_by_arm": {
+        "prefix": {
+          "calls": 28,
+          "generation_seconds": 120.23978974199994,
+          "input_tokens": 33970,
+          "questions": 300
+        },
+        "primary-large": {
+          "calls": 28,
+          "generation_seconds": 969.271278268,
+          "input_tokens": 79911,
+          "questions": 676
+        },
+        "primary-medium": {
+          "calls": 28,
+          "generation_seconds": 865.5874933380001,
+          "input_tokens": 77927,
+          "questions": 724
+        },
+        "reference-large": {
+          "calls": 28,
+          "generation_seconds": 1110.2872734260002,
+          "input_tokens": 157838,
+          "questions": 1400
+        },
+        "reference-medium": {
+          "calls": 28,
+          "generation_seconds": 946.8805517670002,
+          "input_tokens": 157838,
+          "questions": 1400
+        },
+        "stay": {
+          "calls": 28,
+          "generation_seconds": 528.5791717310001,
+          "input_tokens": 104695,
+          "questions": 282
+        },
+        "switch": {
+          "calls": 28,
+          "generation_seconds": 651.4306195350011,
+          "input_tokens": 104694,
+          "questions": 282
+        },
+        "timed-direct7": {
+          "calls": 1,
+          "generation_seconds": 44.992442389999724,
+          "input_tokens": 3847,
+          "questions": 32
+        },
+        "timed-large": {
+          "calls": 1,
+          "generation_seconds": 23.696451414999956,
+          "input_tokens": 2141,
+          "questions": 15
+        },
+        "timed-medium": {
+          "calls": 1,
+          "generation_seconds": 34.69205639899974,
+          "input_tokens": 1706,
+          "questions": 17
+        }
+      },
+      "containers": {
+        "ta-01M8R1Q0HCDJFB6WRJ2ZXZT1XR": {
+          "gpu": "NVIDIA A10G",
+          "load_seconds": 170.864475175,
+          "worker": "medium"
+        },
+        "ta-01M8R20PFS4XY3W5227G6X5Z3R": {
+          "gpu": "NVIDIA L40S",
+          "load_seconds": 135.96075419,
+          "worker": "large"
+        },
+        "ta-01M8R26ASS4C0C816E60KCGBQR": {
+          "gpu": "NVIDIA A10",
+          "load_seconds": 125.54558269999998,
+          "worker": "medium"
+        }
+      },
+      "matched_7b_generation_s": 44.992442389999724,
+      "matched_gateway_generation_s": 58.388507813999695,
+      "replay": {
+        "correctness_disagreements": 4,
+        "decision_matches": 32,
+        "exact_text_matches": 13,
+        "questions": 32,
+        "total_live_minus_replay_cost": 4801
+      }
+    }
+  ]
+}
