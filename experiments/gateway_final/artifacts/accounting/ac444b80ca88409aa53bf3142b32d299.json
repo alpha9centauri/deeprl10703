@@ -1,11 +1,20 @@
 {
   "app_id": "ap-NzUXFzpO6OXqwp2MFjUJsG",
-  "bound_usd": 4.586878976258334,
+  "bound_usd": 1.63,
+  "closed_compute_bound_usd": 4.586878976258334,
   "elapsed_s": 3182.552862906001,
   "ended_utc": "2026-12-01T01:39:30.992177+00:00",
   "hourly_bound_usd": 5.0,
   "minutes": 72,
   "name": "gw-train-0-100-900",
+  "reconciliation": {
+    "evidence_sha256": {
+      "pre-test-b01-check0.json": "42cad9eddfc7cf39e10731bed73e426869197a4b2f6698565716bab452d62289",
+      "running-20261201T015138Z.json": "f483e882d62d6f5866c273465843beba9c0005e2befbee4d48394e5eefd3e4d9"
+    },
+    "observed_at_utc": "2026-12-01T02:56:09.695928+00:00",
+    "observed_resource_usd": "1.35630746"
+  },
   "started_utc": "2026-12-01T00:46:28.439243+00:00",
   "status": "closed",
   "test": false
