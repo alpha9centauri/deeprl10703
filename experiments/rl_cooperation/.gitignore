@@ -3,3 +3,6 @@
 # generations and feature arrays pulled from the Modal volume: large and regenerable
 data/
 __pycache__/
+# only results/full is a result; smoke tests and dry runs stay local
+results/*
+!results/full/
