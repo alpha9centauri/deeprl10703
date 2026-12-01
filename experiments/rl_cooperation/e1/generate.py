@@ -112,10 +112,13 @@ def embed_small(rows, split, tag):
     prompts = [chat_prefix(tok, r["question"]) for r in rows]
     states = []
     with torch.no_grad():
-        for s in range(0, len(prompts), 32):
-            batch = tok(prompts[s:s + 32], return_tensors="pt", padding=True,
+        for s in range(0, len(prompts), 16):
+            batch = tok(prompts[s:s + 16], return_tensors="pt", padding=True,
                         add_special_tokens=False).to("cuda")
-            hidden = model(**batch, output_hidden_states=True).hidden_states[-1]
+            # the base transformer only: the LM head's logits over the 152k-token
+            # vocabulary are what ran a long test prompt out of memory, and the
+            # final-norm state it returns is the one the hidden_states path gave
+            hidden = model.model(**batch).last_hidden_state
             # left padding puts every prompt's last token in the final position
             states.append(hidden[:, -1, :].float().cpu().numpy().astype(np.float16))
     arr = np.concatenate(states)
@@ -143,3 +146,15 @@ def main(limit: int = 0, tag: str = "full", splits: str = ",".join(SPLITS)):
         from io import BytesIO
         up.put_file(BytesIO(json.dumps(manifest, indent=2).encode()), f"/{tag}/manifest.json")
     print(f"done; pull with: modal volume get rl-coop-e1 {tag} data/ --force")
+
+
+@app.local_entrypoint()
+def embed_only(splits: str = "test", tag: str = "full", check_dev: int = 64):
+    """Rerun only the embeddings, plus a few dev rows under tag "check" to compare."""
+    calls = [embed_small.spawn(read_jsonl(split_path("math", sp)), sp, tag)
+             for sp in splits.split(",")]
+    if check_dev:
+        calls.append(embed_small.spawn(read_jsonl(split_path("math", "dev"))[:check_dev],
+                                       "dev", "check"))
+    for call in calls:
+        print(call.get())
