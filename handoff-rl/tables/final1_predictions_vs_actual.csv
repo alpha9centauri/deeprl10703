@@ -1,0 +1,20 @@
+quantity,predicted,actual,difference
+label handoff share GSM8K %,9.8,10.85,1.05
+label handoff share MATH %,27.0,20.25,-6.75
+MATH R-immediate handoff %,13.0,12.6,-0.4
+MATH R-immediate accuracy,67.5,66.8,-0.7
+MATH R-immediate cost,995.0,1047.7,52.7
+MATH R-early handoff %,13.0,6.1,-6.9
+MATH R-early accuracy,67.0,62.8,-4.2
+MATH R-early cost,1015.0,847.5,-167.5
+MATH E2-restart accuracy,65.5,65.5,0.0
+MATH random @R-imm rate accuracy,65.8,65.72,-0.08
+MATH random @R-imm rate cost,1014.0,1001.8,-12.2
+GSM8K R-immediate handoff %,3.0,2.8,-0.2
+GSM8K R-immediate accuracy,87.5,87.0,-0.5
+GSM8K R-immediate cost,327.0,341.8,14.8
+GSM8K R-early accuracy,87.4,85.7,-1.7
+MATH E2 share of handoffs rescuable %,51.0,22.61,-28.39
+MATH R-imm share of handoffs rescuable %,62.0,29.37,-32.63
+MATH R-imm P(h|rescuable) %,24.0,18.69,-5.31
+MATH R-imm P(h|not rescuable) %,7.0,11.1,4.1

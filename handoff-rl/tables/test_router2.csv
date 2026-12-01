@@ -1,0 +1,13 @@
+dataset,matched_to,handoff_rate_pct,accuracy,mean_cost,dev_auc
+gsm8k,R-immediate,2.39,87.04,346.1,0.8226
+gsm8k,runA ckpt100,14.22,90.47,549.1,0.8226
+gsm8k,runD ckpt25,0.03,85.83,299.8,0.8226
+gsm8k,R-immediate (COST-matched),1.96,86.96,337.7,0.8226
+gsm8k,runA ckpt100 (COST-matched),11.26,89.84,501.7,0.8226
+gsm8k,runD ckpt25 (COST-matched),0.0,85.83,299.1,0.8226
+math,R-immediate,11.82,59.2,1190.8,0.8972
+math,runA ckpt100,29.36,64.87,1921.0,0.8972
+math,runD ckpt25,27.56,64.36,1844.8,0.8972
+math,R-immediate (COST-matched),8.8,58.2,1049.2,0.8972
+math,runA ckpt100 (COST-matched),21.02,62.2,1580.9,0.8972
+math,runD ckpt25 (COST-matched),21.51,62.36,1597.7,0.8972

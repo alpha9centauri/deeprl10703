@@ -1,0 +1,26 @@
+quantity,predicted,actual,difference
+"E0 server-vs-offline gap, GSM8K (pts)",0.5,0.0,-0.5
+"E0 server-vs-offline gap, MATH (pts)",0.5,1.0,0.5
+E1 GSM8K 'no handoff' share %,87.0,88.06,1.06
+E1 GSM8K 'handoff immediate' share %,3.0,2.41,-0.59
+E1 MATH 'no handoff' share %,65.0,72.18,7.18
+E1 MATH 'handoff immediate' share %,7.0,6.97,-0.03
+C_big,2300.0,2313.14,13.14
+E2 handoff rate GSM8K %,15.0,0.7,-14.3
+E2 accuracy GSM8K,88.0,87.2,-0.8
+E2 mean cost GSM8K,600.0,306.4,-293.6
+E2 handoff rate MATH %,33.0,11.5,-21.5
+E2 accuracy MATH,62.0,63.9,1.9
+E2 mean cost MATH,1800.0,898.7,-901.3
+E2 P(h|wrong) GSM8K %,45.0,1.45,-43.55
+E2 P(h|right) GSM8K %,10.0,0.58,-9.42
+E2 P(h|wrong) MATH %,60.0,21.58,-38.42
+E2 P(h|right) MATH %,20.0,5.68,-14.32
+E2 handoffs at start %,25.0,5.22,-19.78
+E3 sanity reward (lambda=0),0.7,0.6813,-0.019
+E3 reward at step ~200,0.7,0.587,-0.113
+E3 handoff rate GSM8K %,22.0,0.3,-21.7
+E3 handoff rate MATH %,40.0,11.1,-28.9
+E3 cost change vs E2 %,-12.0,-0.39,11.61
+"E3 accuracy change vs E2 (pts, MATH)",-0.8,-0.6,0.2
+E2 epoch-1 holdout handoff rate %,,22.62,

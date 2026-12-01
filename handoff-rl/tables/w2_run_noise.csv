@@ -1,0 +1,3 @@
+dataset,n,accuracy_week1,accuracy_rerun,difference,per_question_correctness_agreement_pct
+gsm8k,1319,74.91,74.83,-0.08,98.1
+math500,500,54.8,56.4,1.6,92.4

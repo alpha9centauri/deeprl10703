@@ -1,0 +1,30 @@
+15:30:56 waiting for lambda=1.0 to finish all 400 steps
+16:37:58 lambda=1.0 has exited
+16:37:58 starting the evaluation queue on GPU 0
+16:37:58 already evaluated final2-lam0.1-ckpt100
+16:37:58 already evaluated final2-lam0.1-ckpt200
+16:37:58 already evaluated final2-lam0.1-ckpt300
+16:37:58 already evaluated final2-lam0.1-ckpt400
+16:37:58 already evaluated final2-lam0.3-ckpt100
+16:37:58 already evaluated final2-lam0.3-ckpt200
+16:37:58 already evaluated final2-lam0.3-ckpt300
+16:37:58 already evaluated final2-lam0.3-ckpt400
+16:37:58 already evaluated final2-lam1.0-ckpt100
+16:37:58 already evaluated final2-lam1.0-ckpt200
+16:37:58 already evaluated final2-lam1.0-ckpt300
+16:37:58 final2-lam1.0-ckpt400 claimed elsewhere
+rimmediate claimed elsewhere
+16:37:58 dispatching final2-mix-lam0.1-ckpt400 on GPU 0
+launched 'final2-mix-lam0.1-ckpt400' in tmux handoff:final2-mix-lam0.1-ckpt400
+  wrapper log: /data_new/vchandr2/handoff-rl/audit/logs/final2-mix-lam0.1-ckpt400.log
+  child log:   /data_new/vchandr2/handoff-rl/audit/final2-mix-lam0.1-ckpt400.runlog
+  markers:     /data_new/vchandr2/handoff-rl/audit/{DONE,FAILED}
+16:40:18 final2-mix-lam0.1-ckpt400 -> WRAPPER_EXIT=0
+lam0.3-ckpt400 claimed elsewhere
+16:40:18 dispatching final2-mix-lam1.0-ckpt300 on GPU 0
+launched 'final2-mix-lam1.0-ckpt300' in tmux handoff:final2-mix-lam1.0-ckpt300
+  wrapper log: /data_new/vchandr2/handoff-rl/audit/logs/final2-mix-lam1.0-ckpt300.log
+  child log:   /data_new/vchandr2/handoff-rl/audit/final2-mix-lam1.0-ckpt300.runlog
+  markers:     /data_new/vchandr2/handoff-rl/audit/{DONE,FAILED}
+16:42:39 final2-mix-lam1.0-ckpt300 -> WRAPPER_EXIT=0
+16:42:39 evaluation queue done

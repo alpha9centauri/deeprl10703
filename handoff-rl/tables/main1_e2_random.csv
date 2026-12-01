@@ -1,0 +1,3 @@
+dataset,system,handoff_rate_pct,n_routed,random_acc_mean,random_acc_lo95,random_acc_hi95,random_cost_mean,random_cost_lo95,random_cost_hi95,system_acc,system_cost
+gsm8k,e2,0.7,7,86.26,86.1,86.5,303.3,301.2,306.0,87.2,306.4
+math,e2,11.5,115,65.51,64.7,66.4,967.2,933.2,1003.4,63.9,898.7

@@ -1,0 +1,5 @@
+dataset,variant,n,ok,malformed,malformed_pct,breakdown
+gsm8k,A,3473,574,2899,83.47,"{""no_marker"": 2899, ""ok"": 574}"
+gsm8k,B,3473,3473,0,0.0,"{""ok"": 3473}"
+math,A,4500,364,4136,91.91,"{""no_marker"": 4136, ""ok"": 364}"
+math,B,4500,4500,0,0.0,"{""ok"": 4500}"

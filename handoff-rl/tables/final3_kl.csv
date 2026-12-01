@@ -1,0 +1,5 @@
+run,steps_logged,kl_to_start_k3_last50,kl_to_start_k3_median_last50,kl_to_start_k3_max,kl_to_start_k1_last50,kl_to_base_last50,kl_to_base_max,chosen_handoff_first10_pct,chosen_handoff_last50_pct,n_kl_nan_steps,clipped_all_first25,clipped_all_last25,clipped_selfanswers_last25
+"A (lr 2e-4, b 0.04, cap 512)",200,0.002,0.00171,0.02364,0.00207,0.00296,0.05673,14.22,27.06,0,0.357,0.466,0.671
+"B (lr 2e-4, b 0, cap 512)",200,27.55926,27.53666,28.82898,28.55926,,,4.22,0.0,0,0.252,0.0,0.0
+"C (lam 0.3, b 0, cap 2048)",200,27.40621,27.40441,28.7129,28.40621,,,3.59,0.0,0,0.028,0.0,0.0
+"D (lam 0.3, b 0.04, cap 2048)",100,0.00164,0.00142,1.7985,0.00138,0.01173,352.4,14.38,25.5,0,0.174,0.247,0.334

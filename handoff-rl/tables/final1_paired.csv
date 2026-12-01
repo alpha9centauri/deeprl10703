@@ -1,0 +1,13 @@
+dataset,system,vs,d_accuracy,d_acc_lo95,d_acc_hi95,acc_ci_excludes_zero,d_cost,d_cost_lo95,d_cost_hi95,cost_ci_excludes_zero,B,seed
+gsm8k,r-immediate,same-rate random (r=2.8%),0.54,-1.524,2.517,False,8.2,-8.3,26.4,False,10000,20261124
+gsm8k,r-immediate,E2-restart,-0.293,-2.1,1.5,False,30.7,12.1,50.3,True,10000,20261124
+gsm8k,r-immediate,1.5B alone,0.807,-1.2,2.8,False,48.6,31.7,66.9,True,10000,20261124
+gsm8k,r-early,same-rate random (r=0.5%),-0.572,-2.534,1.449,False,7.0,-2.0,17.3,False,10000,20261124
+gsm8k,r-early,E2-restart,-1.604,-3.1,-0.2,True,-3.8,-13.7,6.1,False,10000,20261124
+gsm8k,r-early,1.5B alone,-0.502,-2.5,1.4,False,14.2,5.4,24.0,True,10000,20261124
+math,r-immediate,same-rate random (r=12.6%),1.1,-1.266,3.442,False,47.0,-32.4,129.3,False,10000,20261124
+math,r-immediate,E2-restart,1.31,-1.0,3.6,False,-35.0,-138.7,65.3,False,10000,20261124
+math,r-immediate,1.5B alone,3.4,0.9,6.0,True,439.1,357.5,525.3,True,10000,20261124
+math,r-early,same-rate random (r=6.1%),-1.743,-4.004,0.498,False,49.2,-9.3,111.1,False,10000,20261124
+math,r-early,E2-restart,-2.673,-4.8,-0.5,True,-234.4,-334.6,-138.0,True,10000,20261124
+math,r-early,1.5B alone,-0.612,-3.1,1.8,False,239.0,178.0,302.4,True,10000,20261124

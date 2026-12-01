@@ -1,0 +1,9 @@
+dataset,system,handoff_rate_pct,accuracy,mean_cost,pct_of_big_alone,n
+gsm8k,small alone,,85.83,299.1,20.7,3473
+gsm8k,big alone,,95.08,1446.1,100.0,3473
+gsm8k,variant A,0.0,83.99,296.1,20.5,3473
+gsm8k,variant B,0.0,84.77,294.9,20.4,3473
+math,small alone,,55.13,619.1,19.8,4500
+math,big alone,,75.69,3133.8,100.0,4500
+math,variant A,0.0,54.13,612.4,19.5,4500
+math,variant B,0.0,54.51,645.2,20.6,4500

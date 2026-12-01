@@ -1,0 +1,10 @@
+status,kind,system,rate_pct,d_accuracy,lo95,hi95,p,d_cost,cost_lo95,cost_hi95
+"secondary / exploratory, not pre-registered",vs its own same-rate random,R-immediate,11.82,0.477,-0.655,1.602,0.3998,51.1,14.4,89.3
+"secondary / exploratory, not pre-registered",vs its own same-rate random,runA ckpt100,29.36,1.503,0.402,2.586,0.007,37.8,-6.2,82.8
+"secondary / exploratory, not pre-registered",vs its own same-rate random,runD ckpt25,27.56,1.513,0.431,2.592,0.0076,119.1,72.8,165.9
+"secondary / exploratory, not pre-registered",vs R-immediate (direct),runA ckpt100,29.36,4.63,3.533,5.733,0.0001,536.2,496.4,576.7
+"secondary / exploratory, not pre-registered",vs R-immediate (direct),runD ckpt25,27.56,4.271,3.178,5.356,0.0001,561.1,517.3,605.3
+"secondary / exploratory, not pre-registered",excess-over-random vs R-immediate's (diff-in-diff),runA ckpt100,29.36,1.026,-0.056,2.093,0.0638,,,
+"secondary / exploratory, not pre-registered",excess-over-random vs R-immediate's (diff-in-diff),runD ckpt25,27.56,1.036,-0.008,2.096,0.0524,,,
+"secondary / exploratory, not pre-registered",vs random at R-immediate's rate (NOT cost-matched),runA ckpt100,29.36,5.108,3.889,6.308,0.0001,587.3,539.2,636.6
+"secondary / exploratory, not pre-registered",vs random at R-immediate's rate (NOT cost-matched),runD ckpt25,27.56,4.748,3.564,5.92,0.0001,612.2,561.7,663.4

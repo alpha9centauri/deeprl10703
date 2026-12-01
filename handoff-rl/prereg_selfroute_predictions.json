@@ -1,0 +1,13 @@
+{
+  "ref_small_acc:gsm8k": 74.0, "ref_big_acc:gsm8k": 91.0,
+  "ref_small_acc:math": 55.0, "ref_big_acc:math": 76.0,
+  "handoff_rate:A:gsm8k": 15.0, "acc:A:gsm8k": 77.0, "cost:A:gsm8k": 500,
+  "handoff_rate:B:gsm8k": 8.0,  "acc:B:gsm8k": 75.0, "cost:B:gsm8k": 380,
+  "handoff_rate:A:math": 30.0,  "acc:A:math": 58.0,  "cost:A:math": 1370,
+  "handoff_rate:B:math": 15.0,  "acc:B:math": 54.0,  "cost:B:math": 900,
+  "p_handoff_given_wrong:A:gsm8k": 25.0, "p_handoff_given_right:A:gsm8k": 12.0,
+  "p_handoff_given_wrong:B:gsm8k": 14.0, "p_handoff_given_right:B:gsm8k": 6.0,
+  "p_handoff_given_wrong:A:math": 40.0,  "p_handoff_given_right:A:math": 22.0,
+  "p_handoff_given_wrong:B:math": 20.0,  "p_handoff_given_right:B:math": 11.0,
+  "format_fail_A_pct": 5.0, "format_fail_B_pct": 10.0
+}

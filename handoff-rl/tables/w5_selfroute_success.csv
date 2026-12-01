@@ -1,0 +1,5 @@
+dataset,variant,d_accuracy_vs_random,acc_ci,acc_ci_excludes_zero,d_cost_vs_random,cost_ci,cost_equal_or_lower,result
+gsm8k,A,-1.839,"[-2.879, -0.777]",True,-3.0,"[-6.7, 0.6]",True,FAIL
+gsm8k,B,-1.062,"[-2.073, -0.058]",True,-4.3,"[-8.2, -0.5]",True,FAIL
+math,A,-1.004,"[-2.156, 0.133]",False,-6.8,"[-18.1, 4.5]",True,FAIL
+math,B,-0.623,"[-1.8, 0.533]",False,26.2,"[14.7, 37.6]",False,FAIL

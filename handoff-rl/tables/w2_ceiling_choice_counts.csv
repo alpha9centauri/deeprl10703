@@ -1,0 +1,13 @@
+dataset,option,count,pct_of_questions,n
+gsm8k,small alone,988,74.91,1319
+gsm8k,handoff 25%,66,5.0,1319
+gsm8k,handoff 50%,67,5.08,1319
+gsm8k,handoff 75%,86,6.52,1319
+gsm8k,big alone,57,4.32,1319
+gsm8k,nothing correct,55,4.17,1319
+math500,small alone,273,54.6,500
+math500,handoff 25%,37,7.4,500
+math500,handoff 50%,39,7.8,500
+math500,handoff 75%,42,8.4,500
+math500,big alone,28,5.6,500
+math500,nothing correct,81,16.2,500

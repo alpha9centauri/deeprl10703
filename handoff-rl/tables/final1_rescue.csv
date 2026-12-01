@@ -1,0 +1,7 @@
+dataset,system,n_handoffs,share_of_handoffs_rescuable,p_handoff_given_rescuable,p_handoff_given_not_rescuable,n_rescuable,n_not_rescuable
+gsm8k,e2-restart,7,14.29,0.95,0.67,105,895
+gsm8k,r-immediate,28,21.43,5.71,2.46,105,895
+gsm8k,r-early,5,40.0,1.9,0.34,105,895
+math,e2-restart,115,22.61,13.13,11.1,198,802
+math,r-immediate,126,29.37,18.69,11.1,198,802
+math,r-early,61,21.31,6.57,5.99,198,802

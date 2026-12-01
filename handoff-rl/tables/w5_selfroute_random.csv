@@ -1,0 +1,5 @@
+dataset,variant,handoff_rate_pct,n_routed,draws,random_acc_mean,random_acc_lo95,random_acc_hi95,random_cost_mean,random_cost_lo95,random_cost_hi95,variant_acc,variant_cost
+gsm8k,A,0.0,0,1000,85.83,85.83,85.83,299.1,299.1,299.1,83.99,296.1
+gsm8k,B,0.0,0,1000,85.83,85.83,85.83,299.1,299.1,299.1,84.77,294.9
+math,A,0.0,0,1000,55.13,55.13,55.13,619.1,619.1,619.1,54.13,612.4
+math,B,0.0,0,1000,55.13,55.13,55.13,619.1,619.1,619.1,54.51,645.2

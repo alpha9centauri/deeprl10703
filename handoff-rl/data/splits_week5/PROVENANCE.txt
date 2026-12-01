@@ -1,0 +1,19 @@
+Week 5 test splits copied from the team repo deeprl10703.
+  source:  /data_new/vchandr2/deeprl10703/data/splits/
+  commit:  d66354fdbe0c3011210547a850b7b94300771214
+  copied:  2026-11-17T21:03:37-08:00
+  seed:    10703 (recorded in manifest.json)
+
+TEST split only. Per prereg/PROTOCOL.md in that repo, test is for final numbers,
+read once per claim, and never for selection or fitting. This self-routing
+baseline fits nothing, so it is a legitimate single read.
+
+These questions share NO overlap with the Week 1 sets, by id or by question text:
+GSM8K's Week 5 splits are drawn from the GSM8K *train* pool (the canonical 1319
+test set was retired as too small), and the Week 5 MATH test set does not contain
+any MATH-500 question. Small-alone and big-alone references are therefore
+regenerated on these questions rather than reused from Week 1.
+
+--- train/dev added 2026-11-18 for main method part 1 ---
+  gsm8k_train 2500, gsm8k_dev 1500, math_train 2500, math_dev 1500
+  same source and commit as above. TEST is not used anywhere in main part 1.

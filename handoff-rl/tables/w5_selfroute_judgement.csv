@@ -1,0 +1,5 @@
+dataset,variant,p_handoff_given_small_wrong,p_handoff_given_small_right,difference_youden_J,binary_auc,n_small_wrong,n_small_right
+gsm8k,A,0.0,0.0,0.0,0.5,492,2981
+gsm8k,B,0.0,0.0,0.0,0.5,492,2981
+math,A,0.0,0.0,0.0,0.5,2019,2481
+math,B,0.0,0.0,0.0,0.5,2019,2481

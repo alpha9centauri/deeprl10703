@@ -1,0 +1,53 @@
+10:53:05 merging final2-lam0.1/ckpt-100
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 4748.68it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.35s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.35s/it]
+[DONE] merged /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.1/ckpt-100 -> /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.1/merged-ckpt-100
+10:53:56 merging final2-lam0.3/ckpt-100
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 4492.64it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.51s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.51s/it]
+[DONE] merged /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.3/ckpt-100 -> /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.3/merged-ckpt-100
+11:40:14 merging final2-lam0.1/ckpt-200
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 4478.53it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.92s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.92s/it]
+[DONE] merged /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.1/ckpt-200 -> /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.1/merged-ckpt-200
+11:40:33 merging final2-lam0.3/ckpt-200
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 4664.62it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.18s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.18s/it]
+[DONE] merged /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.3/ckpt-200 -> /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.3/merged-ckpt-200
+12:41:00 merging final2-lam0.1/ckpt-300
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 262/338 [00:00<00:00, 2618.32it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2671.25it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.08s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.08s/it]
+[DONE] merged /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.1/ckpt-300 -> /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.1/merged-ckpt-300
+12:42:23 merging final2-lam0.3/ckpt-300
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7234.88it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.25s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.25s/it]
+[DONE] merged /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.3/ckpt-300 -> /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.3/merged-ckpt-300
+13:26:40 merging final2-lam0.1/ckpt-400
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 5636.61it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.33s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.33s/it]
+[DONE] merged /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.1/ckpt-400 -> /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.1/merged-ckpt-400
+13:26:55 merging final2-lam0.1/adapter
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6100.54it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.64s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.64s/it]
+[DONE] merged /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.1/adapter -> /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.1/merged-adapter
+13:27:11 merging final2-lam0.3/ckpt-400
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6784.79it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.53s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.53s/it]
+[DONE] merged /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.3/ckpt-400 -> /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.3/merged-ckpt-400
+13:27:26 merging final2-lam0.3/adapter
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6378.85it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.26s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.26s/it]
+[DONE] merged /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.3/adapter -> /data_new/vchandr2/handoff-rl/runs/main1/final2-lam0.3/merged-adapter
+14:19:43 merging final2-lam1.0/ckpt-100
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3585.00it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.20s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.20s/it]
+[DONE] merged /data_new/vchandr2/handoff-rl/runs/main1/final2-lam1.0/ckpt-100 -> /data_new/vchandr2/handoff-rl/runs/main1/final2-lam1.0/merged-ckpt-100
+15:06:51 merging final2-lam1.0/ckpt-200
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6046.97it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.42s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.42s/it]
+[DONE] merged /data_new/vchandr2/handoff-rl/runs/main1/final2-lam1.0/ckpt-200 -> /data_new/vchandr2/handoff-rl/runs/main1/final2-lam1.0/merged-ckpt-200
+15:51:10 merging final2-lam1.0/ckpt-300
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  99%|█████████▊| 333/338 [00:00<00:00, 3327.02it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3337.85it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.19s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.19s/it]
+[DONE] merged /data_new/vchandr2/handoff-rl/runs/main1/final2-lam1.0/ckpt-300 -> /data_new/vchandr2/handoff-rl/runs/main1/final2-lam1.0/merged-ckpt-300

@@ -1,0 +1,2 @@
+dataset,system,vs,d_accuracy,acc_ci,acc_ci_excludes_zero,d_cost,cost_ci,cost_equal_or_lower,result
+math,e2-restart,same-rate random (r=11.5%),-0.003,"[-2.373, 2.384]",False,115.2,"[27.0, 204.7]",False,FAIL

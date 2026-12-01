@@ -1,0 +1,7 @@
+dataset,system,n_handed_off,restart_acc_on_handoffs,continue_acc_on_handoffs,small_alone_acc_on_handoffs,restart_minus_continue,mean_cost_restart_on_handoffs,mean_cost_continue_on_handoffs
+gsm8k,e2,7,85.71,71.43,71.43,14.29,1860.7,1179.3
+gsm8k,e3-100,5,100.0,100.0,80.0,0.0,2096.6,1239.6
+gsm8k,e3-200,3,100.0,66.67,66.67,33.33,1864.0,1440.7
+math,e2,115,51.3,37.39,31.3,13.91,5049.2,3453.1
+math,e3-100,127,56.69,36.22,29.13,20.47,4927.0,3253.8
+math,e3-200,111,56.76,41.44,33.33,15.32,4983.7,3466.9

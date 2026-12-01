@@ -1,0 +1,9 @@
+run_with_alert.py copied from /data_new/vchandr2/vla-safety-interp/src/displacement/run_with_alert.py
+  source md5: 3d17e208520dfb7d70a02b8569e3ee86
+  copied:     2026-11-04T08:16:58-08:00
+
+Copied rather than imported for the reason given in that file's own header: the
+wrapper derives RUN_LOG, SUMMARY.txt, DONE and FAILED from Path(__file__).parent,
+so invoking the research tree's copy would write this project's markers into that
+tree and dirty a clean repo. The body is byte-identical to the source; nothing was
+edited, so the md5 above is also the md5 of this copy.

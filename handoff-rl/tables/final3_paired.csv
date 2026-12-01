@@ -1,0 +1,73 @@
+dataset,system,vs,d_accuracy,d_acc_lo95,d_acc_hi95,acc_ci_excludes_zero,d_cost,d_cost_lo95,d_cost_hi95,cost_ci_excludes_zero,B,seed
+gsm8k,"A (lr 2e-4, b 0.04, cap 512) step100",same-rate random (r=11.6%),0.808,-1.151,2.786,False,15.1,-14.8,46.3,False,10000,20261125
+gsm8k,"A (lr 2e-4, b 0.04, cap 512) step100",R-immediate,1.102,-0.6,2.9,False,134.1,107.0,162.9,True,10000,20261125
+gsm8k,"A (lr 2e-4, b 0.04, cap 512) step100",1.5B alone,1.887,-0.2,4.0,False,182.7,152.0,215.2,True,10000,20261125
+gsm8k,"A (lr 2e-4, b 0.04, cap 512) step200",same-rate random (r=3.3%),-0.111,-1.997,1.821,False,6.5,-10.7,25.1,False,10000,20261125
+gsm8k,"A (lr 2e-4, b 0.04, cap 512) step200",R-immediate,-0.59,-2.2,1.0,False,5.6,-4.0,15.4,False,10000,20261125
+gsm8k,"A (lr 2e-4, b 0.04, cap 512) step200",1.5B alone,0.196,-1.7,2.2,False,54.2,36.9,73.1,True,10000,20261125
+gsm8k,"B (lr 2e-4, b 0, cap 512) step100",same-rate random (r=0.0%),-86.197,-88.3,-84.0,True,-292.3,-299.2,-285.9,True,10000,20261125
+gsm8k,"B (lr 2e-4, b 0, cap 512) step100",R-immediate,-86.982,-89.1,-84.8,True,-340.9,-360.4,-323.2,True,10000,20261125
+gsm8k,"B (lr 2e-4, b 0, cap 512) step100",1.5B alone,-86.197,-88.3,-84.0,True,-292.3,-299.2,-285.9,True,10000,20261125
+gsm8k,"B (lr 2e-4, b 0, cap 512) step200",same-rate random (r=0.0%),-86.197,-88.3,-84.0,True,-292.3,-299.2,-285.9,True,10000,20261125
+gsm8k,"B (lr 2e-4, b 0, cap 512) step200",R-immediate,-86.982,-89.1,-84.8,True,-340.9,-360.4,-323.2,True,10000,20261125
+gsm8k,"B (lr 2e-4, b 0, cap 512) step200",1.5B alone,-86.197,-88.3,-84.0,True,-292.3,-299.2,-285.9,True,10000,20261125
+gsm8k,"C (lam 0.3, b 0, cap 2048) step25",same-rate random (r=0.0%),-1.596,-4.0,0.8,False,-24.1,-30.3,-17.9,True,10000,20261125
+gsm8k,"C (lam 0.3, b 0, cap 2048) step25",R-immediate,-2.382,-4.7,-0.1,True,-72.7,-90.8,-56.5,True,10000,20261125
+gsm8k,"C (lam 0.3, b 0, cap 2048) step25",1.5B alone,-1.596,-4.0,0.8,False,-24.1,-30.3,-17.9,True,10000,20261125
+gsm8k,"C (lam 0.3, b 0, cap 2048) step50",same-rate random (r=0.0%),-73.588,-76.4,-70.8,True,-281.8,-288.6,-275.3,True,10000,20261125
+gsm8k,"C (lam 0.3, b 0, cap 2048) step50",R-immediate,-74.374,-77.2,-71.6,True,-330.4,-349.6,-313.0,True,10000,20261125
+gsm8k,"C (lam 0.3, b 0, cap 2048) step50",1.5B alone,-73.588,-76.4,-70.8,True,-281.8,-288.6,-275.3,True,10000,20261125
+gsm8k,"C (lam 0.3, b 0, cap 2048) step100",same-rate random (r=0.0%),-86.197,-88.3,-84.0,True,-292.3,-299.2,-285.9,True,10000,20261125
+gsm8k,"C (lam 0.3, b 0, cap 2048) step100",R-immediate,-86.982,-89.1,-84.8,True,-340.9,-360.4,-323.2,True,10000,20261125
+gsm8k,"C (lam 0.3, b 0, cap 2048) step100",1.5B alone,-86.197,-88.3,-84.0,True,-292.3,-299.2,-285.9,True,10000,20261125
+gsm8k,"C (lam 0.3, b 0, cap 2048) step200",same-rate random (r=0.0%),-86.197,-88.3,-84.0,True,-292.3,-299.2,-285.9,True,10000,20261125
+gsm8k,"C (lam 0.3, b 0, cap 2048) step200",R-immediate,-86.982,-89.1,-84.8,True,-340.9,-360.4,-323.2,True,10000,20261125
+gsm8k,"C (lam 0.3, b 0, cap 2048) step200",1.5B alone,-86.197,-88.3,-84.0,True,-292.3,-299.2,-285.9,True,10000,20261125
+gsm8k,"D (lam 0.3, b 0.04, cap 2048) step25",same-rate random (r=0.0%),-1.511,-3.5,0.5,False,1.4,-2.5,5.1,False,10000,20261125
+gsm8k,"D (lam 0.3, b 0.04, cap 2048) step25",R-immediate,-2.297,-4.0,-0.6,True,-47.3,-65.9,-30.7,True,10000,20261125
+gsm8k,"D (lam 0.3, b 0.04, cap 2048) step25",1.5B alone,-1.511,-3.5,0.5,False,1.4,-2.5,5.1,False,10000,20261125
+gsm8k,"D (lam 0.3, b 0.04, cap 2048) step50",same-rate random (r=4.8%),0.243,-1.794,2.324,False,8.6,-12.0,30.4,False,10000,20261125
+gsm8k,"D (lam 0.3, b 0.04, cap 2048) step50",R-immediate,-0.096,-1.6,1.4,False,29.3,14.8,44.9,True,10000,20261125
+gsm8k,"D (lam 0.3, b 0.04, cap 2048) step50",1.5B alone,0.69,-1.4,2.8,False,78.0,57.1,100.2,True,10000,20261125
+gsm8k,"D (lam 0.3, b 0.04, cap 2048) step75",same-rate random (r=2.4%),0.363,-1.423,2.194,False,9.4,-6.2,26.4,False,10000,20261125
+gsm8k,"D (lam 0.3, b 0.04, cap 2048) step75",R-immediate,-0.199,-1.702,1.3,False,-4.5,-17.8,8.2,False,10000,20261125
+gsm8k,"D (lam 0.3, b 0.04, cap 2048) step75",1.5B alone,0.586,-1.2,2.4,False,44.1,28.4,61.2,True,10000,20261125
+gsm8k,"D (lam 0.3, b 0.04, cap 2048) step100",same-rate random (r=2.6%),0.538,-1.364,2.498,False,8.5,-7.4,25.5,False,10000,20261125
+gsm8k,"D (lam 0.3, b 0.04, cap 2048) step100",R-immediate,-0.006,-1.5,1.5,False,-2.6,-16.4,10.9,False,10000,20261125
+gsm8k,"D (lam 0.3, b 0.04, cap 2048) step100",1.5B alone,0.78,-1.1,2.8,False,46.0,30.1,63.2,True,10000,20261125
+math,"A (lr 2e-4, b 0.04, cap 512) step100",same-rate random (r=29.2%),1.976,-0.189,4.168,False,50.3,-44.5,146.8,False,10000,20261125
+math,"A (lr 2e-4, b 0.04, cap 512) step100",R-immediate,3.901,1.8,6.1,True,520.9,437.3,609.1,True,10000,20261125
+math,"A (lr 2e-4, b 0.04, cap 512) step100",1.5B alone,7.322,4.7,10.0,True,960.8,849.3,1074.2,True,10000,20261125
+math,"A (lr 2e-4, b 0.04, cap 512) step200",same-rate random (r=17.6%),0.797,-1.586,3.133,False,79.0,-9.1,170.4,False,10000,20261125
+math,"A (lr 2e-4, b 0.04, cap 512) step200",R-immediate,0.598,-1.4,2.502,False,187.9,127.1,252.6,True,10000,20261125
+math,"A (lr 2e-4, b 0.04, cap 512) step200",1.5B alone,4.019,1.4,6.6,True,627.8,531.1,727.7,True,10000,20261125
+math,"B (lr 2e-4, b 0, cap 512) step100",same-rate random (r=0.0%),-63.375,-66.3,-60.4,True,-607.6,-633.7,-582.1,True,10000,20261125
+math,"B (lr 2e-4, b 0, cap 512) step100",R-immediate,-66.795,-69.7,-63.8,True,-1047.5,-1140.8,-956.5,True,10000,20261125
+math,"B (lr 2e-4, b 0, cap 512) step100",1.5B alone,-63.375,-66.3,-60.4,True,-607.6,-633.7,-582.1,True,10000,20261125
+math,"B (lr 2e-4, b 0, cap 512) step200",same-rate random (r=0.0%),-63.375,-66.3,-60.4,True,-607.6,-633.7,-582.1,True,10000,20261125
+math,"B (lr 2e-4, b 0, cap 512) step200",R-immediate,-66.795,-69.7,-63.8,True,-1047.5,-1140.8,-956.5,True,10000,20261125
+math,"B (lr 2e-4, b 0, cap 512) step200",1.5B alone,-63.375,-66.3,-60.4,True,-607.6,-633.7,-582.1,True,10000,20261125
+math,"C (lam 0.3, b 0, cap 2048) step25",same-rate random (r=0.0%),-3.18,-5.9,-0.5,True,-42.7,-65.9,-19.2,True,10000,20261125
+math,"C (lam 0.3, b 0, cap 2048) step25",R-immediate,-6.601,-9.5,-3.8,True,-482.6,-568.8,-398.9,True,10000,20261125
+math,"C (lam 0.3, b 0, cap 2048) step25",1.5B alone,-3.18,-5.9,-0.5,True,-42.7,-65.9,-19.2,True,10000,20261125
+math,"C (lam 0.3, b 0, cap 2048) step50",same-rate random (r=0.0%),-46.364,-49.7,-43.0,True,-584.0,-609.8,-558.8,True,10000,20261125
+math,"C (lam 0.3, b 0, cap 2048) step50",R-immediate,-49.784,-53.1,-46.4,True,-1023.9,-1116.6,-933.2,True,10000,20261125
+math,"C (lam 0.3, b 0, cap 2048) step50",1.5B alone,-46.364,-49.7,-43.0,True,-584.0,-609.8,-558.8,True,10000,20261125
+math,"C (lam 0.3, b 0, cap 2048) step100",same-rate random (r=0.0%),-63.375,-66.3,-60.4,True,-607.6,-633.7,-582.1,True,10000,20261125
+math,"C (lam 0.3, b 0, cap 2048) step100",R-immediate,-66.795,-69.7,-63.8,True,-1047.5,-1140.8,-956.5,True,10000,20261125
+math,"C (lam 0.3, b 0, cap 2048) step100",1.5B alone,-63.375,-66.3,-60.4,True,-607.6,-633.7,-582.1,True,10000,20261125
+math,"C (lam 0.3, b 0, cap 2048) step200",same-rate random (r=0.0%),-63.375,-66.3,-60.4,True,-607.6,-633.7,-582.1,True,10000,20261125
+math,"C (lam 0.3, b 0, cap 2048) step200",R-immediate,-66.795,-69.7,-63.8,True,-1047.5,-1140.8,-956.5,True,10000,20261125
+math,"C (lam 0.3, b 0, cap 2048) step200",1.5B alone,-63.375,-66.3,-60.4,True,-607.6,-633.7,-582.1,True,10000,20261125
+math,"D (lam 0.3, b 0.04, cap 2048) step25",same-rate random (r=29.9%),1.95,-0.213,4.12,False,117.2,22.8,215.1,True,10000,20261125
+math,"D (lam 0.3, b 0.04, cap 2048) step25",R-immediate,4.003,1.8,6.3,True,609.6,516.8,707.9,True,10000,20261125
+math,"D (lam 0.3, b 0.04, cap 2048) step25",1.5B alone,7.424,4.8,10.1,True,1049.5,937.1,1168.6,True,10000,20261125
+math,"D (lam 0.3, b 0.04, cap 2048) step50",same-rate random (r=13.7%),0.618,-1.725,2.974,False,17.4,-60.1,95.8,False,10000,20261125
+math,"D (lam 0.3, b 0.04, cap 2048) step50",R-immediate,-0.295,-2.4,1.8,False,4.6,-58.3,68.6,False,10000,20261125
+math,"D (lam 0.3, b 0.04, cap 2048) step50",1.5B alone,3.126,0.6,5.7,True,444.6,364.0,528.3,True,10000,20261125
+math,"D (lam 0.3, b 0.04, cap 2048) step75",same-rate random (r=14.9%),1.593,-0.761,3.986,False,48.2,-33.5,132.3,False,10000,20261125
+math,"D (lam 0.3, b 0.04, cap 2048) step75",R-immediate,0.9,-1.1,2.9,False,72.9,16.3,131.3,True,10000,20261125
+math,"D (lam 0.3, b 0.04, cap 2048) step75",1.5B alone,4.32,1.8,6.9,True,512.8,426.5,603.4,True,10000,20261125
+math,"D (lam 0.3, b 0.04, cap 2048) step100",same-rate random (r=14.8%),-0.097,-2.468,2.284,False,47.0,-33.4,128.4,False,10000,20261125
+math,"D (lam 0.3, b 0.04, cap 2048) step100",R-immediate,-0.808,-2.7,1.1,False,68.5,13.4,124.3,True,10000,20261125
+math,"D (lam 0.3, b 0.04, cap 2048) step100",1.5B alone,2.612,0.0,5.2,False,508.4,422.9,596.4,True,10000,20261125

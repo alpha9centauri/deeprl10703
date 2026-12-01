@@ -1,0 +1,15 @@
+dataset,system,handoff_rate_pct,accuracy,mean_cost,pct_of_7B_alone,rescue_share_of_handoffs_pct,n
+gsm8k,1.5B alone,0.0,85.83,299.1,20.7,,3473
+gsm8k,7B alone,100.0,95.08,1446.1,100.0,,3473
+gsm8k,lam 0.1 final4-lam0.1-ckpt25,1.27,85.83,319.0,22.1,43.18,3473
+gsm8k,lam 0.3 final4-lam0.3-ckpt50,0.92,84.91,315.8,21.8,37.5,3473
+gsm8k,lam 1.0 final4-lam1.0-ckpt25,2.02,86.01,331.8,22.9,31.43,3473
+gsm8k,R-immediate,2.39,85.95,339.2,23.5,27.71,3473
+gsm8k,final3 runA ckpt100,14.22,88.4,503.5,34.8,23.68,3473
+math,1.5B alone,0.0,55.13,619.1,19.8,,4500
+math,7B alone,100.0,75.69,3133.8,100.0,,4500
+math,lam 0.1 final4-lam0.1-ckpt25,33.58,64.29,1771.6,56.5,28.72,4500
+math,lam 0.3 final4-lam0.3-ckpt50,6.93,56.67,879.5,28.1,27.24,4500
+math,lam 1.0 final4-lam1.0-ckpt25,31.62,63.29,1706.7,54.5,29.3,4500
+math,R-immediate,11.82,58.04,1040.7,33.2,27.44,4500
+math,final3 runA ckpt100,29.36,62.67,1576.9,50.3,30.51,4500

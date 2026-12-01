@@ -1,0 +1,82 @@
+15:39:12 dispatching final2-eval-lam0.1-100 on GPU 1
+launched 'final2-eval-lam0.1-100' in tmux handoff:final2-eval-lam0.1-100
+  wrapper log: /data_new/vchandr2/handoff-rl/audit/logs/final2-eval-lam0.1-100.log
+  child log:   /data_new/vchandr2/handoff-rl/audit/final2-eval-lam0.1-100.runlog
+  markers:     /data_new/vchandr2/handoff-rl/audit/{DONE,FAILED}
+15:43:42 final2-eval-lam0.1-100 -> WRAPPER_EXIT=0
+15:43:42 dispatching final2-eval-lam0.1-200 on GPU 1
+launched 'final2-eval-lam0.1-200' in tmux handoff:final2-eval-lam0.1-200
+  wrapper log: /data_new/vchandr2/handoff-rl/audit/logs/final2-eval-lam0.1-200.log
+  child log:   /data_new/vchandr2/handoff-rl/audit/final2-eval-lam0.1-200.runlog
+  markers:     /data_new/vchandr2/handoff-rl/audit/{DONE,FAILED}
+15:47:12 final2-eval-lam0.1-200 -> WRAPPER_EXIT=0
+15:47:12 dispatching final2-eval-lam0.1-300 on GPU 1
+launched 'final2-eval-lam0.1-300' in tmux handoff:final2-eval-lam0.1-300
+  wrapper log: /data_new/vchandr2/handoff-rl/audit/logs/final2-eval-lam0.1-300.log
+  child log:   /data_new/vchandr2/handoff-rl/audit/final2-eval-lam0.1-300.runlog
+  markers:     /data_new/vchandr2/handoff-rl/audit/{DONE,FAILED}
+15:50:12 final2-eval-lam0.1-300 -> WRAPPER_EXIT=0
+15:50:12 dispatching final2-eval-lam0.1-400 on GPU 1
+launched 'final2-eval-lam0.1-400' in tmux handoff:final2-eval-lam0.1-400
+  wrapper log: /data_new/vchandr2/handoff-rl/audit/logs/final2-eval-lam0.1-400.log
+  child log:   /data_new/vchandr2/handoff-rl/audit/final2-eval-lam0.1-400.runlog
+  markers:     /data_new/vchandr2/handoff-rl/audit/{DONE,FAILED}
+15:53:43 final2-eval-lam0.1-400 -> WRAPPER_EXIT=0
+15:53:43 dispatching final2-eval-lam0.3-100 on GPU 1
+launched 'final2-eval-lam0.3-100' in tmux handoff:final2-eval-lam0.3-100
+  wrapper log: /data_new/vchandr2/handoff-rl/audit/logs/final2-eval-lam0.3-100.log
+  child log:   /data_new/vchandr2/handoff-rl/audit/final2-eval-lam0.3-100.runlog
+  markers:     /data_new/vchandr2/handoff-rl/audit/{DONE,FAILED}
+15:57:13 final2-eval-lam0.3-100 -> WRAPPER_EXIT=0
+15:57:13 dispatching final2-eval-lam0.3-200 on GPU 1
+launched 'final2-eval-lam0.3-200' in tmux handoff:final2-eval-lam0.3-200
+  wrapper log: /data_new/vchandr2/handoff-rl/audit/logs/final2-eval-lam0.3-200.log
+  child log:   /data_new/vchandr2/handoff-rl/audit/final2-eval-lam0.3-200.runlog
+  markers:     /data_new/vchandr2/handoff-rl/audit/{DONE,FAILED}
+16:00:43 final2-eval-lam0.3-200 -> WRAPPER_EXIT=0
+16:00:43 dispatching final2-eval-lam0.3-300 on GPU 1
+launched 'final2-eval-lam0.3-300' in tmux handoff:final2-eval-lam0.3-300
+  wrapper log: /data_new/vchandr2/handoff-rl/audit/logs/final2-eval-lam0.3-300.log
+  child log:   /data_new/vchandr2/handoff-rl/audit/final2-eval-lam0.3-300.runlog
+  markers:     /data_new/vchandr2/handoff-rl/audit/{DONE,FAILED}
+16:03:43 final2-eval-lam0.3-300 -> WRAPPER_EXIT=0
+16:03:43 dispatching final2-eval-lam0.3-400 on GPU 1
+launched 'final2-eval-lam0.3-400' in tmux handoff:final2-eval-lam0.3-400
+  wrapper log: /data_new/vchandr2/handoff-rl/audit/logs/final2-eval-lam0.3-400.log
+  child log:   /data_new/vchandr2/handoff-rl/audit/final2-eval-lam0.3-400.runlog
+  markers:     /data_new/vchandr2/handoff-rl/audit/{DONE,FAILED}
+16:07:14 final2-eval-lam0.3-400 -> WRAPPER_EXIT=0
+16:07:14 dispatching final2-eval-lam1.0-100 on GPU 1
+launched 'final2-eval-lam1.0-100' in tmux handoff:final2-eval-lam1.0-100
+  wrapper log: /data_new/vchandr2/handoff-rl/audit/logs/final2-eval-lam1.0-100.log
+  child log:   /data_new/vchandr2/handoff-rl/audit/final2-eval-lam1.0-100.runlog
+  markers:     /data_new/vchandr2/handoff-rl/audit/{DONE,FAILED}
+16:10:14 final2-eval-lam1.0-100 -> WRAPPER_EXIT=0
+16:10:14 dispatching final2-eval-lam1.0-200 on GPU 1
+launched 'final2-eval-lam1.0-200' in tmux handoff:final2-eval-lam1.0-200
+  wrapper log: /data_new/vchandr2/handoff-rl/audit/logs/final2-eval-lam1.0-200.log
+  child log:   /data_new/vchandr2/handoff-rl/audit/final2-eval-lam1.0-200.runlog
+  markers:     /data_new/vchandr2/handoff-rl/audit/{DONE,FAILED}
+16:13:14 final2-eval-lam1.0-200 -> WRAPPER_EXIT=0
+16:13:14 dispatching final2-eval-lam1.0-300 on GPU 1
+launched 'final2-eval-lam1.0-300' in tmux handoff:final2-eval-lam1.0-300
+  wrapper log: /data_new/vchandr2/handoff-rl/audit/logs/final2-eval-lam1.0-300.log
+  child log:   /data_new/vchandr2/handoff-rl/audit/final2-eval-lam1.0-300.runlog
+  markers:     /data_new/vchandr2/handoff-rl/audit/{DONE,FAILED}
+16:16:14 final2-eval-lam1.0-300 -> WRAPPER_EXIT=0
+giving up waiting for /data_new/vchandr2/handoff-rl/runs/main1/final2-lam1.0/merged-ckpt-400
+16:36:15 dispatching final2-mix-rimmediate on GPU 1
+launched 'final2-mix-rimmediate' in tmux handoff:final2-mix-rimmediate
+  wrapper log: /data_new/vchandr2/handoff-rl/audit/logs/final2-mix-rimmediate.log
+  child log:   /data_new/vchandr2/handoff-rl/audit/final2-mix-rimmediate.runlog
+  markers:     /data_new/vchandr2/handoff-rl/audit/{DONE,FAILED}
+16:39:16 final2-mix-rimmediate -> WRAPPER_EXIT=0
+lam0.1-ckpt400 claimed elsewhere
+16:39:16 dispatching final2-mix-lam0.3-ckpt400 on GPU 1
+launched 'final2-mix-lam0.3-ckpt400' in tmux handoff:final2-mix-lam0.3-ckpt400
+  wrapper log: /data_new/vchandr2/handoff-rl/audit/logs/final2-mix-lam0.3-ckpt400.log
+  child log:   /data_new/vchandr2/handoff-rl/audit/final2-mix-lam0.3-ckpt400.runlog
+  markers:     /data_new/vchandr2/handoff-rl/audit/{DONE,FAILED}
+16:41:36 final2-mix-lam0.3-ckpt400 -> WRAPPER_EXIT=0
+lam1.0-ckpt300 claimed elsewhere
+16:41:36 evaluation queue done

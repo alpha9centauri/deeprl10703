@@ -1,0 +1,32 @@
+# model weights and dataset cache: large, re-downloadable, never committed
+hf_cache/
+
+# raw and scored generations: large, regenerable from the scripts
+results/
+
+# wrapper markers and per-run logs
+audit/DONE
+audit/FAILED
+audit/SUMMARY.txt
+audit/logs/
+audit/*.runlog
+
+__pycache__/
+*.pyc
+wandb/
+results/features/
+runs/*/adapter*/
+runs/*/checkpoint-*/
+
+# merged full-weight checkpoints and large run artifacts (regenerable from adapters)
+runs/*/*/merged/
+runs/main1/e1a_small_*.jsonl
+runs/main1/e1_warmup_*.jsonl
+runs/main1/eval_*.jsonl
+runs/main1/devref_*.jsonl
+runs/main1/e0_ref_*.jsonl
+runs/*/*/merged-*/
+runs/**/adapter/
+runs/**/ckpt-*/
+runs/**/trainer/
+runs/*/final1-*/merged/

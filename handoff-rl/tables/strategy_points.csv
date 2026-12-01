@@ -1,0 +1,13 @@
+dataset,strategy,accuracy,mean_cost
+gsm8k,small alone,74.91,311.4
+gsm8k,handoff 25%,89.54,1309.3
+gsm8k,handoff 50%,85.67,1042.9
+gsm8k,handoff 75%,81.58,748.8
+gsm8k,big alone,91.74,1460.8
+gsm8k,best-case ceiling,95.83,544.9
+math500,small alone,54.8,610.8
+math500,handoff 25%,74.2,2686.1
+math500,handoff 50%,70.8,2190.5
+math500,handoff 75%,65.0,1760.9
+math500,big alone,76.4,3119.6
+math500,best-case ceiling,83.8,1758.5
