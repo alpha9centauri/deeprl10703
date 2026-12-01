@@ -68,18 +68,24 @@ def price(freeze, banks, rates, counts, blocks, audit, shard):
             stages.extend([("medium-prefix", 1.), ("medium-stay", stay + p * switch),
                            ("large-switch", switch + p * stay)])
         seconds = {w: cold[w] + max(overhead) for w in cold}
+        prefix_seconds = 0.
         for tag, p in stages:
             # Price each nonempty action batch as a full observed batch.
             q, remainder = divmod(n, shard)
             batches = q * (1 - (1 - p)**shard) + (1 - (1 - p)**remainder)
             seconds[tag.split("-")[0]] += batches * p90[tag]
+            if tag == "medium-prefix" and batches > 0:
+                prefix_seconds = cold["medium"] + max(overhead) + batches * p90[tag]
         if audit_n:
             timed = ["large-direct", "medium-direct", "large-direct"] if family == "A" else [
                 "medium-prefix", "medium-stay", "large-switch", "large-direct"]
             for tag in timed:
                 seconds[tag.split("-")[0]] += p90[tag]
-        # The single attached app runs at most one worker of each type.
-        minutes = math.ceil(1.2 * sum(seconds.values()) / 60 + 2)
+                if tag == "medium-prefix":
+                    prefix_seconds += p90[tag]
+        # The large worker starts after all checkpoint decisions. Both workers then serve concurrently.
+        wall_seconds = max(seconds["medium"], prefix_seconds + seconds["large"])
+        minutes = math.ceil(1.2 * wall_seconds / 60 + 2)
         gross = 1.2 * sum((seconds[w] + 120) * per_hour[w] / 3600 for w in seconds)
         reservation = (minutes + 2) * CONSERVATIVE_HOURLY_USD / 60
         settled_forecast = min(reservation, float(buffered_cost(Decimal(str(gross)))))
@@ -92,7 +98,7 @@ def price(freeze, banks, rates, counts, blocks, audit, shard):
             "calibration_app_ids": [load(p / "manifest.json")["app_id"] for p in banks],
             "batch_p90_seconds": p90, "max_worker_cold_seconds": cold, "max_other_seconds_per_app": max(overhead),
             "hourly_worker_rates_at_cpu_memory_caps": per_hour,
-            "method": "Full-batch p90 for each nonempty action. Original dev routing fractions. Maximum observed cold start and app overhead per worker. 20% margin plus shutdown time.",
+            "method": "Full-batch p90 for each nonempty action using dev routing fractions. Maximum observed cold start and app overhead per worker. Wall time includes all prefixes followed by concurrent GPU queues. The price includes both queues, a 20% margin and shutdown time.",
             "designs": designs}
 
 

@@ -58,6 +58,8 @@ Run `price_design.py FREEZE --banks BANK ... --rates RATES_JSON --counts N ... -
 
 Each confirmation block repeats the frozen policy and direct 7B on the first 32 audit IDs, or all audit IDs if fewer. The report compares the fresh policy outputs with replay and records matched generation time. Model startup times appear separately.
 
+Each launch records all routing decisions before it starts the two GPU queues. The A10 and L40S then run concurrently, with one active batch per worker. The spend reservation covers both GPUs and their CPU and memory limits for the full launch duration.
+
 Run `figures.py FREEZE` to draw the development results. Run it again after confirmation to draw the per-block results and pooled intervals.
 
 Run `audit_bank.py BANK --output PATH` after scoring. Add `--repeat BANK` to compare the same questions across two launch blocks. The audit checks token limits and ID coverage and reports generation time, model loads, and scoring notes.

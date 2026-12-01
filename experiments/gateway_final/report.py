@@ -124,8 +124,8 @@ def read_block(root, block, design, reg, data, models):
 
 def estimate(v):
     # Axis order: policy/reference, then correctness and weighted cost.
-    pg,ref,_ = v
-    return np.array([pg[0]-ref[0],pg[1]-.8*ref[1],pg[1]/ref[1],pg[0],pg[1],ref[0],ref[1]])
+    pg,ref,direct3 = v
+    return np.array([pg[0]-ref[0],pg[1]-.8*ref[1],pg[1]/ref[1],*pg,*ref,*direct3])
 
 
 def matched_difference(values):
@@ -176,7 +176,8 @@ def report(root,repeats=2000):
     means = list(draws(matrix, id_draws))
     boot=np.stack([estimate(v) for v in means])
     bounds=np.quantile(boot,[.025,.975],axis=0)
-    names=["accuracy_gap","cost_minus_80pct_7b","cost_ratio","gateway_accuracy","gateway_cost","7b_accuracy","7b_cost"]
+    names=["accuracy_gap","cost_minus_80pct_7b","cost_ratio","gateway_accuracy","gateway_cost","7b_accuracy","7b_cost",
+           "3b_accuracy","3b_cost"]
     result={"n":len(ids),"blocks":len(blocks),"registry_sha256":sha(root/"freeze.json"),
             "design_sha256":sha(root/"test-design.json"),"scorer_sha256":sha(ROOT/"scripts/score.py"),
             "bootstrap":{"seed":SEED,"repeats":repeats,"method":"crossed launch and stratified question"},

@@ -1,5 +1,7 @@
 """Lock a held-out design, then execute the frozen policy on shared test questions."""
 import argparse
+import asyncio
+from contextlib import AsyncExitStack
 from pathlib import Path
 import random
 import subprocess
@@ -48,6 +50,8 @@ def lock(args):
     design = {**sampled,"freeze_sha256":sha(args.freeze/"freeze.json"),"blocks":args.blocks,
               "audit_ids":sampled["ids"][:args.audit],"dev_discordance":dev_d,
               "replay_ids":sampled["ids"][:min(args.audit, 32)],
+              "blind_7b_probabilities":[0, 1],
+              "random_switch_probabilities_on_eligible":[0, 1] if "B" in reg["models_sha256"] else [],
               "unique_n_80pct_power_at_true_gap":power,"power_scope":"question variation only",
               "rationale":args.rationale,"locked_utc":now(),"git":subprocess.check_output(
                   ["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
@@ -56,6 +60,10 @@ def lock(args):
 
 
 def run(args):
+    asyncio.run(run_block(args))
+
+
+async def run_block(args):
     import modal
     design = load(args.freeze/"test-design.json")
     reg = load(args.freeze/"freeze.json")
@@ -95,14 +103,17 @@ def run(args):
             return
     else:
         save(mp,{"settings":info,"status":"planned"})
-    with reserve(args.minutes,True,name) as usage, modal.enable_output(), app.run(name=name):
+    async with AsyncExitStack() as stack:
+        usage = stack.enter_context(reserve(args.minutes, True, name))
+        stack.enter_context(modal.enable_output())
+        await stack.enter_async_context(app.run.aio(name=name))
         usage["app_id"]=app.app_id
         save(mp, {"settings": info, "status": "collecting", "app_id": app.app_id, "started_utc": now()})
-        app.set_tags({"project":"gateway-final","split":"test","block":str(args.block)})
-        workers={w:Worker.with_options(gpu=MODAL_GPUS[w],cpu=(2,4),memory=(8192,32768))(
+        await app.set_tags.aio({"project":"gateway-final","split":"test","block":str(args.block)})
+        workers={w:Worker.with_options(gpu=MODAL_GPUS[w],cpu=(2,4),memory=(8192,32768),scaledown_window=30)(
             worker=w,revision=rev,block=name) for w,rev in REVISIONS.items()}
 
-        def call(idx,w,arm,rows,tag):
+        async def call(idx,w,arm,rows,tag):
             path=base/f"{tag}-{idx:03d}.json.gz"
             request=digest([info,w,arm,rows])
             if path.is_file():
@@ -110,7 +121,7 @@ def run(args):
                 if result["request_sha256"]!=request:
                     raise ValueError("Confirmation replay mismatch")
             else:
-                result=workers[w].generate.remote(rows,arm) if rows else {"answers":[],"arm":arm,"elapsed_s":0}
+                result=await workers[w].generate.remote.aio(rows,arm) if rows else {"answers":[],"arm":arm,"elapsed_s":0}
                 if [r["id"] for r in result["answers"]]!=[r["id"] for r in rows]:
                     raise ValueError("Worker returned different IDs")
                 result.update(request_sha256=request,recorded_utc=now())
@@ -124,7 +135,7 @@ def run(args):
             # For A the action is committed before any worker output is generated.
             choices={r["id"]:{"A":bool(x)} for r,x in zip(rows,a_choice)}
             want_prefix=[r for r in rows if "B" in models and (primary["family"]=="B" or r["id"] in audit)]
-            prefixes=call(idx,"medium","prefix",want_prefix,"prefix") if want_prefix else {}
+            prefixes=await call(idx,"medium","prefix",want_prefix,"prefix") if want_prefix else {}
             states = checkpoint_states(want_prefix, prefixes)
             if states:
                 for f in ("B","masked"):
@@ -138,31 +149,34 @@ def run(args):
         timed_states = timed_rows
         if timed_rows:
             if primary["family"] == "B":
-                timed_states = checkpoint_states(timed_rows, call(0, "medium", "prefix", timed_rows, "timed-prefix"))
+                timed_states = checkpoint_states(timed_rows, await call(0, "medium", "prefix", timed_rows, "timed-prefix"))
             actions = decide(models[primary["family"]], timed_states, primary["rule"])
             timed_choices = {row["id"]: bool(action) for row, action in zip(timed_rows, actions, strict=True)}
             save(base / "timed-decisions-000.json.gz", timed_choices)
 
-        # Finish each worker's batches before releasing its GPU.
-        for w,arm,choose7 in (("medium","stay",False),("large","switch",True)):
+        async def serve_worker(w, arm, choose7):
             for idx,(rows,choices,states) in enumerate(batches):
                 if primary["family"]=="A":
                     selected = [r for r in rows if choices[r["id"]]["A"] == choose7]
-                    call(idx,w,"direct",selected,f"primary-{w}")
-                call(idx,w,"direct",rows,f"reference-{w}")
+                    await call(idx,w,"direct",selected,f"primary-{w}")
+                await call(idx,w,"direct",rows,f"reference-{w}")
                 if states:
                     selected=[continuation_request(r)
                               for r in states if r["eligible"] and (r["id"] in audit or choices[r["id"]]["B"]==choose7)]
-                    call(idx,w,arm,selected,arm)
+                    await call(idx,w,arm,selected,arm)
                 print(f"{name} completed {w} shard {idx}",flush=True)
             if timed_rows:
                 selected = [r for r in timed_states if timed_choices[r["id"]] == choose7]
                 if primary["family"] == "A":
-                    call(0, w, "direct", selected, f"timed-{w}")
+                    await call(0, w, "direct", selected, f"timed-{w}")
                 else:
-                    call(0, w, arm, [continuation_request(r) for r in selected if r["eligible"]], f"timed-{arm}")
+                    await call(0, w, arm, [continuation_request(r) for r in selected if r["eligible"]], f"timed-{arm}")
                 if w == "large":
-                    call(0, w, "direct", timed_rows, "timed-direct7")
+                    await call(0, w, "direct", timed_rows, "timed-direct7")
+        # Each worker serves one batch at a time. All checkpoint actions have already been recorded.
+        async with asyncio.TaskGroup() as group:
+            group.create_task(serve_worker("medium", "stay", False))
+            group.create_task(serve_worker("large", "switch", True))
         save(mp,{"settings":info,"status":"complete","completed_utc":now(),"app_id":app.app_id,
                  "outputs_sha256":{p.name:sha(p) for p in sorted(base.glob("*.json.gz"))}})
 
