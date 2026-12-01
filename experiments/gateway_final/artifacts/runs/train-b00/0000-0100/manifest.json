@@ -1,8 +1,30 @@
 {
-  "app_id": "ap-Rk4pkthxQUdvZ1uxjWM08T",
+  "app_id": "ap-nZaTHNDZdUqkXEtuFSPjoq",
+  "completed_utc": "2026-12-01T00:02:48.256059+00:00",
   "created_utc": "2026-11-29T03:52:33.182648+00:00",
-  "error": "Please add a payment method to use A10G GPU functions.",
-  "git": "bb51cd566b62e294bd9b744b0a47ecc685656e50",
+  "git": "35fb06b897e29197a82a82b9b73981a3a4d74f24",
+  "outputs_sha256": {
+    "large-direct-000.json.gz": "81d29968f393ea1efebd6afb82887f4fc107b1ff0fdc058631bc4142d6bd7925",
+    "large-direct-001.json.gz": "a5c9f23d626125e19ba93f79b5ba3448710e4a630ff077646c94fefa4996723d",
+    "large-restart-000.json.gz": "49dc28587b15653100c6d413159aabbeade5408a09edaba16717299bd927aafd",
+    "large-restart-001.json.gz": "ff4c33527ea96320201329ba3fa3b27830d1b87e595fee31c7242736fce20193",
+    "large-switch-000.json.gz": "243fcbd8f9b289fa2eab07e64ab1c095df9a821144770eaaaf1e601c30516478",
+    "large-switch-001.json.gz": "1be936a9cd9e2f488b10f57fbc0ace0efae33d635daa395532107ed9db2ff215",
+    "medium-direct-000.json.gz": "6fdaea71e59f7c353ba114a83f5ac6ad891a3f166309b750369d0e9b87ec8c88",
+    "medium-direct-001.json.gz": "1fff8c530100a9f2f6da6b3ba0f3e37a55c1bf3de33946d313fdd618f1220fc4",
+    "medium-prefix-000.json.gz": "6bbd718787eb8b77705e2954293f920e038c2b4bb1c2de8d18381b64902e8600",
+    "medium-prefix-001.json.gz": "90cea09a7b301b5f2ff466882fd0230e662f259b74a9933c144fce554cb59b9e",
+    "medium-stay-000.json.gz": "1b298e4793251096757425439363b06b07a28e8b9fc5238f439e49d798d689f6",
+    "medium-stay-001.json.gz": "ed78d4f44b7dcbf7dc1eb51ad9fbcbd28e2d22b30b6b9111df7ab5f924e3d29e"
+  },
+  "previous_attempt": {
+    "app_id": "ap-Rk4pkthxQUdvZ1uxjWM08T",
+    "created_utc": "2026-11-29T03:52:33.182648+00:00",
+    "error": "Please add a payment method to use A10G GPU functions.",
+    "git": "bb51cd566b62e294bd9b744b0a47ecc685656e50",
+    "manifest_sha256": "5575c3ea61bde302c63e42654bd94a626034713b09cf585679c149d7df0d216d",
+    "status": "blocked_before_gpu"
+  },
   "settings": {
     "block": 0,
     "checkpoint": 256,
@@ -131,5 +153,5 @@
       "medium": 2
     }
   },
-  "status": "blocked_before_gpu"
+  "status": "complete"
 }
