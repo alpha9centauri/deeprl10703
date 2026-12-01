@@ -1,0 +1,17 @@
+{
+  "acc_small_test": 55,
+  "acc_large_test": 76,
+  "c_big": 3000,
+  "h1_all_seeds_monotone": true,
+  "h1_min_seed_spearman": -1.0,
+  "a1_handoff_rate_test_lam0.3": 0.20,
+  "a1_excess_over_random_test_lam0.3": 1.5,
+  "a2_minus_a1_reward_x100_test_lam0.3": -0.3,
+  "a3_budget_error_test_max_rel": 0.10,
+  "h2_best_stop_minus_best_start_reward_x100_test_lam0.3": 1.5,
+  "h2_interval_excludes_zero": true,
+  "stop_share_handoffs_after_t0": 0.25,
+  "stop_median_t_of_late_handoffs": 256,
+  "h3_learned_minus_threshold_reward_x100_test_lam0.3": 0.5,
+  "h3_interval_excludes_zero": false
+}

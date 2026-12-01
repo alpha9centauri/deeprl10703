@@ -1,0 +1,5 @@
+# the contained environment, rebuilt from requirements.txt
+.venv/
+# generations and feature arrays pulled from the Modal volume: large and regenerable
+data/
+__pycache__/
