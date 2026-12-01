@@ -2,6 +2,8 @@
 
 The three-page protocol in [plan.pdf](plan.pdf) defines the two candidates, the cost rule, the development screen, and the held-out claims. The spend ceiling for this execution is $50. Use at most $20 in conservative compute reservations before test. Reserve at least $25 for final evaluation and retain $5 for overhead and delayed billing.
 
+The [experiment results](RESULTS.md) include the frozen policy, the development figure, and the held-out design.
+
 ## Reproduce the setup
 
 Run commands from the repository root with Python 3.11.
