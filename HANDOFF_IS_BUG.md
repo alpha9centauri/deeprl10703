@@ -125,23 +125,47 @@ lands at 0% handoff, the RL section's two main claims are both weakened. The hea
 not replicate, and the mechanism offered for λ-insensitivity rests on a gradient that is not
 the one that ran.
 
-## 5. The fix
+## 5. The fix, done
 
-Smallest change, in both scripts:
+Branch `fix-rollout-logprobs`, commit `0a802be`, one commit on top of Varun's `51899fa`.
+Not pushed. Both scripts get the same three changes:
 
-```python
-sp = SamplingParams(..., logprobs=0, include_stop_str_in_output=True)
-```
+1. `SamplingParams(..., logprobs=0)`, so vLLM returns each sampled token's own logprob.
+   TRL builds the colocated engine with `logprobs_mode="processed_logprobs"`
+   (`vllm_generation.py:361`), so these arrive temperature-scaled, on the same footing as
+   the trainer's own logprobs.
+2. The re-appended marker tokens get `NaN` instead of 0.0. TRL treats NaN as "not scored"
+   and gives the token a ratio of exactly 1 (`grpo_trainer.py:2525` to `2534`, `2727`).
+   This keeps every completion's token sequence identical to the earlier runs, so a rerun
+   changes the gradient and nothing else. Switching to `include_stop_str_in_output=True`
+   would also work, but it changes the token sequences and muddies the comparison.
+3. Forced handoffs keep a logprob only while the retokenized cut text agrees with what vLLM
+   sampled. The old slice could give a token merged at the cut the logprob of a different
+   token. That was harmless while every value was a fabricated 0.0, and it would not have
+   been once real values flowed.
 
-so vLLM returns the real logprob of every generated token including the marker, and stop
-re-appending `marker_ids` with fabricated logprobs. If keeping the current text handling is
-simpler, the documented escape hatch is to pass `float("nan")` for any token whose sampling
-logprob is unknown. TRL zeroes those differences, so the ratio is exactly 1
-(`grpo_trainer.py:2726` to `2728`).
+The silent `[0.0] * len(ids)` fallback is gone, so if logprobs ever go missing again the
+rollout fails loudly instead of training on a fabricated gradient.
 
-Alternatively `vllm_importance_sampling_correction=False`. In colocate mode the vLLM weights
-are synced from the trainer every step, so the correction guards only against small
-numerical differences.
+**Tested.** `handoff-rl/tests/test_rollout_logprobs.py` runs the real `rollout()` from both
+scripts against a fake vLLM that, like the real one, returns logprobs only when asked, and
+applies TRL's ratio. Before and after, on the same fake:
+
+| completion | before | after |
+|---|---|---|
+| 600-token self-answer | 8.2e-40 | 1 |
+| 12-token self-answer | 0.301 | 1 |
+| at-start handoff | 0.126 | 1 |
+| mid-solution handoff | 0.021 | 1 |
+
+The test passes on the fix and fails on `51899fa` with `0.0 != -0.15`, the fabricated value
+in place of vLLM's real one.
+
+**One thing it cannot settle offline.** On some vLLM builds a stop string's tokens stay in
+`token_ids` even when they are excluded from the text, in which case appending `marker_ids`
+writes the marker twice. The fix does not change that behaviour either way, so reruns stay
+comparable, but the example rollout now records `vllm_ids_end_with_marker`. Check it on the
+first real run.
 
 ## 6. What I would run, given five days
 
