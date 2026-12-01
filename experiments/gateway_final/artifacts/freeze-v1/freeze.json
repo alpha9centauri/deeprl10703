@@ -1,0 +1,92 @@
+{
+  "accuracy_gap_95pct_dev_descriptive": [
+    -0.03166666666666667,
+    0.0
+  ],
+  "code_sha256": "4d7a05d84e71b0efee9cb55d1a81e8b6ecdbccefba6544ae79eb5f9436dbe8b2",
+  "cost_ratio": 0.706664237407509,
+  "dev": {
+    "runs/dev-b00/0000-0100": "c50a8e7275bc36883bf7d353b73fca04f5fdf3158b87ab664c096b0c1388d0ef",
+    "runs/dev-b00/0100-0300": "867df968cfa65e80b9fea14712d4c4368219255a0a936f450f02e3d71c56ffbe",
+    "runs/dev-b00/0300-0600": "e0defdd0a95016f246312fb0e921241d2837ae8a6491fa256099b24c28db4c38"
+  },
+  "dev_brackets": {
+    "A": [
+      {
+        "accuracy": 0.785,
+        "family": "A",
+        "fraction_selected": 0.55,
+        "mean_cost": 2250.076666666667,
+        "rule": 0.1
+      },
+      {
+        "accuracy": 0.7916666666666666,
+        "family": "A",
+        "fraction_selected": 0.5783333333333334,
+        "mean_cost": 2310.635,
+        "rule": 0.07943282347242814
+      }
+    ],
+    "masked": [
+      {
+        "accuracy": 0.7733333333333333,
+        "family": "masked",
+        "fraction_selected": 0.9283333333333333,
+        "mean_cost": 2276.576666666667,
+        "rule": "second"
+      },
+      {
+        "accuracy": 0.7733333333333333,
+        "family": "masked",
+        "fraction_selected": 0.9283333333333333,
+        "mean_cost": 2276.576666666667,
+        "rule": "second"
+      }
+    ]
+  },
+  "diagnostic_if_unqualified": false,
+  "family_finalists": {
+    "A": {
+      "accuracy": 0.7833333333333333,
+      "family": "A",
+      "fraction_selected": 0.505,
+      "mean_cost": 2165.5666666666666,
+      "rule": 0.12589254117941676
+    },
+    "B": {
+      "accuracy": 0.7733333333333333,
+      "family": "B",
+      "fraction_selected": 0.9283333333333333,
+      "mean_cost": 2276.576666666667,
+      "rule": "second"
+    },
+    "masked": {
+      "accuracy": 0.7733333333333333,
+      "family": "masked",
+      "fraction_selected": 0.9283333333333333,
+      "mean_cost": 2276.576666666667,
+      "rule": "second"
+    }
+  },
+  "models_sha256": {
+    "A": "2b140e4cc0562f8d364c5d5110ab14ddc4e44605f7c2f562edfb641810873f7f",
+    "B": "9c270c6a0f8f09eaeed877966d91a70be48494962dcfd0a94635d38ee5d24234",
+    "masked": "678363c21654e63fe351390b7b23719b4524f1b2dab5e9ced5219cf7f1b77381"
+  },
+  "n_dev": 600,
+  "n_train": 1000,
+  "paired_accuracy_gap": -0.016666666666666666,
+  "paired_discordance": 0.04666666666666667,
+  "primary": {
+    "accuracy": 0.7833333333333333,
+    "family": "A",
+    "fraction_selected": 0.505,
+    "mean_cost": 2165.5666666666666,
+    "rule": 0.12589254117941676
+  },
+  "qualified_on_dev": true,
+  "train": {
+    "runs/train-b00/0000-0100": "21c0224ec0e3a5f1b8e446dcd3a8e3e44314242161f44beef780f04b974a12f6",
+    "runs/train-b00/0100-1000": "a39dc1548b8033947a327bbc5eea8252f172478e0b40cead756d6972ec16bb03"
+  }
+}

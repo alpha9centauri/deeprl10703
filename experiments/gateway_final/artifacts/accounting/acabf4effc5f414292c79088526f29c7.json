@@ -1,11 +1,20 @@
 {
   "app_id": "ap-Ka8RUFSWP5TQoBIDetKhvY",
-  "bound_usd": 1.1215083036444449,
+  "bound_usd": 0.41,
+  "closed_compute_bound_usd": 1.1215083036444449,
   "elapsed_s": 687.4859786240004,
   "ended_utc": "2026-12-01T00:14:40.865113+00:00",
   "hourly_bound_usd": 5.0,
   "minutes": 25,
   "name": "gw-train-1-0-100",
+  "reconciliation": {
+    "evidence_sha256": {
+      "after-pilot-settlement.json": "61f2a375859512e88479e57649f6a72f954fd9175bb60c1957dfaff5431e7653",
+      "pre-design.json": "50a8d2b59dabcf97ed0a8d97af4356ab2507e805fd4b66ecb4216bf993adaea5"
+    },
+    "observed_at_utc": "2026-12-01T01:59:11.910925+00:00",
+    "observed_resource_usd": "0.34150248"
+  },
   "started_utc": "2026-12-01T00:03:13.379066+00:00",
   "status": "closed",
   "test": false

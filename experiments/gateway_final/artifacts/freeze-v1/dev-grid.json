@@ -1,0 +1,527 @@
+[
+  {
+    "accuracy": 0.7333333333333333,
+    "family": "A",
+    "fraction_selected": 0.0,
+    "mean_cost": 1231.6933333333334,
+    "rule": "first"
+  },
+  {
+    "accuracy": 0.8,
+    "family": "A",
+    "fraction_selected": 0.6966666666666667,
+    "mean_cost": 2558.2633333333333,
+    "rule": 0.0
+  },
+  {
+    "accuracy": 0.8,
+    "family": "A",
+    "fraction_selected": 0.685,
+    "mean_cost": 2539.765,
+    "rule": 0.01
+  },
+  {
+    "accuracy": 0.8,
+    "family": "A",
+    "fraction_selected": 0.6816666666666666,
+    "mean_cost": 2535.1183333333333,
+    "rule": 0.012589254117941675
+  },
+  {
+    "accuracy": 0.7966666666666666,
+    "family": "A",
+    "fraction_selected": 0.675,
+    "mean_cost": 2526.1716666666666,
+    "rule": 0.015848931924611134
+  },
+  {
+    "accuracy": 0.7966666666666666,
+    "family": "A",
+    "fraction_selected": 0.675,
+    "mean_cost": 2526.1716666666666,
+    "rule": 0.0199526231496888
+  },
+  {
+    "accuracy": 0.795,
+    "family": "A",
+    "fraction_selected": 0.6683333333333333,
+    "mean_cost": 2513.056666666667,
+    "rule": 0.025118864315095794
+  },
+  {
+    "accuracy": 0.795,
+    "family": "A",
+    "fraction_selected": 0.6616666666666666,
+    "mean_cost": 2501.71,
+    "rule": 0.03162277660168379
+  },
+  {
+    "accuracy": 0.7916666666666666,
+    "family": "A",
+    "fraction_selected": 0.6466666666666666,
+    "mean_cost": 2468.17,
+    "rule": 0.039810717055349734
+  },
+  {
+    "accuracy": 0.79,
+    "family": "A",
+    "fraction_selected": 0.6333333333333333,
+    "mean_cost": 2445.766666666667,
+    "rule": 0.05011872336272725
+  },
+  {
+    "accuracy": 0.79,
+    "family": "A",
+    "fraction_selected": 0.615,
+    "mean_cost": 2405.9866666666667,
+    "rule": 0.06309573444801933
+  },
+  {
+    "accuracy": 0.7916666666666666,
+    "family": "A",
+    "fraction_selected": 0.5783333333333334,
+    "mean_cost": 2310.635,
+    "rule": 0.07943282347242814
+  },
+  {
+    "accuracy": 0.785,
+    "family": "A",
+    "fraction_selected": 0.55,
+    "mean_cost": 2250.076666666667,
+    "rule": 0.1
+  },
+  {
+    "accuracy": 0.7833333333333333,
+    "family": "A",
+    "fraction_selected": 0.505,
+    "mean_cost": 2165.5666666666666,
+    "rule": 0.12589254117941676
+  },
+  {
+    "accuracy": 0.7783333333333333,
+    "family": "A",
+    "fraction_selected": 0.43333333333333335,
+    "mean_cost": 2008.4133333333334,
+    "rule": 0.15848931924611143
+  },
+  {
+    "accuracy": 0.7683333333333333,
+    "family": "A",
+    "fraction_selected": 0.355,
+    "mean_cost": 1860.8516666666667,
+    "rule": 0.19952623149688797
+  },
+  {
+    "accuracy": 0.76,
+    "family": "A",
+    "fraction_selected": 0.2833333333333333,
+    "mean_cost": 1708.745,
+    "rule": 0.25118864315095807
+  },
+  {
+    "accuracy": 0.755,
+    "family": "A",
+    "fraction_selected": 0.23666666666666666,
+    "mean_cost": 1622.6516666666666,
+    "rule": 0.3
+  },
+  {
+    "accuracy": 0.7533333333333333,
+    "family": "A",
+    "fraction_selected": 0.22,
+    "mean_cost": 1587.665,
+    "rule": 0.31622776601683794
+  },
+  {
+    "accuracy": 0.74,
+    "family": "A",
+    "fraction_selected": 0.15,
+    "mean_cost": 1493.3133333333333,
+    "rule": 0.3981071705534973
+  },
+  {
+    "accuracy": 0.7366666666666667,
+    "family": "A",
+    "fraction_selected": 0.1,
+    "mean_cost": 1389.1916666666666,
+    "rule": 0.5011872336272725
+  },
+  {
+    "accuracy": 0.735,
+    "family": "A",
+    "fraction_selected": 0.056666666666666664,
+    "mean_cost": 1327.1283333333333,
+    "rule": 0.6309573444801934
+  },
+  {
+    "accuracy": 0.73,
+    "family": "A",
+    "fraction_selected": 0.02666666666666667,
+    "mean_cost": 1265.5666666666666,
+    "rule": 0.7943282347242817
+  },
+  {
+    "accuracy": 0.7316666666666667,
+    "family": "A",
+    "fraction_selected": 0.011666666666666667,
+    "mean_cost": 1248.4683333333332,
+    "rule": 1.0
+  },
+  {
+    "accuracy": 0.8,
+    "family": "A",
+    "fraction_selected": 1.0,
+    "mean_cost": 3064.491666666667,
+    "rule": "second"
+  },
+  {
+    "accuracy": 0.7316666666666667,
+    "family": "B",
+    "fraction_selected": 0.0,
+    "mean_cost": 1216.3866666666668,
+    "rule": "first"
+  },
+  {
+    "accuracy": 0.7566666666666667,
+    "family": "B",
+    "fraction_selected": 0.605,
+    "mean_cost": 1956.495,
+    "rule": 0.0
+  },
+  {
+    "accuracy": 0.7566666666666667,
+    "family": "B",
+    "fraction_selected": 0.59,
+    "mean_cost": 1937.0716666666667,
+    "rule": 0.01
+  },
+  {
+    "accuracy": 0.7566666666666667,
+    "family": "B",
+    "fraction_selected": 0.585,
+    "mean_cost": 1930.8066666666666,
+    "rule": 0.012589254117941675
+  },
+  {
+    "accuracy": 0.7566666666666667,
+    "family": "B",
+    "fraction_selected": 0.5766666666666667,
+    "mean_cost": 1915.9666666666667,
+    "rule": 0.015848931924611134
+  },
+  {
+    "accuracy": 0.7566666666666667,
+    "family": "B",
+    "fraction_selected": 0.5733333333333334,
+    "mean_cost": 1913.7416666666666,
+    "rule": 0.0199526231496888
+  },
+  {
+    "accuracy": 0.7566666666666667,
+    "family": "B",
+    "fraction_selected": 0.57,
+    "mean_cost": 1908.8133333333333,
+    "rule": 0.025118864315095794
+  },
+  {
+    "accuracy": 0.7566666666666667,
+    "family": "B",
+    "fraction_selected": 0.5666666666666667,
+    "mean_cost": 1901.8483333333334,
+    "rule": 0.03162277660168379
+  },
+  {
+    "accuracy": 0.755,
+    "family": "B",
+    "fraction_selected": 0.5533333333333333,
+    "mean_cost": 1879.0816666666667,
+    "rule": 0.039810717055349734
+  },
+  {
+    "accuracy": 0.7516666666666667,
+    "family": "B",
+    "fraction_selected": 0.5333333333333333,
+    "mean_cost": 1858.5883333333334,
+    "rule": 0.05011872336272725
+  },
+  {
+    "accuracy": 0.7516666666666667,
+    "family": "B",
+    "fraction_selected": 0.5183333333333333,
+    "mean_cost": 1841.88,
+    "rule": 0.06309573444801933
+  },
+  {
+    "accuracy": 0.7516666666666667,
+    "family": "B",
+    "fraction_selected": 0.49833333333333335,
+    "mean_cost": 1829.985,
+    "rule": 0.07943282347242814
+  },
+  {
+    "accuracy": 0.75,
+    "family": "B",
+    "fraction_selected": 0.48,
+    "mean_cost": 1818.6416666666667,
+    "rule": 0.1
+  },
+  {
+    "accuracy": 0.7466666666666667,
+    "family": "B",
+    "fraction_selected": 0.4533333333333333,
+    "mean_cost": 1765.8533333333332,
+    "rule": 0.12589254117941676
+  },
+  {
+    "accuracy": 0.7466666666666667,
+    "family": "B",
+    "fraction_selected": 0.4166666666666667,
+    "mean_cost": 1714.4283333333333,
+    "rule": 0.15848931924611143
+  },
+  {
+    "accuracy": 0.7416666666666667,
+    "family": "B",
+    "fraction_selected": 0.37833333333333335,
+    "mean_cost": 1640.625,
+    "rule": 0.19952623149688797
+  },
+  {
+    "accuracy": 0.7383333333333333,
+    "family": "B",
+    "fraction_selected": 0.3233333333333333,
+    "mean_cost": 1568.045,
+    "rule": 0.25118864315095807
+  },
+  {
+    "accuracy": 0.7383333333333333,
+    "family": "B",
+    "fraction_selected": 0.27,
+    "mean_cost": 1477.7183333333332,
+    "rule": 0.3
+  },
+  {
+    "accuracy": 0.7383333333333333,
+    "family": "B",
+    "fraction_selected": 0.2633333333333333,
+    "mean_cost": 1461.1783333333333,
+    "rule": 0.31622776601683794
+  },
+  {
+    "accuracy": 0.7383333333333333,
+    "family": "B",
+    "fraction_selected": 0.22666666666666666,
+    "mean_cost": 1402.375,
+    "rule": 0.3981071705534973
+  },
+  {
+    "accuracy": 0.7383333333333333,
+    "family": "B",
+    "fraction_selected": 0.17666666666666667,
+    "mean_cost": 1360.3266666666666,
+    "rule": 0.5011872336272725
+  },
+  {
+    "accuracy": 0.7383333333333333,
+    "family": "B",
+    "fraction_selected": 0.12,
+    "mean_cost": 1287.9566666666667,
+    "rule": 0.6309573444801934
+  },
+  {
+    "accuracy": 0.7333333333333333,
+    "family": "B",
+    "fraction_selected": 0.09833333333333333,
+    "mean_cost": 1265.9666666666667,
+    "rule": 0.7943282347242817
+  },
+  {
+    "accuracy": 0.7316666666666667,
+    "family": "B",
+    "fraction_selected": 0.07666666666666666,
+    "mean_cost": 1251.1533333333334,
+    "rule": 1.0
+  },
+  {
+    "accuracy": 0.7733333333333333,
+    "family": "B",
+    "fraction_selected": 0.9283333333333333,
+    "mean_cost": 2276.576666666667,
+    "rule": "second"
+  },
+  {
+    "accuracy": 0.7316666666666667,
+    "family": "masked",
+    "fraction_selected": 0.0,
+    "mean_cost": 1216.3866666666668,
+    "rule": "first"
+  },
+  {
+    "accuracy": 0.75,
+    "family": "masked",
+    "fraction_selected": 0.585,
+    "mean_cost": 1921.07,
+    "rule": 0.0
+  },
+  {
+    "accuracy": 0.75,
+    "family": "masked",
+    "fraction_selected": 0.5783333333333334,
+    "mean_cost": 1910.7433333333333,
+    "rule": 0.01
+  },
+  {
+    "accuracy": 0.75,
+    "family": "masked",
+    "fraction_selected": 0.5766666666666667,
+    "mean_cost": 1909.1683333333333,
+    "rule": 0.012589254117941675
+  },
+  {
+    "accuracy": 0.75,
+    "family": "masked",
+    "fraction_selected": 0.575,
+    "mean_cost": 1908.4933333333333,
+    "rule": 0.015848931924611134
+  },
+  {
+    "accuracy": 0.75,
+    "family": "masked",
+    "fraction_selected": 0.57,
+    "mean_cost": 1903.2016666666666,
+    "rule": 0.0199526231496888
+  },
+  {
+    "accuracy": 0.7483333333333333,
+    "family": "masked",
+    "fraction_selected": 0.5666666666666667,
+    "mean_cost": 1895.6716666666666,
+    "rule": 0.025118864315095794
+  },
+  {
+    "accuracy": 0.7466666666666667,
+    "family": "masked",
+    "fraction_selected": 0.5583333333333333,
+    "mean_cost": 1879.08,
+    "rule": 0.03162277660168379
+  },
+  {
+    "accuracy": 0.745,
+    "family": "masked",
+    "fraction_selected": 0.5516666666666666,
+    "mean_cost": 1861.205,
+    "rule": 0.039810717055349734
+  },
+  {
+    "accuracy": 0.7433333333333333,
+    "family": "masked",
+    "fraction_selected": 0.54,
+    "mean_cost": 1845.4,
+    "rule": 0.05011872336272725
+  },
+  {
+    "accuracy": 0.7433333333333333,
+    "family": "masked",
+    "fraction_selected": 0.5266666666666666,
+    "mean_cost": 1819.2416666666666,
+    "rule": 0.06309573444801933
+  },
+  {
+    "accuracy": 0.745,
+    "family": "masked",
+    "fraction_selected": 0.515,
+    "mean_cost": 1808.375,
+    "rule": 0.07943282347242814
+  },
+  {
+    "accuracy": 0.7416666666666667,
+    "family": "masked",
+    "fraction_selected": 0.49333333333333335,
+    "mean_cost": 1771.5333333333333,
+    "rule": 0.1
+  },
+  {
+    "accuracy": 0.7416666666666667,
+    "family": "masked",
+    "fraction_selected": 0.4683333333333333,
+    "mean_cost": 1725.6816666666666,
+    "rule": 0.12589254117941676
+  },
+  {
+    "accuracy": 0.7416666666666667,
+    "family": "masked",
+    "fraction_selected": 0.4266666666666667,
+    "mean_cost": 1670.1883333333333,
+    "rule": 0.15848931924611143
+  },
+  {
+    "accuracy": 0.7433333333333333,
+    "family": "masked",
+    "fraction_selected": 0.39666666666666667,
+    "mean_cost": 1625.4083333333333,
+    "rule": 0.19952623149688797
+  },
+  {
+    "accuracy": 0.74,
+    "family": "masked",
+    "fraction_selected": 0.33166666666666667,
+    "mean_cost": 1548.49,
+    "rule": 0.25118864315095807
+  },
+  {
+    "accuracy": 0.7383333333333333,
+    "family": "masked",
+    "fraction_selected": 0.2816666666666667,
+    "mean_cost": 1492.2316666666666,
+    "rule": 0.3
+  },
+  {
+    "accuracy": 0.7383333333333333,
+    "family": "masked",
+    "fraction_selected": 0.2633333333333333,
+    "mean_cost": 1461.755,
+    "rule": 0.31622776601683794
+  },
+  {
+    "accuracy": 0.7366666666666667,
+    "family": "masked",
+    "fraction_selected": 0.21333333333333335,
+    "mean_cost": 1401.7683333333334,
+    "rule": 0.3981071705534973
+  },
+  {
+    "accuracy": 0.74,
+    "family": "masked",
+    "fraction_selected": 0.15333333333333332,
+    "mean_cost": 1325.7666666666667,
+    "rule": 0.5011872336272725
+  },
+  {
+    "accuracy": 0.7416666666666667,
+    "family": "masked",
+    "fraction_selected": 0.11166666666666666,
+    "mean_cost": 1287.7783333333334,
+    "rule": 0.6309573444801934
+  },
+  {
+    "accuracy": 0.7366666666666667,
+    "family": "masked",
+    "fraction_selected": 0.08166666666666667,
+    "mean_cost": 1258.0416666666667,
+    "rule": 0.7943282347242817
+  },
+  {
+    "accuracy": 0.7366666666666667,
+    "family": "masked",
+    "fraction_selected": 0.058333333333333334,
+    "mean_cost": 1249.595,
+    "rule": 1.0
+  },
+  {
+    "accuracy": 0.7733333333333333,
+    "family": "masked",
+    "fraction_selected": 0.9283333333333333,
+    "mean_cost": 2276.576666666667,
+    "rule": "second"
+  }
+]

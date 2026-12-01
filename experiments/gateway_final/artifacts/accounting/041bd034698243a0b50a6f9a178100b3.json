@@ -1,0 +1,12 @@
+{
+  "app_id": "ap-Ku0XJyCu32RT7SiyMNzlPZ",
+  "bound_usd": 1.7626872017652784,
+  "elapsed_s": 1149.1347852710005,
+  "ended_utc": "2026-12-01T01:58:48.197136+00:00",
+  "hourly_bound_usd": 5.0,
+  "minutes": 33,
+  "name": "gw-dev-0-300-300",
+  "started_utc": "2026-12-01T01:39:39.062283+00:00",
+  "status": "closed",
+  "test": false
+}

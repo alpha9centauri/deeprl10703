@@ -1,11 +1,20 @@
 {
   "app_id": "ap-gzUcsW4Otr0tlk6JztQJie",
-  "bound_usd": 1.6925195145888905,
+  "bound_usd": 0.6,
+  "closed_compute_bound_usd": 1.6925195145888905,
   "elapsed_s": 1098.6140505040012,
   "ended_utc": "2026-12-01T00:46:21.787086+00:00",
   "hourly_bound_usd": 5.0,
   "minutes": 30,
   "name": "gw-dev-0-100-200",
+  "reconciliation": {
+    "evidence_sha256": {
+      "pre-design.json": "50a8d2b59dabcf97ed0a8d97af4356ab2507e805fd4b66ecb4216bf993adaea5",
+      "running-20261201T005828Z.json": "ee014dcc681b1f171870f4fc88a6821c86473802094b95b699840c672def5763"
+    },
+    "observed_at_utc": "2026-12-01T01:59:11.910925+00:00",
+    "observed_resource_usd": "0.49430370"
+  },
   "started_utc": "2026-12-01T00:28:03.172966+00:00",
   "status": "closed",
   "test": false
