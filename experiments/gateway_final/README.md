@@ -2,7 +2,7 @@
 
 The three-page protocol in [plan.pdf](plan.pdf) defines the two candidates, the cost rule, the development screen, and the held-out claims. The spend ceiling for this execution is $50. Use at most $20 in conservative compute reservations before test. Reserve at least $25 for final evaluation and retain $5 for overhead and delayed billing.
 
-The [experiment results](RESULTS.md) include the frozen policy, the development figure, and the held-out design.
+The [experiment results](RESULTS.md) include the frozen policy, the five-launch held-out evaluation, figures, raw records and final Modal billing.
 
 ## Reproduce the setup
 
@@ -23,7 +23,7 @@ Run `.venv/bin/python experiments/gateway_final/audit_prefix.py` to check the ar
 
 ## Execution status on November 29, 2026 (UTC)
 
-The 100-question training pilot built the Modal image. Modal rejected the first GPU allocation because the workspace required a payment method. The app stopped with zero generations. Its [billing snapshot](artifacts/accounting/ap-Rk4pkthxQUdvZ1uxjWM08T-billing-snapshot.txt) records $0.00493 in resource usage and zero billed dollars at the time of the check. The collection command below resumes this pilot after the workspace gains GPU access. Training, development selection and held-out evaluation are pending.
+The 100-question training pilot built the Modal image. Modal rejected the first GPU allocation because the workspace required a payment method. The app stopped with zero generations. Its [billing snapshot](artifacts/accounting/ap-Rk4pkthxQUdvZ1uxjWM08T-billing-snapshot.txt) records $0.00493 in resource usage and zero billed dollars at the time of the check. The team resumed the pilot on November 30 after GPU access became available.
 
 ## Collect branches
 

@@ -1,0 +1,411 @@
+{
+  "app_ids_without_billing_rows_yet": [
+    "ap-EPyK9W0d2jxfXAvzWlWqWH"
+  ],
+  "gpu_hourly_rates_usd": {
+    "A10G": "1.10000",
+    "L40S": "1.95000"
+  },
+  "gpu_seconds_from_resource_cost": {
+    "A10G": "17217.48220363636363636363636",
+    "L40S": "18478.17954461538461538461538"
+  },
+  "hourly_project_rows": [
+    {
+      "cost": "0.00492947",
+      "cost_by_resource": {
+        "CPU": "0.00449329",
+        "Memory": "0.00019602",
+        "Network Egress": "0.00024016"
+      },
+      "description": "gw-train-0-0-100",
+      "environment_name": "main",
+      "interval_start": "2026-11-29 03:00:00+00:00",
+      "object_id": "ap-Rk4pkthxQUdvZ1uxjWM08T",
+      "tags": {}
+    },
+    {
+      "cost": "0.00064166",
+      "cost_by_resource": {
+        "A10G": "0.00061095",
+        "CPU": "0.00002627",
+        "Memory": "0.00000444"
+      },
+      "description": "gateway-a10-access-check",
+      "environment_name": "main",
+      "interval_start": "2026-11-30 22:00:00+00:00",
+      "object_id": "ap-1lLjYvUZ56PG5YzT1SGhRG",
+      "tags": {}
+    },
+    {
+      "cost": "0.29374771",
+      "cost_by_resource": {
+        "A10G": "0.09756938",
+        "CPU": "0.01690434",
+        "L40S": "0.14516671",
+        "Memory": "0.01044121",
+        "Network Egress": "0.02366607"
+      },
+      "description": "gw-train-0-0-100",
+      "environment_name": "main",
+      "interval_start": "2026-11-30 23:00:00+00:00",
+      "object_id": "ap-nZaTHNDZdUqkXEtuFSPjoq",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "0.35836798",
+      "cost_by_resource": {
+        "A10G": "0.10651316",
+        "CPU": "0.01998045",
+        "L40S": "0.21850435",
+        "Memory": "0.01336855",
+        "Network Egress": "0.00000146"
+      },
+      "description": "gw-dev-0-0-100",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 00:00:00+00:00",
+      "object_id": "ap-JFKQLAlKmMBkNFlNRoRD0S",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "0.34150248",
+      "cost_by_resource": {
+        "A10G": "0.09533316",
+        "CPU": "0.01880445",
+        "L40S": "0.21476798",
+        "Memory": "0.01259545",
+        "Network Egress": "0.00000144"
+      },
+      "description": "gw-train-1-0-100",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 00:00:00+00:00",
+      "object_id": "ap-Ka8RUFSWP5TQoBIDetKhvY",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "0.27292347",
+      "cost_by_resource": {
+        "A10G": "0.23843316",
+        "CPU": "0.02061702",
+        "Memory": "0.01387247",
+        "Network Egress": "8.1E-7"
+      },
+      "description": "gw-train-0-100-900",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 00:00:00+00:00",
+      "object_id": "ap-NzUXFzpO6OXqwp2MFjUJsG",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "0.49430370",
+      "cost_by_resource": {
+        "A10G": "0.19496319",
+        "CPU": "0.02925413",
+        "L40S": "0.25051873",
+        "Memory": "0.01956547",
+        "Network Egress": "0.00000218"
+      },
+      "description": "gw-dev-0-100-200",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 00:00:00+00:00",
+      "object_id": "ap-gzUcsW4Otr0tlk6JztQJie",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "0.09957333",
+      "cost_by_resource": {
+        "CPU": "0.00446725",
+        "L40S": "0.09208384",
+        "Memory": "0.00302224",
+        "Network Egress": "1E-8"
+      },
+      "description": "gw-train-0-0-100",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 00:00:00+00:00",
+      "object_id": "ap-nZaTHNDZdUqkXEtuFSPjoq",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "0.01188731",
+      "cost_by_resource": {
+        "A10G": "0.01038874",
+        "CPU": "0.00089343",
+        "Memory": "0.00060444",
+        "Network Egress": "7.1E-7"
+      },
+      "description": "gw-test-0-0-1400",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 01:00:00+00:00",
+      "object_id": "ap-E5RM5cD6nyolOt90F2KZL3",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "0.53975526",
+      "cost_by_resource": {
+        "A10G": "0.16699491",
+        "CPU": "0.03019141",
+        "L40S": "0.32227422",
+        "Memory": "0.02029327",
+        "Network Egress": "0.00000145"
+      },
+      "description": "gw-dev-0-300-300",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 01:00:00+00:00",
+      "object_id": "ap-Ku0XJyCu32RT7SiyMNzlPZ",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "1.08338399",
+      "cost_by_resource": {
+        "A10G": "0.19734408",
+        "CPU": "0.05552957",
+        "L40S": "0.79300079",
+        "Memory": "0.03750853",
+        "Network Egress": "0.00000103"
+      },
+      "description": "gw-train-0-100-900",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 01:00:00+00:00",
+      "object_id": "ap-NzUXFzpO6OXqwp2MFjUJsG",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "2.69667517",
+      "cost_by_resource": {
+        "A10G": "0.82707954",
+        "CPU": "0.14984493",
+        "L40S": "1.61850792",
+        "Memory": "0.10124125",
+        "Network Egress": "0.00000154"
+      },
+      "description": "gw-test-0-0-1400",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 02:00:00+00:00",
+      "object_id": "ap-E5RM5cD6nyolOt90F2KZL3",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "0.07840609",
+      "cost_by_resource": {
+        "A10G": "0.06844453",
+        "CPU": "0.00597863",
+        "Memory": "0.00398223",
+        "Network Egress": "7.1E-7"
+      },
+      "description": "gw-test-1-0-1400",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 02:00:00+00:00",
+      "object_id": "ap-eYnaH0euyxYr3XjRGPBEnc",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "0.41774591",
+      "cost_by_resource": {
+        "A10G": "0.18883323",
+        "CPU": "0.02547558",
+        "L40S": "0.18633345",
+        "Memory": "0.01710222",
+        "Network Egress": "0.00000143"
+      },
+      "description": "gw-test-2-0-1400",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 03:00:00+00:00",
+      "object_id": "ap-KBe8AfrIbbvXG0PC379PDR",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "2.55080925",
+      "cost_by_resource": {
+        "A10G": "0.73027755",
+        "CPU": "0.13984526",
+        "L40S": "1.58613815",
+        "Memory": "0.09454674",
+        "Network Egress": "0.00000154"
+      },
+      "description": "gw-test-1-0-1400",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 03:00:00+00:00",
+      "object_id": "ap-eYnaH0euyxYr3XjRGPBEnc",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "2.23204689",
+      "cost_by_resource": {
+        "A10G": "0.63311135",
+        "CPU": "0.12208669",
+        "L40S": "1.39425238",
+        "Memory": "0.08259565",
+        "Network Egress": "8.1E-7"
+      },
+      "description": "gw-test-2-0-1400",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 04:00:00+00:00",
+      "object_id": "ap-KBe8AfrIbbvXG0PC379PDR",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "0.75935172",
+      "cost_by_resource": {
+        "A10G": "0.30922238",
+        "CPU": "0.04500075",
+        "L40S": "0.37483359",
+        "Memory": "0.03029335",
+        "Network Egress": "0.00000165"
+      },
+      "description": "gw-test-3-0-1400",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 04:00:00+00:00",
+      "object_id": "ap-xUUPuezo0Igt8CBJuv8xbI",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "1.08193361",
+      "cost_by_resource": {
+        "A10G": "0.41188894",
+        "CPU": "0.06311171",
+        "L40S": "0.56444092",
+        "Memory": "0.04248969",
+        "Network Egress": "0.00000236"
+      },
+      "description": "gw-test-4-0-1400",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 05:00:00+00:00",
+      "object_id": "ap-9jgh3yaLbBy044WRCbtTTf",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "1.89403152",
+      "cost_by_resource": {
+        "A10G": "0.51455565",
+        "CPU": "0.10281198",
+        "L40S": "1.20710760",
+        "Memory": "0.06955567",
+        "Network Egress": "6.3E-7"
+      },
+      "description": "gw-test-3-0-1400",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 05:00:00+00:00",
+      "object_id": "ap-xUUPuezo0Igt8CBJuv8xbI",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "1.66276136",
+      "cost_by_resource": {
+        "A10G": "0.46933344",
+        "CPU": "0.09086856",
+        "L40S": "1.04108329",
+        "Memory": "0.06147556",
+        "Network Egress": "5.1E-7"
+      },
+      "description": "gw-test-4-0-1400",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 06:00:00+00:00",
+      "object_id": "ap-9jgh3yaLbBy044WRCbtTTf",
+      "tags": {
+        "project": "gateway-final"
+      }
+    }
+  ],
+  "local_compute_reservation_usd": 23.267084588429167,
+  "model_cache_cost_observed_usd": "0",
+  "model_cache_volume_id": "vo-ig2wNjGjxdsXXfx9xWGVTD",
+  "observed_at_utc": "2026-12-01T06:52:16.524089+00:00",
+  "project_cost_by_app_usd": {
+    "ap-1lLjYvUZ56PG5YzT1SGhRG": "0.00064166",
+    "ap-9jgh3yaLbBy044WRCbtTTf": "2.74469497",
+    "ap-E5RM5cD6nyolOt90F2KZL3": "2.70856248",
+    "ap-JFKQLAlKmMBkNFlNRoRD0S": "0.35836798",
+    "ap-KBe8AfrIbbvXG0PC379PDR": "2.64979280",
+    "ap-Ka8RUFSWP5TQoBIDetKhvY": "0.34150248",
+    "ap-Ku0XJyCu32RT7SiyMNzlPZ": "0.53975526",
+    "ap-NzUXFzpO6OXqwp2MFjUJsG": "1.35630746",
+    "ap-Rk4pkthxQUdvZ1uxjWM08T": "0.00492947",
+    "ap-eYnaH0euyxYr3XjRGPBEnc": "2.62921534",
+    "ap-gzUcsW4Otr0tlk6JztQJie": "0.49430370",
+    "ap-nZaTHNDZdUqkXEtuFSPjoq": "0.39332104",
+    "ap-xUUPuezo0Igt8CBJuv8xbI": "2.65338324"
+  },
+  "project_cost_by_resource_usd": {
+    "A10G": "5.26089734",
+    "CPU": "0.94618570",
+    "L40S": "10.00901392",
+    "Memory": "0.63475445",
+    "Network Egress": "0.02392650"
+  },
+  "project_resource_cost_observed_usd": "16.87477788",
+  "workspace": "connorcarpenter15",
+  "workspace_billing_cycles": {
+    "2026-11": {
+      "adjustments": {
+        "Credits": "-0.32000000",
+        "Free Storage": "-0E-8",
+        "Network Egress Allowance": "-0.02800872",
+        "Plan Cost": "0E-8",
+        "Reservation Adjustment": "-0E-8"
+      },
+      "billed_cost": "0E-8",
+      "end": "2026-12-01 00:00:00+00:00",
+      "metered_cost": "0.34800872",
+      "metered_cost_breakdown": {
+        "Ephemeral Apps": "0.31769940",
+        "LLM Tokens": "0E-8",
+        "Network Egress": "0.02800872",
+        "Volumes": "0E-8"
+      },
+      "start": "2026-11-01 00:00:00+00:00"
+    },
+    "2026-12": {
+      "adjustments": {
+        "Credits": "-16.70000000",
+        "Free Storage": "-0E-8",
+        "Network Egress Allowance": "-0.00002035",
+        "Plan Cost": "0E-8",
+        "Reservation Adjustment": "-0E-8"
+      },
+      "billed_cost": "0E-8",
+      "end": "2027-01-01 00:00:00+00:00",
+      "metered_cost": "16.70002035",
+      "metered_cost_breakdown": {
+        "Ephemeral Apps": "16.69960301",
+        "LLM Tokens": "0E-8",
+        "Network Egress": "0.00002035",
+        "Volumes": "0E-8"
+      },
+      "start": "2026-12-01 00:00:00+00:00"
+    }
+  }
+}
