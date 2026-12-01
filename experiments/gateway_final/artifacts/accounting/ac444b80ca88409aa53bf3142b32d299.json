@@ -1,0 +1,12 @@
+{
+  "app_id": "ap-NzUXFzpO6OXqwp2MFjUJsG",
+  "bound_usd": 4.586878976258334,
+  "elapsed_s": 3182.552862906001,
+  "ended_utc": "2026-12-01T01:39:30.992177+00:00",
+  "hourly_bound_usd": 5.0,
+  "minutes": 72,
+  "name": "gw-train-0-100-900",
+  "started_utc": "2026-12-01T00:46:28.439243+00:00",
+  "status": "closed",
+  "test": false
+}
