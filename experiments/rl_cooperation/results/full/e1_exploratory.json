@@ -1,0 +1,127 @@
+{
+  "note": "exploratory: chosen after the preregistered results were seen",
+  "lambda": 0.3,
+  "paired_test_reward": {
+    "S3_minus_small_alone": {
+      "diff_x100": 1.0770698769406446,
+      "lo_x100": 0.31666293069055,
+      "hi_x100": 1.8621397491522043,
+      "p": 0.004
+    },
+    "A1_minus_small_alone": {
+      "diff_x100": -0.11120053378457335,
+      "lo_x100": -1.0361868710318682,
+      "hi_x100": 0.8510612816160745,
+      "p": 0.8198
+    },
+    "S3_minus_A1": {
+      "diff_x100": 1.188270410725218,
+      "lo_x100": 0.16083149328986027,
+      "hi_x100": 2.215970446666254,
+      "p": 0.0246
+    }
+  },
+  "equal_cost_frontier": [
+    {
+      "lambda": 0.05,
+      "cost": 2941.9,
+      "S3_accuracy": 74.78,
+      "A1_at_same_cost": 75.13,
+      "S3_minus_A1": -0.35,
+      "S3_minus_random": 0.69,
+      "late_share": 0.835
+    },
+    {
+      "lambda": 0.1,
+      "cost": 2591.4,
+      "S3_accuracy": 72.36,
+      "A1_at_same_cost": 72.97,
+      "S3_minus_A1": -0.61,
+      "S3_minus_random": 1.04,
+      "late_share": 0.882
+    },
+    {
+      "lambda": 0.2,
+      "cost": 1972.0,
+      "S3_accuracy": 68.4,
+      "A1_at_same_cost": 68.24,
+      "S3_minus_A1": 0.16,
+      "S3_minus_random": 1.98,
+      "late_share": 0.895
+    },
+    {
+      "lambda": 0.3,
+      "cost": 1285.9,
+      "S3_accuracy": 63.24,
+      "A1_at_same_cost": 62.19,
+      "S3_minus_A1": 1.06,
+      "S3_minus_random": 2.26,
+      "late_share": 0.919
+    },
+    {
+      "lambda": 0.5,
+      "cost": 855.4,
+      "S3_accuracy": 58.89,
+      "A1_at_same_cost": 58.19,
+      "S3_minus_A1": 0.7,
+      "S3_minus_random": 1.31,
+      "late_share": 0.979
+    },
+    {
+      "lambda": 1.0,
+      "cost": 661.6,
+      "S3_accuracy": 56.24,
+      "A1_at_same_cost": 56.2,
+      "S3_minus_A1": 0.04,
+      "S3_minus_random": 0.2,
+      "late_share": 1.0
+    }
+  ],
+  "S3_by_level": [
+    {
+      "level": 1,
+      "n": 394,
+      "small_acc": 86.8,
+      "large_acc": 93.4,
+      "S3_acc": 88.8,
+      "S3_handoff_rate": 0.096,
+      "S3_late_share": 0.974
+    },
+    {
+      "level": 2,
+      "n": 804,
+      "small_acc": 73.9,
+      "large_acc": 89.4,
+      "S3_acc": 79.7,
+      "S3_handoff_rate": 0.136,
+      "S3_late_share": 0.972
+    },
+    {
+      "level": 3,
+      "n": 1026,
+      "small_acc": 67.1,
+      "large_acc": 84.0,
+      "S3_acc": 72.9,
+      "S3_handoff_rate": 0.179,
+      "S3_late_share": 0.967
+    },
+    {
+      "level": 4,
+      "n": 1086,
+      "small_acc": 51.3,
+      "large_acc": 74.0,
+      "S3_acc": 60.5,
+      "S3_handoff_rate": 0.225,
+      "S3_late_share": 0.898
+    },
+    {
+      "level": 5,
+      "n": 1190,
+      "small_acc": 27.3,
+      "large_acc": 54.9,
+      "S3_acc": 37.8,
+      "S3_handoff_rate": 0.293,
+      "S3_late_share": 0.885
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+quantity,predicted,actual,difference,verdict
+acc_small_test,55,55.68888888888889,0.689,
+acc_large_test,76,75.6888888888889,-0.311,
+c_big,3000,3101.376,101.376,
+h1_all_seeds_monotone,True,True,,hit
+h1_min_seed_spearman,-1.0,-1.0,0.0,
+a1_handoff_rate_test_lam0.3,0.2,0.3377777777777778,0.138,
+a1_excess_over_random_test_lam0.3,1.5,3.0222222222222186,1.522,
+a2_minus_a1_reward_x100_test_lam0.3,-0.3,0.43083481224677894,0.731,
+a3_budget_error_test_max_rel,0.1,0.3838073333333333,0.284,
+h2_best_stop_minus_best_start_reward_x100_test_lam0.3,1.5,0.7574355984784392,-0.743,
+h2_interval_excludes_zero,True,False,,MISS
+stop_share_handoffs_after_t0,0.25,0.9188311688311688,0.669,
+stop_median_t_of_late_handoffs,256,256.0,0.0,
+h3_learned_minus_threshold_reward_x100_test_lam0.3,0.5,2.1747575269815713,1.675,
+h3_interval_excludes_zero,False,True,,MISS
