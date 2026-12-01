@@ -1,11 +1,20 @@
 {
   "app_id": "ap-eYnaH0euyxYr3XjRGPBEnc",
-  "bound_usd": 4.60951611612917,
+  "bound_usd": 3.16,
+  "closed_compute_bound_usd": 4.60951611612917,
   "elapsed_s": 3198.851603613002,
   "ended_utc": "2026-12-01T03:49:31.325817+00:00",
   "hourly_bound_usd": 5.0,
   "minutes": 105,
   "name": "gw-test-1-0-1400",
+  "reconciliation": {
+    "evidence_sha256": {
+      "pre-test-b03-check0.json": "f4659ef460de13e83d1dab6f37afcf58462b5cbaca6808d21310a1242e318b5d",
+      "running-20261201T040137Z.json": "5e74e2d81b5681781e037a18a09cdc7ac1de0be7c3b28d0e46f74fcbb16ca4b3"
+    },
+    "observed_at_utc": "2026-12-01T04:43:00.753274+00:00",
+    "observed_resource_usd": "2.62921534"
+  },
   "started_utc": "2026-12-01T02:56:12.474128+00:00",
   "status": "closed",
   "test": true
