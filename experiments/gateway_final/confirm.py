@@ -14,6 +14,21 @@ from modal_worker import app, Worker
 from policies import decide
 
 
+def checkpoint_states(rows, prefixes):
+    states = []
+    for row in rows:
+        p = prefixes[row["id"]]
+        n = len(p["token_ids"])
+        states.append({**row, "eligible": p["finish"] == "length" and n == CHECKPOINT,
+                       "prefix": p["text"], "prefix_lp": p["logprobs"], "prefix_ids": p["token_ids"],
+                       "prefix_text": p["text"], "prefix_tokens": n})
+    return states
+
+
+def continuation_request(row):
+    return {key: row[key] for key in ("id", "question", "prefix_ids", "prefix_text", "prefix_tokens")}
+
+
 def lock(args):
     reg = load(args.freeze/"freeze.json")
     if args.count < 1 or args.blocks < 1 or args.audit < 0 or args.audit > args.count:
@@ -26,6 +41,7 @@ def lock(args):
     power = {str(g):int(np.ceil(7.85*max(0,dev_d-g*g)/(.02+g)**2)) for g in (0,-.01)}
     design = {**sampled,"freeze_sha256":sha(args.freeze/"freeze.json"),"blocks":args.blocks,
               "audit_ids":sampled["ids"][:args.audit],"dev_discordance":dev_d,
+              "replay_ids":sampled["ids"][:min(args.audit, 32)],
               "unique_n_80pct_power_at_true_gap":power,"power_scope":"question variation only",
               "rationale":args.rationale,"locked_utc":now(),"git":subprocess.check_output(
                   ["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
@@ -56,6 +72,7 @@ def run(args):
     if len(ids)!=args.count:
         raise ValueError("Requested IDs exceed design")
     audit=set(design["audit_ids"])
+    replay=set(design.get("replay_ids", []))
     by_id={r["id"]:{"id":r["id"],"question":r["question"]} for r in read_jsonl(split_file("math","test"))}
     ordered=list(ids)
     random.Random(SEED+args.block).shuffle(ordered)
@@ -79,7 +96,7 @@ def run(args):
         workers={w:Worker.with_options(gpu=MODAL_GPUS[w],cpu=(2,4),memory=(8192,32768))(
             worker=w,revision=rev,block=name) for w,rev in REVISIONS.items()}
 
-        def call(w,arm,rows,tag):
+        def call(idx,w,arm,rows,tag):
             path=base/f"{tag}-{idx:03d}.json.gz"
             request=digest([info,w,arm,rows])
             if path.is_file():
@@ -94,37 +111,52 @@ def run(args):
                 save(path,result)
             return {r["id"]:r for r in result["answers"]}
 
+        batches = []
         for idx,s in enumerate(range(0,len(ordered),args.shard)):
             rows=[by_id[i] for i in ordered[s:s+args.shard]]
             a_choice=decide(models["A"],rows,reg["family_finalists"]["A"]["rule"])
             # For A the action is committed before any worker output is generated.
             choices={r["id"]:{"A":bool(x)} for r,x in zip(rows,a_choice)}
             want_prefix=[r for r in rows if "B" in models and (primary["family"]=="B" or r["id"] in audit)]
-            prefixes=call("medium","prefix",want_prefix,"prefix") if want_prefix else {}
-            states=[]
-            for row in want_prefix:
-                p=prefixes[row["id"]]
-                states.append({**row,"eligible":p["finish"]=="length" and len(p["token_ids"])==CHECKPOINT,
-                               "prefix":p["text"],"prefix_lp":p["logprobs"],"prefix_ids":p["token_ids"],
-                               "prefix_text":p["text"],"prefix_tokens":len(p["token_ids"])})
+            prefixes=call(idx,"medium","prefix",want_prefix,"prefix") if want_prefix else {}
+            states = checkpoint_states(want_prefix, prefixes)
             if states:
                 for f in ("B","masked"):
                     ch=decide(models[f],states,reg["family_finalists"][f]["rule"])
                     for r,x in zip(states,ch):
                         choices[r["id"]][f]=bool(x)
             save(base/f"decisions-{idx:03d}.json.gz",choices)
-            # Direct references cover all IDs; standalone outputs also evaluate prompt policies.
-            if primary["family"]=="A":
-                for w,choose7 in (("medium",False),("large",True)):
-                    call(w,"direct",[r for r in rows if choices[r["id"]]["A"]==choose7],f"primary-{w}")
-            for w in ("medium","large"):
-                call(w,"direct",rows,f"reference-{w}")
-            for w,arm,choose7 in (("medium","stay",False),("large","switch",True)):
-                selected=[{k:r[k] for k in ("id","question","prefix_ids","prefix_text","prefix_tokens")}
-                          for r in states if r["eligible"] and (r["id"] in audit or choices[r["id"]]["B"]==choose7)]
+            batches.append((rows, choices, states))
+
+        timed_rows = [by_id[i] for i in ordered if i in replay]
+        timed_states = timed_rows
+        if timed_rows:
+            if primary["family"] == "B":
+                timed_states = checkpoint_states(timed_rows, call(0, "medium", "prefix", timed_rows, "timed-prefix"))
+            actions = decide(models[primary["family"]], timed_states, primary["rule"])
+            timed_choices = {row["id"]: bool(action) for row, action in zip(timed_rows, actions, strict=True)}
+            save(base / "timed-decisions-000.json.gz", timed_choices)
+
+        # Finish each worker's batches before releasing its GPU.
+        for w,arm,choose7 in (("medium","stay",False),("large","switch",True)):
+            for idx,(rows,choices,states) in enumerate(batches):
+                if primary["family"]=="A":
+                    selected = [r for r in rows if choices[r["id"]]["A"] == choose7]
+                    call(idx,w,"direct",selected,f"primary-{w}")
+                call(idx,w,"direct",rows,f"reference-{w}")
                 if states:
-                    call(w,arm,selected,arm)
-            print(f"{name} completed shard {idx}",flush=True)
+                    selected=[continuation_request(r)
+                              for r in states if r["eligible"] and (r["id"] in audit or choices[r["id"]]["B"]==choose7)]
+                    call(idx,w,arm,selected,arm)
+                print(f"{name} completed {w} shard {idx}",flush=True)
+            if timed_rows:
+                selected = [r for r in timed_states if timed_choices[r["id"]] == choose7]
+                if primary["family"] == "A":
+                    call(0, w, "direct", selected, f"timed-{w}")
+                else:
+                    call(0, w, arm, [continuation_request(r) for r in selected if r["eligible"]], f"timed-{arm}")
+                if w == "large":
+                    call(0, w, "direct", timed_rows, "timed-direct7")
         save(mp,{"settings":info,"status":"complete","completed_utc":now(),"app_id":app.app_id,
                  "outputs_sha256":{p.name:sha(p) for p in sorted(base.glob("*.json.gz"))}})
 

@@ -1,6 +1,6 @@
 """Report only a complete, frozen test design. Preserve pairing across questions and launches."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import joblib
@@ -13,8 +13,27 @@ from score import score_one
 from score_branches import stratified_draws
 
 
+def routed_answer(bank, i, family, chosen, timed=False):
+    if family == "A":
+        worker = "large" if chosen else "medium"
+        tag = "timed-" if timed else "reference-"
+        answer = bank[tag + worker][i]
+        return answer["text"], (5 if chosen else 2) * len(answer["token_ids"])
+    tag = "timed-" if timed else ""
+    prefix = bank[tag + "prefix"][i]
+    n = len(prefix["token_ids"])
+    if n != 256 or prefix["finish"] != "length":
+        return prefix["text"], 2 * n
+    answer = bank[tag + ("switch" if chosen else "stay")][i]
+    return prefix["text"] + answer["text"], 2 * n + (5 if chosen else 2) * len(answer["token_ids"])
+
+
 def read_block(root, block, design, reg, data, models):
     full, audit = {}, {}
+    replay_ids = set(design.get("replay_ids", []))
+    replay_counts = Counter()
+    timings = defaultdict(Counter)
+    containers = {}
     fp=sha(root/"test-design.json")
     for path in sorted((root/"test-runs"/f"b{block:02d}").glob("*/manifest.json")):
         m=load(path)
@@ -26,10 +45,18 @@ def read_block(root, block, design, reg, data, models):
                 raise ValueError(f"Invalid provenance on {name}")
             tag=name.rsplit("-",1)[0]
             contents=load(path.parent/name)
-            if tag=="decisions":
+            if tag in ("decisions", "timed-decisions"):
                 bank.setdefault(tag,{}).update(contents)
             else:
                 bank.setdefault(tag,{}).update({r["id"]:r for r in contents["answers"]})
+                if contents["answers"]:
+                    timings[tag]["calls"] += 1
+                    timings[tag]["questions"] += len(contents["answers"])
+                    timings[tag]["generation_seconds"] += contents["elapsed_s"]
+                    timings[tag]["input_tokens"] += sum(r["input_tokens"] for r in contents["answers"])
+                    info = contents["provenance"]
+                    containers[info["container"]] = {"worker": info["worker"], "gpu": info["gpu"],
+                                                     "load_seconds": info["load_seconds"]}
         for i in m["settings"]["ids"]:
             if i in full:
                 raise ValueError("Repeated ID within launch")
@@ -40,6 +67,17 @@ def read_block(root, block, design, reg, data, models):
             direct3=measured(bank["reference-medium"][i],2)
             direct7=measured(bank["reference-large"][i],5)
             choices=bank["decisions"][i]
+            if i in replay_ids:
+                family = reg["primary"]["family"]
+                original = choices[family]
+                live = bank["timed-decisions"][i]
+                baseline_text, baseline_cost = routed_answer(bank, i, family, original)
+                live_text, live_cost = routed_answer(bank, i, family, live, timed=True)
+                replay_counts["questions"] += 1
+                replay_counts["decision_matches"] += int(original == live)
+                replay_counts["exact_text_matches"] += int(baseline_text == live_text)
+                replay_counts["correctness_disagreements"] += int(score_one(gold, baseline_text)[0] != score_one(gold, live_text)[0])
+                replay_counts["total_live_minus_replay_cost"] += live_cost - baseline_cost
             pred=None
             if reg["primary"]["family"]=="A":
                 key="large" if choices["A"] else "medium"
@@ -75,7 +113,13 @@ def read_block(root, block, design, reg, data, models):
             full[i]=np.stack([pred,direct7,direct3])
     if set(full)!=set(design["ids"]):
         raise ValueError("Missing prespecified questions")
-    return np.stack([full[i] for i in design["ids"]]),audit
+    if replay_counts["questions"] != len(replay_ids) or timings.get("timed-direct7", {}).get("questions", 0) != len(replay_ids):
+        raise ValueError("Incomplete matched timing or replay audit")
+    serving = {"replay": dict(replay_counts), "batches_by_arm": dict(timings), "containers": containers,
+               "matched_gateway_generation_s": sum(v["generation_seconds"] for k, v in timings.items()
+                                                    if k.startswith("timed-") and k != "timed-direct7"),
+               "matched_7b_generation_s": timings.get("timed-direct7", {}).get("generation_seconds", 0)}
+    return np.stack([full[i] for i in design["ids"]]),audit,serving
 
 
 def estimate(v):
@@ -96,6 +140,13 @@ def matched_difference(values):
     return float(b[0]-((1-mix)*lo[0]+mix*hi[0]))
 
 
+def matched_interval(point, resamples):
+    valid = [value for value in resamples if value is not None]
+    outside = len(resamples) - len(valid)
+    return {"paired_gap": point, "outside_bracket_replicates": outside,
+            "ci95": np.quantile(valid, [.025, .975]).tolist() if point is not None and outside == 0 else None}
+
+
 def report(root,repeats=2000):
     design=load(root/"test-design.json")
     reg=load(root/"freeze.json")
@@ -109,7 +160,7 @@ def report(root,repeats=2000):
         models[f]=joblib.load(path)
     data={r["id"]:r for r in read_jsonl(split_file("math","test"))}
     ids=design["ids"]
-    blocks,audits=zip(*(read_block(root,b,design,reg,data,models) for b in range(design["blocks"])))
+    blocks,audits,serving=zip(*(read_block(root,b,design,reg,data,models) for b in range(design["blocks"])))
     matrix=np.stack(blocks)
     summary=estimate(matrix.mean(axis=(0,1)))
     rng=np.random.default_rng(SEED)
@@ -118,7 +169,8 @@ def report(root,repeats=2000):
     def draws(arr,id_samples):
         for run,ix in zip(block_draws,id_samples):
             yield arr[run[:,None],ix[None,:]].mean(axis=(0,1))
-    boot=np.stack([estimate(v) for v in draws(matrix,id_draws)])
+    means = list(draws(matrix, id_draws))
+    boot=np.stack([estimate(v) for v in means])
     bounds=np.quantile(boot,[.025,.975],axis=0)
     names=["accuracy_gap","cost_minus_80pct_7b","cost_ratio","gateway_accuracy","gateway_cost","7b_accuracy","7b_cost"]
     result={"n":len(ids),"blocks":len(blocks),"registry_sha256":sha(root/"freeze.json"),
@@ -130,6 +182,9 @@ def report(root,repeats=2000):
                                    for j in range(len(blocks))] if len(blocks)>1 else []}
     result["qualified"]=bool(reg["qualified_on_dev"] and len(blocks)>1 and bounds[0,0]>-.02 and bounds[1,1]<=0)
     result["limited_run_precision"]=len(blocks)<5
+    result["serving_by_block"] = list(serving)
+    result["primary_minus_matched_blind"] = matched_interval(
+        matched_difference(matrix.mean(axis=(0, 1))), [matched_difference(mean) for mean in means])
     audit_ids=design["audit_ids"]
     if audit_ids and "B" in models:
         if any(set(a)!=set(audit_ids) for a in audits):
@@ -143,10 +198,7 @@ def report(root,repeats=2000):
             v=np.array([[np.stack([a[i][k] for k in ["B",name+"0",name+"1"]]) for i in audit_ids] for a in audits])
             point=matched_difference(v.mean(axis=(0,1)))
             reps=[matched_difference(m) for m in draws(v,ix)]
-            valid=[x for x in reps if x is not None]
-            # An equal-spend CI requires interval support in both tails.
-            audit_res[name]={"paired_gap":point,"outside_bracket_replicates":len(reps)-len(valid),
-                             "ci95":np.quantile(valid,[.025,.975]).tolist() if point is not None and len(valid)==len(reps) else None}
+            audit_res[name]=matched_interval(point, reps)
         cells=Counter()
         for a in audits:
             for i in audit_ids:

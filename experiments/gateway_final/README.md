@@ -52,4 +52,12 @@ Give `policies.py` disjoint train and dev run directories. Choose `--family AB` 
 
 After sizing the evaluation, run `confirm.py lock` with the final sample size, block count, audit size and power/cost rationale. Commit the frozen design before running `confirm.py run`. Each block runs the chosen policy and direct references. The audit includes fresh actions for matched controls. Run `report.py FREEZE_DIRECTORY` only after all scheduled blocks finish. It calculates paired quality and cost intervals over shared questions and launches.
 
-The two local regression checks protect the hindsight budget bound and decision-time information boundary. Run them with `.venv/bin/python -m unittest discover -s experiments/gateway_final -v`.
+Use `precision.py FREEZE --pilot BANK --repeat BANK --counts N ...` to compare sample sizes before locking the design. It estimates question variation from development outcomes and launch variation from the two pilot runs. The simulation includes scenarios with twice the estimated launch variation because two runs give little precision.
+
+Each confirmation block repeats the frozen policy and direct 7B on the first 32 audit IDs, or all audit IDs if fewer. The report compares the fresh policy outputs with replay and records matched generation time. Model startup times appear separately.
+
+Run `audit_bank.py BANK --output PATH` after scoring. Add `--repeat BANK` to compare the same questions across two launch blocks. The audit checks token limits and ID coverage and reports generation time, model loads, and scoring notes.
+
+Use `billing.py --output PATH` with the course workspace profile to capture the latest Modal billing data. Use `--app-id ID` to include an active launch. Each snapshot records project resource costs and the workspace bill for each month of the experiment. Modal can post usage after an app stops.
+
+Run the local analysis checks with `.venv/bin/python -m unittest discover -s experiments/gateway_final -v`.
