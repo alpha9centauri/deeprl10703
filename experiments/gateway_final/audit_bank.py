@@ -27,6 +27,7 @@ def audit_bank(path):
     observed = defaultdict(set)
     stats = defaultdict(Counter)
     containers = {}
+    direct_tokens, restart_records = {}, {}
     for name, fingerprint in manifest["outputs_sha256"].items():
         shard = path / name
         if sha(shard) != fingerprint:
@@ -54,6 +55,11 @@ def audit_bank(path):
             counts["input_tokens"] += answer["input_tokens"]
             counts["output_tokens"] += n
             counts["finished_" + answer["finish"]] += 1
+            if settings["restart"] and i in eligible:
+                if tag == "large-direct":
+                    direct_tokens[i] = answer["token_ids"]
+                elif tag == "large-restart":
+                    restart_records[i] = (expected_cap, answer["token_ids"])
     if set(stats) != set(expected) or any(observed[tag] != wanted for tag, wanted in expected.items()):
         raise ValueError("Raw arm coverage differs from the scheduled and eligible IDs")
     notes = {arm: dict(Counter(row["arms"][arm]["score_note"] or "scored" for row in rows))
@@ -63,6 +69,13 @@ def audit_bank(path):
               "early_stops": stats["medium-prefix"]["finished_stop"],
               "stay_matches_direct_tokens": sum(row["stay_exact_match"] for row in rows),
               "score_notes": notes, "resources_by_arm": stats, "containers": containers}
+    if settings["restart"]:
+        report["capped_direct7_replay"] = {
+            "eligible": len(eligible),
+            "direct7_exceeds_restart_cap": sum(len(direct_tokens[i]) > cap for i, (cap, _) in restart_records.items()),
+            "exact_token_matches_to_live_restart": sum(direct_tokens[i][:cap] == tokens
+                                                       for i, (cap, tokens) in restart_records.items()),
+        }
     return settings, rows, report
 
 

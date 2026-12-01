@@ -1,6 +1,11 @@
 {
   "first": {
     "app_id": "ap-nZaTHNDZdUqkXEtuFSPjoq",
+    "capped_direct7_replay": {
+      "direct7_exceeds_restart_cap": 2,
+      "eligible": 92,
+      "exact_token_matches_to_live_restart": 36
+    },
     "containers": {
       "ta-01M8QDV7KM2XK0VTN6CK0G3W1R": {
         "block": "gw-train-0-0-100",

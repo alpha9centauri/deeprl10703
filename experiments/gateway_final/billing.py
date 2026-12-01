@@ -7,7 +7,7 @@ from decimal import Decimal
 import json
 from pathlib import Path
 
-from modal import Workspace
+from modal import Volume, Workspace
 
 from protocol import ART, load, save
 
@@ -23,16 +23,22 @@ def snapshot(extra_ids):
         raise ValueError(f"Expected the course workspace, found {workspace.name}")
     entries = [load(p) for p in (ART / "accounting").glob("*.json")]
     known = PROBES | set(extra_ids) | {e["app_id"] for e in entries if e.get("app_id")}
+    cache = Volume.from_name("gateway-final-hf-cache", create_if_missing=False)
+    cache.hydrate()
     now = dt.datetime.now(dt.timezone.utc)
     end = now.replace(minute=0, second=0, microsecond=0) + dt.timedelta(hours=1)
     rows = workspace.billing.report(start=START, end=end, resolution="h", tag_names=["project"])
     by_app = defaultdict(Decimal)
+    cache_cost = Decimal(0)
     resources = defaultdict(Decimal)
     project_rows = []
     for row in rows:
-        if row.object_id in known or row.tags.get("project") == "gateway-final":
+        if row.object_id == cache.object_id or row.object_id in known or row.tags.get("project") == "gateway-final":
             project_rows.append(asdict(row))
-            by_app[row.object_id] += row.cost
+            if row.object_id == cache.object_id:
+                cache_cost += row.cost
+            else:
+                by_app[row.object_id] += row.cost
             for resource, cost in row.cost_by_resource.items():
                 resources[resource] += cost
     cycles = {}
@@ -45,7 +51,8 @@ def snapshot(extra_ids):
     hourly = {"A10G": rates["gpu_hour_cost_a10g"], "L40S": rates["gpu_hour_cost_l40s"]}
     return {
         "observed_at_utc": now.isoformat(), "workspace": workspace.name,
-        "project_resource_cost_observed_usd": sum(by_app.values(), Decimal(0)),
+        "project_resource_cost_observed_usd": sum(by_app.values(), cache_cost),
+        "model_cache_volume_id": cache.object_id, "model_cache_cost_observed_usd": cache_cost,
         "project_cost_by_app_usd": dict(by_app), "project_cost_by_resource_usd": dict(resources),
         "app_ids_without_billing_rows_yet": sorted(known - by_app.keys()),
         "gpu_seconds_from_resource_cost": {
