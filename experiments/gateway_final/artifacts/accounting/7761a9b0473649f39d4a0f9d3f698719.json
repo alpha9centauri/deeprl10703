@@ -1,0 +1,12 @@
+{
+  "app_id": "ap-9jgh3yaLbBy044WRCbtTTf",
+  "bound_usd": 4.733951715954168,
+  "elapsed_s": 3288.445235487001,
+  "ended_utc": "2026-12-01T06:32:05.399133+00:00",
+  "hourly_bound_usd": 5.0,
+  "minutes": 105,
+  "name": "gw-test-4-0-1400",
+  "started_utc": "2026-12-01T05:37:16.953811+00:00",
+  "status": "closed",
+  "test": true
+}
