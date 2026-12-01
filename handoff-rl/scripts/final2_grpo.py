@@ -33,6 +33,9 @@ from main1_common import (
 
 EPS_END_STEP = 100
 STATS = {"steps": []}
+# TRL's value for a token vLLM never scored: it zeroes the token's importance
+# correction, where a made-up 0.0 would claim the token had probability 1
+UNSCORED = float("nan")
 
 
 def make_rollout(cfg):
@@ -48,14 +51,19 @@ def make_rollout(cfg):
             return p[0]["content"] if isinstance(p, list) else p
         questions = [user_content(p).split("\n" + INSTRUCTION)[0] for p in prompts]
 
+        # logprobs=0 returns the sampled token's own logprob. TRL multiplies each
+        # completion's loss by exp(sum(policy - sampling logprob)), so without them
+        # every weight collapses to the completion's own probability
         sp = SamplingParams(n=1, temperature=cfg["temperature"], top_p=1.0,
                             max_tokens=cfg["max_completion_length"],
-                            stop=[MARKER], include_stop_str_in_output=False)
+                            stop=[MARKER], include_stop_str_in_output=False,
+                            logprobs=0)
         if not logged["first"]:
             print(f"[SAMPLING/rollout] first request: temperature={sp.temperature} "
                   f"top_p={sp.top_p} top_k={sp.top_k} "
                   f"repetition_penalty={sp.repetition_penalty} "
-                  f"max_tokens={sp.max_tokens} stop={sp.stop} n={sp.n}", flush=True)
+                  f"max_tokens={sp.max_tokens} stop={sp.stop} n={sp.n} "
+                  f"logprobs={sp.logprobs}", flush=True)
             logged["first"] = True
 
         texts = [trainer.processing_class.apply_chat_template(
@@ -71,8 +79,7 @@ def make_rollout(cfg):
             q = questions[pi]
             rec = cfg["by_q"].get(q)
             ids = list(c.token_ids)
-            lps = ([l[t].logprob for l, t in zip(c.logprobs, ids)]
-                   if c.logprobs else [0.0] * len(ids))
+            lps = [l[t].logprob for l, t in zip(c.logprobs, ids)]
             text = c.text
             did = (c.finish_reason == "stop" and c.stop_reason == MARKER)
             forced = False
@@ -81,14 +88,19 @@ def make_rollout(cfg):
                 if brk:
                     cut = rng.choice(brk) + 1
                     text = text[:cut]
+                    sampled = ids
                     ids = trainer.processing_class(
                         text, add_special_tokens=False)["input_ids"]
-                    lps = (lps[:len(ids)] + [0.0] * max(0, len(ids) - len(lps)))[:len(ids)]
+                    # retokenizing the cut text can disagree with what vLLM sampled
+                    # near the cut, and past the first disagreement nothing was scored
+                    same = next((k for k, (a, b) in enumerate(zip(ids, sampled)) if a != b),
+                                min(len(ids), len(sampled)))
+                    lps = lps[:same] + [UNSCORED] * (len(ids) - same)
                     did, forced = True, True
             if did:
                 # the marker is the policy's own action: it stays in the completion
                 ids = ids + marker_ids
-                lps = lps + [0.0] * len(marker_ids)
+                lps = lps + [UNSCORED] * len(marker_ids)
                 ok = bool(rec["big_correct"])
                 big_tok = rec["big_tokens"]
             else:
@@ -111,7 +123,11 @@ def make_rollout(cfg):
                            "marker": MARKER, "big_answer_lookup": rec["big_text"][:900],
                            "big_correct": ok, "small_tokens": small_tok,
                            "big_tokens": big_tok, "cost": cost, "reward": R,
-                           "forced": False},
+                           "forced": False,
+                           # vLLM keeps a stop string's tokens in token_ids on some
+                           # builds; if so, appending marker_ids writes it twice
+                           "vllm_ids_end_with_marker":
+                               list(c.token_ids[-len(marker_ids):]) == marker_ids},
                           open(RUNS / cfg["run_name"] / "example_rollout.json", "w"),
                           indent=2)
                 print("[EXAMPLE] wrote a model-chosen handoff rollout", flush=True)
