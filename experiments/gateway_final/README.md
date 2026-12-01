@@ -54,7 +54,11 @@ After sizing the evaluation, run `confirm.py lock` with the final sample size, b
 
 Use `precision.py FREEZE --pilot BANK --repeat BANK --counts N ...` to compare sample sizes before locking the design. It estimates question variation from development outcomes and launch variation from the two pilot runs. The simulation includes scenarios with twice the estimated launch variation because two runs give little precision.
 
+Run `price_design.py FREEZE --banks BANK ... --rates RATES_JSON --counts N ... --audit A` before selecting the test size. Choose calibration banks with the planned shard size. The price table separates projected compute costs from launch reservations.
+
 Each confirmation block repeats the frozen policy and direct 7B on the first 32 audit IDs, or all audit IDs if fewer. The report compares the fresh policy outputs with replay and records matched generation time. Model startup times appear separately.
+
+Run `figures.py FREEZE` to draw the development results. Run it again after confirmation to draw the per-block results and pooled intervals.
 
 Run `audit_bank.py BANK --output PATH` after scoring. Add `--repeat BANK` to compare the same questions across two launch blocks. The audit checks token limits and ID coverage and reports generation time, model loads, and scoring notes.
 

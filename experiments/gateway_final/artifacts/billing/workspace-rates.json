@@ -1,0 +1,10 @@
+{
+  "gpu_hour_cost_a10g": "1.10000",
+  "gpu_hour_cost_l40s": "1.95000",
+  "cpu_hour_cost": "0.04730",
+  "mem_gib_hour_cost": "0.00800",
+  "volume_storage_gib_month_cost": "0.09000",
+  "egress_gib_cost": "0.04000",
+  "workspace": "connorcarpenter15",
+  "observed_at_utc": "2026-12-01T00:07:14.339092+00:00"
+}

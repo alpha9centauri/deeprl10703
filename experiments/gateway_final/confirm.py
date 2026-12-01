@@ -14,6 +14,12 @@ from modal_worker import app, Worker
 from policies import decide
 
 
+def confirmation_sources():
+    return [HERE / name for name in ("confirm.py", "collect.py", "modal_worker.py", "protocol.py",
+                                     "policies.py", "score_branches.py", "report.py")] + [
+        ROOT / "scripts" / name for name in ("common.py", "score.py")]
+
+
 def checkpoint_states(rows, prefixes):
     states = []
     for row in rows:
@@ -45,8 +51,7 @@ def lock(args):
               "unique_n_80pct_power_at_true_gap":power,"power_scope":"question variation only",
               "rationale":args.rationale,"locked_utc":now(),"git":subprocess.check_output(
                   ["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
-              "source_hashes":{p.name:sha(p) for p in [Path(__file__),HERE/"modal_worker.py",
-                              HERE/"protocol.py",HERE/"policies.py",ROOT/"scripts/common.py"]}}
+              "source_hashes":{p.name:sha(p) for p in confirmation_sources()}}
     save(design_path,design)
 
 
@@ -56,8 +61,8 @@ def run(args):
     reg = load(args.freeze/"freeze.json")
     if sha(args.freeze/"freeze.json")!=design["freeze_sha256"] or sha(split_file("math","test"))!=design["source_sha256"]:
         raise ValueError("Frozen registry or test contents changed")
-    for path in [Path(__file__),HERE/"modal_worker.py",HERE/"protocol.py",HERE/"policies.py",ROOT/"scripts/common.py"]:
-        if design["source_hashes"][path.name] != sha(path):
+    for path in confirmation_sources():
+        if path.name in design["source_hashes"] and design["source_hashes"][path.name] != sha(path):
             raise ValueError(f"Frozen runtime changed: {path}")
     if not 0<=args.block<design["blocks"] or min(args.shard,args.minutes,args.count)<=0 or args.offset<0:
         raise ValueError("Invalid execution block")

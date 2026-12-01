@@ -6,7 +6,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 
-from protocol import ROOT, SEED, load, save, sha
+from protocol import HERE, ROOT, SEED, load, save, sha
 from common import read_jsonl,split_file
 from policies import decide
 from score import score_one
@@ -152,6 +152,10 @@ def report(root,repeats=2000):
     reg=load(root/"freeze.json")
     if design["freeze_sha256"]!=sha(root/"freeze.json") or design["source_sha256"]!=sha(split_file("math","test")):
         raise ValueError("Registry or split changed")
+    for name, expected in design["source_hashes"].items():
+        path = (ROOT / "scripts" if name in ("common.py", "score.py") else HERE) / name
+        if sha(path) != expected:
+            raise ValueError(f"Source changed after the design was locked: {name}")
     models={}
     for f,h in reg["models_sha256"].items():
         path=root/f"{f}.joblib"
