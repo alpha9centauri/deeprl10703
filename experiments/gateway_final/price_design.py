@@ -1,6 +1,7 @@
 """Price shared-ID confirmation blocks using measured batch times and workspace rates."""
 import argparse
 from collections import defaultdict
+from decimal import Decimal
 import math
 from pathlib import Path
 
@@ -10,6 +11,7 @@ import numpy as np
 from protocol import ART, load, save, sha
 from policies import decide, read_scored
 from collect import CONSERVATIVE_HOURLY_USD
+from reconcile import buffered_cost
 
 
 def price(freeze, banks, rates, counts, blocks, audit, shard):
@@ -80,9 +82,11 @@ def price(freeze, banks, rates, counts, blocks, audit, shard):
         minutes = math.ceil(1.2 * sum(seconds.values()) / 60 + 2)
         gross = 1.2 * sum((seconds[w] + 120) * per_hour[w] / 3600 for w in seconds)
         reservation = (minutes + 2) * CONSERVATIVE_HOURLY_USD / 60
+        settled_forecast = min(reservation, float(buffered_cost(Decimal(str(gross)))))
         for k in blocks:
             designs.append({"count": n, "blocks": k, "audit": audit_n, "minutes_per_block": minutes,
                             "projected_compute_usd": gross * k, "initial_reservation_usd_per_block": reservation,
+                            "peak_reservation_with_settled_prior_blocks_usd": (k - 1) * settled_forecast + reservation,
                             "sum_of_initial_reservations_usd": reservation * k})
     return {"freeze_sha256": sha(freeze / "freeze.json"), "shard": shard,
             "calibration_app_ids": [load(p / "manifest.json")["app_id"] for p in banks],

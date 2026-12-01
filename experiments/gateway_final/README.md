@@ -64,4 +64,6 @@ Run `audit_bank.py BANK --output PATH` after scoring. Add `--repeat BANK` to com
 
 Use `billing.py --output PATH` with the course workspace profile to capture the latest Modal billing data. Use `--app-id ID` to include an active launch. Each snapshot records project resource costs and the workspace bill for each month of the experiment. Modal can post usage after an app stops.
 
+Save billing snapshots in `artifacts/billing/`. Between launches, use `reconcile.py` to update closed reservations. A reduction requires two matching resource reports at least ten minutes apart, both observed at least ten minutes after shutdown. The updated estimate retains the greater of 20% or $0.05 above observed usage. Each new launch still reserves its full compute estimate.
+
 Run the local analysis checks with `.venv/bin/python -m unittest discover -s experiments/gateway_final -v`.

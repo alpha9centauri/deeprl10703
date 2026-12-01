@@ -97,6 +97,7 @@ def run(args):
         save(mp,{"settings":info,"status":"planned"})
     with reserve(args.minutes,True,name) as usage, modal.enable_output(), app.run(name=name):
         usage["app_id"]=app.app_id
+        save(mp, {"settings": info, "status": "collecting", "app_id": app.app_id, "started_utc": now()})
         app.set_tags({"project":"gateway-final","split":"test","block":str(args.block)})
         workers={w:Worker.with_options(gpu=MODAL_GPUS[w],cpu=(2,4),memory=(8192,32768))(
             worker=w,revision=rev,block=name) for w,rev in REVISIONS.items()}
