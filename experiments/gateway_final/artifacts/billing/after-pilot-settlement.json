@@ -1,0 +1,168 @@
+{
+  "app_ids_without_billing_rows_yet": [
+    "ap-EPyK9W0d2jxfXAvzWlWqWH"
+  ],
+  "gpu_hourly_rates_usd": {
+    "A10G": "1.10000",
+    "L40S": "1.95000"
+  },
+  "gpu_seconds_from_resource_cost": {
+    "A10G": "981.9054",
+    "L40S": "1056.495932307692307692307692"
+  },
+  "hourly_project_rows": [
+    {
+      "cost": "0.00492947",
+      "cost_by_resource": {
+        "CPU": "0.00449329",
+        "Memory": "0.00019602",
+        "Network Egress": "0.00024016"
+      },
+      "description": "gw-train-0-0-100",
+      "environment_name": "main",
+      "interval_start": "2026-11-29 03:00:00+00:00",
+      "object_id": "ap-Rk4pkthxQUdvZ1uxjWM08T",
+      "tags": {}
+    },
+    {
+      "cost": "0.00064166",
+      "cost_by_resource": {
+        "A10G": "0.00061095",
+        "CPU": "0.00002627",
+        "Memory": "0.00000444"
+      },
+      "description": "gateway-a10-access-check",
+      "environment_name": "main",
+      "interval_start": "2026-11-30 22:00:00+00:00",
+      "object_id": "ap-1lLjYvUZ56PG5YzT1SGhRG",
+      "tags": {}
+    },
+    {
+      "cost": "0.29374771",
+      "cost_by_resource": {
+        "A10G": "0.09756938",
+        "CPU": "0.01690434",
+        "L40S": "0.14516671",
+        "Memory": "0.01044121",
+        "Network Egress": "0.02366607"
+      },
+      "description": "gw-train-0-0-100",
+      "environment_name": "main",
+      "interval_start": "2026-11-30 23:00:00+00:00",
+      "object_id": "ap-nZaTHNDZdUqkXEtuFSPjoq",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "0.25212235",
+      "cost_by_resource": {
+        "A10G": "0.10651316",
+        "CPU": "0.01521386",
+        "L40S": "0.12025010",
+        "Memory": "0.01014380",
+        "Network Egress": "0.00000144"
+      },
+      "description": "gw-dev-0-0-100",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 00:00:00+00:00",
+      "object_id": "ap-JFKQLAlKmMBkNFlNRoRD0S",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "0.34150248",
+      "cost_by_resource": {
+        "A10G": "0.09533316",
+        "CPU": "0.01880445",
+        "L40S": "0.21476798",
+        "Memory": "0.01259545",
+        "Network Egress": "0.00000144"
+      },
+      "description": "gw-train-1-0-100",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 00:00:00+00:00",
+      "object_id": "ap-Ka8RUFSWP5TQoBIDetKhvY",
+      "tags": {
+        "project": "gateway-final"
+      }
+    },
+    {
+      "cost": "0.09957333",
+      "cost_by_resource": {
+        "CPU": "0.00446725",
+        "L40S": "0.09208384",
+        "Memory": "0.00302224",
+        "Network Egress": "1E-8"
+      },
+      "description": "gw-train-0-0-100",
+      "environment_name": "main",
+      "interval_start": "2026-12-01 00:00:00+00:00",
+      "object_id": "ap-nZaTHNDZdUqkXEtuFSPjoq",
+      "tags": {
+        "project": "gateway-final"
+      }
+    }
+  ],
+  "local_compute_reservation_usd": 4.655690949898611,
+  "model_cache_cost_observed_usd": "0",
+  "model_cache_volume_id": "vo-ig2wNjGjxdsXXfx9xWGVTD",
+  "observed_at_utc": "2026-12-01T00:26:15.067993+00:00",
+  "project_cost_by_app_usd": {
+    "ap-1lLjYvUZ56PG5YzT1SGhRG": "0.00064166",
+    "ap-JFKQLAlKmMBkNFlNRoRD0S": "0.25212235",
+    "ap-Ka8RUFSWP5TQoBIDetKhvY": "0.34150248",
+    "ap-Rk4pkthxQUdvZ1uxjWM08T": "0.00492947",
+    "ap-nZaTHNDZdUqkXEtuFSPjoq": "0.39332104"
+  },
+  "project_cost_by_resource_usd": {
+    "A10G": "0.30002665",
+    "CPU": "0.05990946",
+    "L40S": "0.57226863",
+    "Memory": "0.03640316",
+    "Network Egress": "0.02390912"
+  },
+  "project_resource_cost_observed_usd": "0.99251700",
+  "workspace": "connorcarpenter15",
+  "workspace_billing_cycles": {
+    "2026-11": {
+      "adjustments": {
+        "Credits": "-0.32000000",
+        "Free Storage": "-0E-8",
+        "Network Egress Allowance": "-0.02800872",
+        "Plan Cost": "0E-8",
+        "Reservation Adjustment": "-0E-8"
+      },
+      "billed_cost": "0E-8",
+      "end": "2026-12-01 00:00:00+00:00",
+      "metered_cost": "0.34800872",
+      "metered_cost_breakdown": {
+        "Ephemeral Apps": "0.31769940",
+        "LLM Tokens": "0E-8",
+        "Network Egress": "0.02800872",
+        "Volumes": "0E-8"
+      },
+      "start": "2026-11-01 00:00:00+00:00"
+    },
+    "2026-12": {
+      "adjustments": {
+        "Credits": "-0.73000000",
+        "Free Storage": "-0E-8",
+        "Network Egress Allowance": "-0.00000288",
+        "Plan Cost": "0E-8",
+        "Reservation Adjustment": "-0E-8"
+      },
+      "billed_cost": "0E-8",
+      "end": "2027-01-01 00:00:00+00:00",
+      "metered_cost": "0.73000288",
+      "metered_cost_breakdown": {
+        "Ephemeral Apps": "0.73482220",
+        "LLM Tokens": "0E-8",
+        "Network Egress": "0.00000288",
+        "Volumes": "0E-8"
+      },
+      "start": "2026-12-01 00:00:00+00:00"
+    }
+  }
+}
