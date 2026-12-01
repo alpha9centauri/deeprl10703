@@ -1,5 +1,8 @@
 # The RL research program, from first principles
 
+> **Superseded** by `experiments/rl_cooperation/EXPERIMENTS.md` (2026-12-01), which folds in E1's
+> results and a revised set of research questions. Kept for the record.
+
 2026-12-01. A step back from any one teammate's setup: what the project is trying to show,
 which RL questions follow from it, and the experiments that would answer them.
 

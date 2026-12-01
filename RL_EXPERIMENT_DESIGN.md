@@ -1,5 +1,8 @@
 # Training a collaborator: the RL experiment
 
+> **Superseded** by `experiments/rl_cooperation/EXPERIMENTS.md` (2026-12-01), which folds in E1's
+> results and a revised set of research questions. Kept for the record.
+
 Draft design, 2026-12-01. To be frozen as a preregistration before any training run.
 
 ## 1. The question

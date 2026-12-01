@@ -1,8 +1,8 @@
 # RL cooperation experiments
 
 Cady's RL experiments on learned handoffs, kept self-contained: own code, own Python
-environment, own Modal app and volume. The research questions and the order of the
-experiments are in `RL_RESEARCH_PROGRAM.md` at the repo root.
+environment, own Modal app and volume. The questions, the deep RL
+components and the methodology of every experiment are in `EXPERIMENTS.md`.
 
 The only thing read from outside this folder is the frozen Week 5 data in `data/splits/`.
 The prompt, generation settings and scorer in `common.py` are copies of the repository's,
