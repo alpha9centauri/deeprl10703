@@ -93,7 +93,31 @@ def train(run_name, adapter_run, lam, seed, lr=1e-4, steps=100, loss_type=None,
         cmd += ["--loss-type", loss_type]
     if dual_target is not None:
         cmd += ["--dual-target", str(dual_target)]
-    return _run(cmd, run_name)
+    return {**_run(cmd, run_name), **diagnostics(run_name)}
+
+
+def diagnostics(run_name):
+    """What every GRPO run must report: the importance ratio, the collapse guard, the path."""
+    import json
+    run_dir = Path("/out/runs") / run_name
+    out = {}
+    stats_path, log_path = run_dir / "rollout_stats.json", run_dir / "log_history.json"
+    if stats_path.exists():
+        steps = json.loads(stats_path.read_text())["steps"]
+        bad = [s["mean_completion_tokens"] < 50 or s["acc"] < 0.4 for s in steps]
+        run = best = 0
+        for b in bad:
+            run = run + 1 if b else 0
+            best = max(best, run)
+        out.update(steps=len(steps), collapse_guard_tripped=best >= 10,
+                   handoff_rate_path=[round(s["handoffs"] / s["n"], 3) for s in steps],
+                   lam_path=[round(s["lam"], 3) for s in steps],
+                   mean_cost_path=[round(s["mean_cost"]) for s in steps])
+    if log_path.exists():
+        ratios = [e["sampling/importance_sampling_ratio/mean"] for e in json.loads(log_path.read_text())
+                  if "sampling/importance_sampling_ratio/mean" in e]
+        out["is_ratio_mean"] = float(sum(ratios) / len(ratios)) if ratios else None
+    return out
 
 
 @app.function(image=image, gpu="L40S", volumes=VOLUMES, timeout=TIMEOUT)
@@ -146,9 +170,40 @@ def warmups():
         print(f"\n== {r['run']} exit {r['exit']}\n" + "\n".join(r["tail"]))
 
 
+def _report(r):
+    print(f"\n== {r['run']} exit {r['exit']}  IS ratio {r.get('is_ratio_mean')}  "
+          f"collapse {r.get('collapse_guard_tripped')}")
+    for k in ("handoff_rate_path", "lam_path", "mean_cost_path"):
+        if k in r:
+            print(f"   {k}: {r[k]}")
+    if r["exit"] != 0:
+        print("\n".join(r["tail"]))
+
+
 @app.local_entrypoint()
-def smoke(adapter_run: str = "warmup-W_R", steps: int = 4):
-    """A few real-sized GRPO steps: does it run, and is the importance ratio about 1?"""
-    r = train.remote("smoke-grpo", adapter_run, lam=0.3, seed=0, steps=steps,
-                     ckpt_every=steps)
-    print(f"\n== {r['run']} exit {r['exit']}\n" + "\n".join(r["tail"]))
+def smoke(steps: int = 3):
+    """Every training code path for a few real-sized steps, plus an evaluation check."""
+    from common import read_jsonl, split_path
+    configs = [("smoke-v1", dict(adapter_run="warmup-W_R")),
+               ("smoke-v3", dict(adapter_run="warmup-W_R", credit="decoupled")),
+               ("smoke-solver", dict(adapter_run="warmup-W_0", mode="solver_only")),
+               ("smoke-dual", dict(adapter_run="warmup-W_R", dual_target=1000))]
+    calls = [train.spawn(name, lam=0.3, seed=0, steps=steps, ckpt_every=steps, **kw)
+             for name, kw in configs]
+    rows = [{"id": r["id"], "question": r["question"]}
+            for r in read_jsonl(split_path("math", "dev"))[:32]]
+    evals = [evaluate.spawn("warmup-W_R", ["adapter"], rows, "dev", blocked)
+             for blocked in (False, True)]
+    for call in calls:
+        _report(call.get())
+    for call in evals:
+        print(call.get())
+
+
+@app.local_entrypoint()
+def pilot(steps: int = 25):
+    """The preregistered learning-rate pilot: V1, lambda 0.3, seed 0, at 1e-4 and 2e-5."""
+    calls = [train.spawn(f"pilot-lr{lr}", "warmup-W_R", lam=0.3, seed=0, lr=lr, steps=steps,
+                         ckpt_every=steps) for lr in (1e-4, 2e-5)]
+    for call in calls:
+        _report(call.get())
