@@ -146,3 +146,37 @@ Rows are across-seed means at each run's dev-selected checkpoint (E6a: ckpt-100)
 
 Test evaluation of each run's dev-selected checkpoint, once, launched 03:20
 (`modal_train.py::evals --split test`).
+
+## Wave 1 on test: the preregistered tests (2026-12-02)
+
+Each run was evaluated once on test (4,500), at its dev-selected checkpoint. Tests computed
+by `deep/wave1_tests.py` into `wave1_tests.json`. Rewards are × 100, and intervals are
+across 3 seeds.
+
+| test | result | predicted | |
+|---|---|---|---|
+| **H2.1 to H2.3**, handoff rate higher at λ 0.1 than at 1.0 | 0.0% at both λ in all 18 runs, for every variant: swing 0 | swings of 20, 40 and 55 points; V2 and V3 resolve | **not resolved**; V2 and V3 outside their ranges |
+| V3 regret against A1, λ 0.3 | +0.60 | +0.5 (−1 to +2) | as predicted |
+| **H4**, E4a (V3, chosen on dev) minus E2's V3, λ 0.3 | +0.47 [−0.78, +1.72]; paired bootstrap [−0.30, +1.24] | +0.8, interval includes 0 | as predicted. Both hand off on under 0.2% of test, so this compares two solvers |
+| **H5.L1 to L5**, joint (V2, chosen on dev) minus solver-only, solo accuracy | −1.5, −1.5, −0.9, +0.1, +0.7 points; Holm p ≥ 0.40 | none resolved | as predicted. Neither curriculum nor learned helplessness |
+| **H6**, E6a test cost within 15% of B | 0 of 6: cost 593 to 648 against 1,000 and 615 against 1,800 | holds | **fails** |
+| E6a final λ | 0 in 5 of 6 runs, 0.02 in one | 0.45 (B 1,000), 0.25 (B 1,800) | outside both ranges |
+
+**By arm, test, at each arm's λ:**
+
+| | λ 0.1 | λ 0.3 | λ 1.0 |
+|---|---|---|---|
+| E2 minus never asking (V1 / V2 / V3) | −1.0 / −1.0 / −0.4 | — / −0.7 / −0.7 | +0.7 / +0.1 / −1.0 |
+| E2 regret against A1 | 12.4 / 12.3 / 11.8 | — / 0.6 / 0.6 | −0.7 / −0.1 / +1.0 |
+| E2 regret against the hindsight oracle | about 21.5 | about 17.5 | 5.3 to 7.1 |
+
+**What test adds to dev.**
+
+- **Every trained policy is a solver that never asks.** The few points of difference from
+  never asking come from the solver. RL-trained solo accuracy is 53.0 to 55.2 against the
+  base model's 55.7, so 100 steps at lr 2e-5 cost about a point of accuracy rather than
+  adding one.
+- **E5's question, better or lazier, has no answer here.** The handoff disappeared early,
+  so joint training never had a partner to lean on.
+- **E6a's budget was never binding.** Dual ascent cannot push λ below 0, and at λ = 0 the
+  policy still stopped handing off, so spending stayed at the solver's own cost.

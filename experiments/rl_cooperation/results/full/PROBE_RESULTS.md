@@ -113,7 +113,7 @@ none of it is reachable by a decision made before the 7B has answered:
 |---|---|
 | the question, E1's A1 | −0.1 |
 | the attempt's logprobs, E1's S3 | +1.1 |
-| GRPO on the 1.5B (wave 1) | about 0 on dev, where it learns never to hand off; test scoring pending |
+| GRPO on the 1.5B (wave 1) | −0.7 (V2 and V3): it learns never to hand off |
 | the 1.5B's hidden states, during or after its answer | −1.1 (best dev-chosen) |
 | plus the 7B's read of the question, charged | −0.2 |
 | plus the 7B's read of the question, free | +1.0 |
