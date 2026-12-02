@@ -34,6 +34,7 @@ image = (
                     "math-verify==0.9.0", "latex2sympy2_extended==1.11.0")
     .env({"HF_XET_HIGH_PERFORMANCE": "1", "HANDOFF_RUNS": "/out/runs",
           "PYTORCH_ALLOC_CONF": "expandable_segments:True"})
+    .add_local_file(str(ROOT / "common.py"), "/root/common.py")
     .add_local_dir(str(HERE), "/root/deep", ignore=["__pycache__"])
     .add_local_dir(str(ROOT / "data" / "deep"), "/root/data", ignore=["runs"])
 )
