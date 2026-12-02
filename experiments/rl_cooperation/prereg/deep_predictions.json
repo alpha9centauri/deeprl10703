@@ -1,0 +1,21 @@
+{
+  "e2_v1_rate_swing_dev_points": 20,
+  "e2_v2_rate_swing_dev_points": 40,
+  "e2_v3_rate_swing_dev_points": 55,
+  "e2_h21_v1_resolved": false,
+  "e2_h22_v2_resolved": true,
+  "e2_h23_v3_resolved": true,
+  "e2_v3_regret_vs_a1_reward_x100_test_lam0.3": 0.5,
+  "e3_restart_minus_continue_small_wrong_points": 12,
+  "e3_continue_token_saving_small_right": 0.45,
+  "e3_draft_minus_continue_small_wrong_points": 8,
+  "e4a_mid_solution_share_end": 0.65,
+  "e4_h4_reward_x100_test_lam0.3": 0.8,
+  "e4_h4_interval_excludes_zero": false,
+  "e5_joint_minus_solver_level5_points": -1.5,
+  "e5_joint_minus_solver_levels34_points": 0.5,
+  "e5_any_level_resolved": false,
+  "e6a_final_lambda_b1000": 0.45,
+  "e6a_final_lambda_b1800": 0.25,
+  "e6_h6_holds": true
+}
