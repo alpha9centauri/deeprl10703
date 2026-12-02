@@ -351,10 +351,17 @@ def make_rollout(cfg):
               f"(k1 {kl_k1:+.5f})", flush=True)
         json.dump(STATS, open(RUNS / cfg["run_name"] / "rollout_stats.json", "w"),
                   indent=2)
+        # V3 needs each completion's reward and handoff, in batch order (deep/credit.py)
+        trainer._handoff_batch = {"rewards": rewards, "handoff": [m["handoff"] for m in meta]}
         return {"prompt_ids": prompt_ids, "completion_ids": completion_ids,
                 "logprobs": logprobs, "precomputed_reward": rewards}
 
     return rollout
+
+
+def tokenizer_for_marker(model_id):
+    from transformers import AutoTokenizer
+    return AutoTokenizer.from_pretrained(model_id)(MARKER, add_special_tokens=False)["input_ids"]
 
 
 def main():
@@ -384,10 +391,16 @@ def main():
     ap.add_argument("--dual-target", type=float, default=None,
                     help="mean cost budget; lambda then follows dual ascent from --lam")
     ap.add_argument("--dual-lr", type=float, default=0.5)
+    ap.add_argument("--credit", choices=["standard", "decoupled"], default="standard",
+                    help="decoupled is V3, deep/credit.py; it runs under loss_type grpo")
     ap.add_argument("--ckpt-every", type=int, default=100)
     ap.add_argument("--seed", type=int, default=50204)
     ap.add_argument("--run-name", required=True)
     args = ap.parse_args()
+    if args.credit == "decoupled":
+        if args.loss_type not in (None, "grpo"):
+            raise SystemExit("decoupled credit is defined under loss_type grpo")
+        args.loss_type = "grpo"
 
     # read at the first allocation, so it must be set before CUDA is touched;
     # the KL forwards run beside vLLM with ~1.5 GiB spare and fragmentation is
@@ -468,7 +481,12 @@ def main():
 
     torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
-    trainer = GRPOTrainer(model=model, reward_funcs=reward_precomputed, args=gcfg,
+    if args.credit == "decoupled":
+        from credit import decoupled_trainer
+        Trainer = decoupled_trainer(len(tokenizer_for_marker(SMALL_MODEL)))
+    else:
+        Trainer = GRPOTrainer
+    trainer = Trainer(model=model, reward_funcs=reward_precomputed, args=gcfg,
                           train_dataset=train_ds, rollout_func=rollout,
                           callbacks=[Ckpt()])
     trainer.train()
@@ -483,7 +501,8 @@ def main():
                "prompts_per_step": args.prompts_per_step,
                "num_generations": args.num_generations,
                "mode": args.mode, "dual_target": args.dual_target,
-               "dual_lr": args.dual_lr, "final_lam": cfg["lam"], "seed": args.seed},
+               "dual_lr": args.dual_lr, "final_lam": cfg["lam"], "credit": args.credit,
+               "seed": args.seed},
               open(out / "train_summary.json", "w"), indent=2)
     print(f"[DONE] {args.run_name}: {args.steps} steps, {wall/60:.1f} min "
           f"({wall/max(args.steps,1):.1f} s/step), peak {peak:.2f} GiB")

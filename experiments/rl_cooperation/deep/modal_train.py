@@ -79,20 +79,62 @@ def warmup(targets, run_name):
 
 @app.function(image=image, gpu="A100-80GB", volumes=VOLUMES, timeout=TIMEOUT)
 def train(run_name, adapter_run, lam, seed, lr=1e-4, steps=100, loss_type=None,
-          mode="joint", dual_target=None, prompts_per_step=8, num_generations=8,
-          micro_batch=4, ckpt_every=25):
+          mode="joint", dual_target=None, credit="standard", prompts_per_step=8,
+          num_generations=8, micro_batch=4, ckpt_every=25):
     cmd = ["python", "grpo.py", "--adapter", f"/out/runs/{adapter_run}/adapter",
            "--lam", str(lam), "--c-big", str(C_BIG), "--pool", "/root/data/pool.jsonl",
            "--mode", mode, "--steps", str(steps), "--prompts-per-step", str(prompts_per_step),
            "--num-generations", str(num_generations), "--micro-batch", str(micro_batch),
            "--temperature", "0.9", "--max-completion-length", "2048", "--lr", str(lr),
            "--beta", "0.04", "--ckpt-every", str(ckpt_every), "--seed", str(seed),
-           "--run-name", run_name]
+           "--run-name", run_name, "--credit", credit]
     if loss_type:
         cmd += ["--loss-type", loss_type]
     if dual_target is not None:
         cmd += ["--dual-target", str(dual_target)]
     return _run(cmd, run_name)
+
+
+@app.function(image=image, gpu="L40S", volumes=VOLUMES, timeout=TIMEOUT)
+def evaluate(run_name, checkpoints, rows, split, blocked=False):
+    """Greedy answers for every checkpoint of one run, one vLLM engine for all of them.
+
+    rows carry id and question. Blocked bans the marker with bad_words, for E5's solo
+    accuracy; otherwise generation stops at the marker and the text before it is kept, so
+    a handoff's position is the length of that text. Scoring is local, in score_eval.py,
+    against E1's cached 7B answers.
+    """
+    import json
+    sys.path.insert(0, "/root/deep")
+    from main1_common import INSTRUCTION, MARKER, SMALL_MODEL
+    from transformers import AutoTokenizer
+    from vllm import LLM, SamplingParams
+    from vllm.lora.request import LoRARequest
+
+    tok = AutoTokenizer.from_pretrained(SMALL_MODEL)
+    prompts = [tok.apply_chat_template([{"role": "user", "content": f"{r['question']}\n{INSTRUCTION}"}],
+                                       tokenize=False, add_generation_prompt=True) for r in rows]
+    llm = LLM(model=SMALL_MODEL, enable_lora=True, max_lora_rank=16, max_model_len=4096,
+              gpu_memory_utilization=0.85, generation_config="vllm")
+    sp = (SamplingParams(temperature=0.0, max_tokens=2048, bad_words=[MARKER]) if blocked else
+          SamplingParams(temperature=0.0, max_tokens=2048, stop=[MARKER],
+                         include_stop_str_in_output=False))
+    tag = f"{split}_blocked" if blocked else split
+    out_dir = Path("/out/evals") / run_name / tag
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for k, ckpt in enumerate(checkpoints, start=1):
+        lora = LoRARequest(f"{run_name}-{ckpt}", k, f"/out/runs/{run_name}/{ckpt}")
+        outs = llm.generate(prompts, sp, lora_request=lora, use_tqdm=False)
+        recs = []
+        for r, o in zip(rows, outs):
+            c = o.outputs[0]
+            hand = (not blocked) and c.finish_reason == "stop" and c.stop_reason == MARKER
+            recs.append({"id": r["id"], "ckpt": ckpt, "handoff": hand, "output": c.text,
+                         "tokens_written": len(tok(c.text, add_special_tokens=False)["input_ids"]),
+                         "finish_reason": c.finish_reason})
+        (out_dir / f"{ckpt}.jsonl").write_text("".join(json.dumps(x) + "\n" for x in recs))
+        out_volume.commit()
+    return {"run": run_name, "split": tag, "checkpoints": checkpoints}
 
 
 @app.local_entrypoint()
