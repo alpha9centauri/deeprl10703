@@ -123,7 +123,7 @@ rare action.
 |---|---|
 | Handoff | at the start only, restart (a two-way choice, so the optimum is computable) |
 | Start policy | supervised warm-up on rescue labels from E1's cache: hand off when the 1.5B is wrong and the 7B is right. Shared by every arm |
-| λ | 0.1 and 1.0, plus 0.3 if budget allows |
+| λ | V1 at 0.1 and 1.0; V2 and V3 at 0.1, 0.3 and 1.0 (as preregistered) |
 | Seeds | 3 per cell |
 | Steps | 50 to 100, checkpoints at 25, 50 and 100, selected on dev by a rule fixed in advance |
 
@@ -151,8 +151,8 @@ his runs count as those arms, and E2 adds V3, the seeds and the oracle analysis.
 **Why rate tracking is primary.** E1 found the question carries little signal, so reward
 differences between arms at the start will be small. The rate still has to move with λ.
 
-**Cost.** About 1 to 1.5 A100-hours per run. 18 runs for V1 to V3 × 2 λ × 3 seeds, about
-10 of them new if Varun's arms count.
+**Cost.** About 1 to 1.5 A100-hours per run. 24 runs: V1 × 2 λ, V2 and V3 × 3 λ, 3 seeds
+each. Fewer are new if Varun's matching V1 and V2 arms count.
 
 ---
 
@@ -313,7 +313,7 @@ setup, and a **stretch** part that starts only if the core is running by a fixed
 |---|---|
 | done | E0, mostly; E1 |
 | **Dec 2** | E3 generation on Modal (about 1.5 GPU-h). **One preregistration covering E2, E4, E5 and E6, committed before any training.** Port GRPO to Modal and smoke-test it, checking the importance-sampling ratio is about 1. Build both warm-ups. Implement V3 |
-| **Dec 3** | Wave 1, in parallel: E2 (V1 to V3 × λ 0.1 and 1.0 × 3 seeds), E5's solver-only arm, E4a, E6a. E4a and E6a use V2 and V3 rather than waiting for E2's verdict |
+| **Dec 3** | Wave 1, in parallel: E2 (24 runs), E5's solver-only arm, E4a, E6a. E4a and E6a use V2 and V3 rather than waiting for E2's verdict |
 | **Dec 4** | Wave 1 finishes; dev selection. Wave 2: E4b and E6b, if their cut lines are met. E5 evaluation on every checkpoint so far |
 | **Dec 5** | Wave 2 finishes. Remaining E5 evaluations. Anything that failed is rerun once, and only once |
 | **Dec 6** | Test evaluation of every selected policy, once |
@@ -323,13 +323,13 @@ setup, and a **stretch** part that starts only if the core is running by a fixed
 
 | | runs |
 |---|---|
-| E2 | 18, or about 10 if Varun's matching arms count |
+| E2 | 24, fewer if Varun's matching arms count |
 | E5 solver-only | 3 |
 | E4a | 6 |
 | E6a | 6 |
 | E4b, stretch | 3 |
 | E6b, stretch | 3 |
-| **total** | **about 30 to 40 runs, 40 to 55 A100-hours**, plus about 10 GPU-hours of evaluation |
+| **total** | **about 39 core runs plus 6 stretch, 50 to 65 A100-hours**, plus about 10 GPU-hours of evaluation |
 
 In wall-clock time that is two waves of about 15 to 20 parallel containers on Modal. Check
 the dashboard's current A100 rate before launching wave 1; Colab and the lab GPUs can take
