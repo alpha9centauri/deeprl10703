@@ -51,9 +51,9 @@ def _run(cmd, run_name):
     """Run a vendored script, record the environment, and keep the volume current."""
     run_dir = Path("/out/runs") / run_name
     run_dir.mkdir(parents=True, exist_ok=True)
-    freeze = subprocess.run(["uv", "pip", "freeze", "--python", sys.executable],
-                            capture_output=True, text=True).stdout
-    (run_dir / "env.txt").write_text(freeze)
+    from importlib.metadata import distributions
+    (run_dir / "env.txt").write_text("\n".join(sorted(
+        f"{d.metadata['Name']}=={d.version}" for d in distributions())) + "\n")
     (run_dir / "command.txt").write_text(" ".join(cmd) + "\n")
     stop = threading.Event()
 
@@ -74,7 +74,7 @@ def _run(cmd, run_name):
 
 @app.function(image=image, gpu="L40S", volumes=VOLUMES, timeout=TIMEOUT)
 def warmup(targets, run_name):
-    return _run(["python", "warmup.py", "--targets", f"/root/data/{targets}.jsonl",
+    return _run([sys.executable, "warmup.py", "--targets", f"/root/data/{targets}.jsonl",
                  "--run-name", run_name], run_name)
 
 
@@ -82,7 +82,7 @@ def warmup(targets, run_name):
 def train(run_name, adapter_run, lam, seed, lr=1e-4, steps=100, loss_type=None,
           mode="joint", dual_target=None, credit="standard", prompts_per_step=8,
           num_generations=8, micro_batch=4, ckpt_every=25):
-    cmd = ["python", "grpo.py", "--adapter", f"/out/runs/{adapter_run}/adapter",
+    cmd = [sys.executable, "grpo.py", "--adapter", f"/out/runs/{adapter_run}/adapter",
            "--lam", str(lam), "--c-big", str(C_BIG), "--pool", "/root/data/pool.jsonl",
            "--mode", mode, "--steps", str(steps), "--prompts-per-step", str(prompts_per_step),
            "--num-generations", str(num_generations), "--micro-batch", str(micro_batch),
