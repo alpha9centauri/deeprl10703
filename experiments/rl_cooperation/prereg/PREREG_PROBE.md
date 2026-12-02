@@ -105,3 +105,55 @@ stop thresholds.
   Plus AUROC for the 7B's correctness and for rescuability.
 
 The verdict still comes from the primary outcomes alone.
+
+## Amendment 2, the partner's side (2026-12-02)
+
+Written after the probe check's test result (verdict: stop), before any 7B hidden state is
+extracted.
+
+**Question.** The 1.5B's states rank its own failures well, but they rank rescuability (1.5B
+wrong, 7B right) only at 0.65 to 0.72 AUROC, and no policy built on them gains. Does the
+7B's own read of the question tell rescuable failures apart from the ones both models fail?
+
+**Features.** The 7B, unchanged, reads the prompt only: layers 7, 14, 21 and 28 at the last
+prompt token. Probes as before: fit on train, layer and strength chosen on dev by AUROC for
+the 7B's correctness, test once.
+
+**Cost of consulting.** The 7B's prefill on the prompt is charged as if generated: 5 × its
+prompt tokens, about 113 on test, so about 0.055 reward at λ = 0.3. This is conservative,
+since prefill is far cheaper than decoding in practice. A consult that ends in a handoff is
+not charged the prompt again, since generation continues from the prefill.
+
+**Primary policy, a cascade after the answer.** The 1.5B answers. Where its end-of-answer
+probe (from the check) puts its correctness below τ1, the 7B is consulted. Where the 1.5B's
+predicted correctness minus the 7B probe's predicted correctness then falls below τ2, the
+question is handed off. τ1 and τ2 are chosen on dev per λ, from a grid.
+
+**Primary outcomes, test, λ = 0.3,** paired bootstrap as before:
+
+- **P1.** Cascade minus never asking, reward × 100.
+- **P2.** Cascade minus the 1.5B-only gain policy (`gain`, after the answer, from the check).
+
+**Secondary.** Test AUROC of the 7B's question state for its own correctness and for
+rescuability, beside the 1.5B's (0.843 and 0.645 at t = 0). The same cascade with free
+consultation, as an upper bound on what the information is worth. Every λ.
+
+**Decision rule.**
+
+- **Partner information unlocks the gain** if P1 is at least **+3.0** and P2's interval
+  excludes 0. Then a two-model decision has real headroom, and that is where RL belongs.
+- **The gain is out of reach** if P1 is under **+2.0**, or P2's interval includes 0. Neither
+  model's read of the question, nor the small model's attempt, separates the rescuable
+  questions, and the report concludes that.
+- **Between:** weak, reported as such.
+
+**Predictions.**
+
+| quantity | prediction | surprised outside |
+|---|---|---|
+| AUROC, 7B state, 7B correct | 0.86 | 0.78 to 0.92 |
+| AUROC, 7B state, rescuable | 0.68 | 0.58 to 0.78 |
+| P1 | +1.0 | −1 to +4 |
+| P2 | +0.5 | −1 to +3 |
+| Free-consultation cascade minus never | +2.0 | 0 to +6 |
+| Verdict | out of reach | |
