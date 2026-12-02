@@ -1,0 +1,29 @@
+{
+  "H3.1_restart_minus_continue_small_wrong": {
+    "mean": 0.1879598662207358,
+    "lo": 0.15182125586936715,
+    "hi": 0.2242866622428666,
+    "p": 0.0,
+    "prefixes": 1495,
+    "questions": 569,
+    "p_holm": 0.0
+  },
+  "H3.2_continue_token_saving_small_right": {
+    "mean": 0.4447022248248934,
+    "lo": 0.4307454517315233,
+    "hi": 0.4581081912868642,
+    "p": 0.0,
+    "prefixes": 1981,
+    "questions": 930,
+    "p_holm": 0.0
+  },
+  "H3.3_draft_minus_continue_small_wrong": {
+    "mean": 0.05150501672240803,
+    "lo": 0.027576103066170962,
+    "hi": 0.0750180017920986,
+    "p": 0.0,
+    "prefixes": 1495,
+    "questions": 569,
+    "p_holm": 0.0
+  }
+}
