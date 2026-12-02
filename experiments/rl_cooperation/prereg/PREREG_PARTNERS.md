@@ -81,3 +81,20 @@ pairing. With three pairings this is descriptive, not a significance test.
 | full menu minus best single fixed action, dev, λ = 0.3 | +1.5 | −0.5 to +4 |
 | gate | not met | |
 | code's accuracy edge over 7B, highest subject | Number Theory or Counting & Probability | |
+
+## Amendment 1, before full generation (2026-12-02)
+
+Prompted by a 16-question dev smoke test, the only partner output seen so far.
+
+- **Code scoring.** Drop the bare-line form. math-verify extracts the first number from a
+  line like `12/a`, which scored it correct against a gold answer of 12. Add a sympy form:
+  inside the sandbox, the last printed line is parsed by `sympy.sympify` and rendered with
+  `sympy.latex`, with a 5-second limit, so that a Python-syntax answer like
+  `18*x**3 + 8*x**2` is checked as `18 x^{3} + 8 x^{2}`. A code answer is correct if
+  `\boxed{line}` or `\boxed{sympy form}` verifies. The sympy step runs in the sandbox
+  because `sympify` evaluates its input.
+- **DeepSeek tokenization.** transformers 5.8.1 loads deepseek-math-7b-instruct's tokenizer
+  with the wrong pre-tokenizer, which drops every space from the prompt. Prompts are
+  therefore encoded, and answers decoded, with the model's own `tokenizer.json` through
+  the `tokenizers` library, using the model's chat template verbatim. Generation stops at
+  its end-of-sentence token.
