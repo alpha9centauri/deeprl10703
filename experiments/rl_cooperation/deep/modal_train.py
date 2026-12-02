@@ -36,7 +36,11 @@ image = (
           "PYTORCH_ALLOC_CONF": "expandable_segments:True"})
     .add_local_file(str(ROOT / "common.py"), "/root/common.py")
     .add_local_dir(str(HERE), "/root/deep", ignore=["__pycache__"])
-    .add_local_dir(str(ROOT / "data" / "deep"), "/root/data", ignore=["runs"])
+    .add_local_dir(str(ROOT / "data" / "deep"), "/root/data", ignore=["runs", "evals"])
+    .add_local_file(str(ROOT.parent.parent / "data" / "splits" / "math_dev.jsonl"),
+                    "/root/splits/math_dev.jsonl")
+    .add_local_file(str(ROOT.parent.parent / "data" / "splits" / "math_test.jsonl"),
+                    "/root/splits/math_test.jsonl")
 )
 out_volume = modal.Volume.from_name("rl-coop-deep", create_if_missing=True)
 VOLUMES = {
@@ -207,3 +211,65 @@ def pilot(steps: int = 25):
                          ckpt_every=steps) for lr in (1e-4, 2e-5)]
     for call in calls:
         _report(call.get())
+
+
+def wave1_runs():
+    """Every core run in prereg/PREREG_DEEP.md: (name, train kwargs, blocked dev eval?)."""
+    runs = []
+    for seed in (0, 1, 2):
+        for lam in (0.1, 1.0):
+            runs.append((f"e2-v1-l{lam}-s{seed}", dict(adapter_run="warmup-W_R", lam=lam), lam == 0.3))
+        for lam in (0.1, 0.3, 1.0):
+            runs.append((f"e2-v2-l{lam}-s{seed}", dict(adapter_run="warmup-W_R", lam=lam,
+                                                       loss_type="grpo"), lam == 0.3))
+            runs.append((f"e2-v3-l{lam}-s{seed}", dict(adapter_run="warmup-W_R", lam=lam,
+                                                       credit="decoupled"), lam == 0.3))
+        runs.append((f"e5-solver-s{seed}", dict(adapter_run="warmup-W_0", lam=0.3,
+                                                 mode="solver_only"), True))
+        runs.append((f"e4a-v2-s{seed}", dict(adapter_run="warmup-W_S", lam=0.3, loss_type="grpo"), False))
+        runs.append((f"e4a-v3-s{seed}", dict(adapter_run="warmup-W_S", lam=0.3, credit="decoupled"), False))
+        for b in (1000, 1800):
+            runs.append((f"e6a-b{b}-s{seed}", dict(adapter_run="warmup-W_R", lam=0.3,
+                                                    dual_target=b, credit="decoupled"), False))
+    return runs
+
+
+@app.function(image=image, volumes=VOLUMES, timeout=24 * 60 * 60)
+def wave1_remote(lr, seeds=(0, 1, 2)):
+    """Runs in the cloud so a sleeping laptop cannot strand it: train everything, then
+    evaluate each run's checkpoints on dev as it finishes. Results go to the volume."""
+    import json
+    rows = [{"id": r["id"], "question": r["question"]}
+            for r in map(json.loads, open("/root/splits/math_dev.jsonl"))]
+    runs = [r for r in wave1_runs() if int(r[0].rsplit("-s", 1)[1]) in seeds]
+    calls = {name: train.spawn(name, seed=int(name.rsplit("-s", 1)[1]), lr=lr, **kw)
+             for name, kw, _ in runs}
+    summary, evals = {}, []
+    for name, kw, blocked in runs:
+        try:
+            summary[name] = calls[name].get()
+        except Exception as e:
+            summary[name] = {"run": name, "exit": "exception", "error": repr(e)}
+            continue
+        if summary[name].get("exit") == 0:
+            ckpts = ["ckpt-25", "ckpt-50", "ckpt-100"]
+            evals.append(evaluate.spawn(name, ckpts, rows, "dev", False))
+            if blocked:
+                evals.append(evaluate.spawn(name, ckpts, rows, "dev", True))
+        Path("/out/wave1_summary.json").write_text(json.dumps(summary, indent=1))
+        out_volume.commit()
+    for call in evals:
+        try:
+            call.get()
+        except Exception as e:
+            summary.setdefault("_eval_errors", []).append(repr(e))
+    Path("/out/wave1_summary.json").write_text(json.dumps(summary, indent=1))
+    out_volume.commit()
+    return {k: v.get("exit") for k, v in summary.items() if not k.startswith("_")}
+
+
+@app.local_entrypoint()
+def wave1(lr: float = 1e-4):
+    call = wave1_remote.spawn(lr)
+    print(f"wave 1 launched in the cloud: {len(wave1_runs())} runs at lr {lr}; "
+          f"function call {call.object_id}. Summary lands in rl-coop-deep:/wave1_summary.json")
