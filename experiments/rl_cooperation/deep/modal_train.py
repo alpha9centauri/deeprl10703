@@ -1,0 +1,111 @@
+"""Run the deep RL experiments on Modal: warm-ups, then GRPO, many runs in parallel.
+
+The vendored scripts (warmup.py, grpo.py) run unchanged as subprocesses, with runs on the
+`rl-coop-deep` volume. Inputs come from build_warmups.py. Settings follow
+prereg/PREREG_DEEP.md.
+
+    cd experiments/rl_cooperation
+    .venv/bin/modal run deep/modal_train.py::warmups               # W_R, W_S, W_0
+    .venv/bin/modal run deep/modal_train.py::smoke                 # a few GRPO steps
+    .venv/bin/modal volume get rl-coop-deep runs/<name> data/deep/runs/ --force
+
+TRL 1.14.2 accepts vLLM 0.20 to 0.30, so this uses the vLLM E1 generated with.
+"""
+import subprocess
+import sys
+import threading
+from pathlib import Path
+
+import modal
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT))
+from common import TRANSFORMERS_VERSION, VLLM_VERSION
+
+C_BIG = 3101.376          # E1: 5 x the 7B's mean tokens on MATH train
+TIMEOUT = 6 * 60 * 60
+
+image = (
+    modal.Image.from_registry("nvidia/cuda:12.9.0-devel-ubuntu22.04", add_python="3.12")
+    .entrypoint([])
+    .uv_pip_install(f"vllm=={VLLM_VERSION}", f"transformers=={TRANSFORMERS_VERSION}",
+                    "trl==1.14.2", "peft==0.21.2", "datasets", "accelerate",
+                    "math-verify==0.9.0", "latex2sympy2_extended==1.11.0")
+    .env({"HF_XET_HIGH_PERFORMANCE": "1", "HANDOFF_RUNS": "/out/runs",
+          "PYTORCH_ALLOC_CONF": "expandable_segments:True"})
+    .add_local_dir(str(HERE), "/root/deep", ignore=["__pycache__"])
+    .add_local_dir(str(ROOT / "data" / "deep"), "/root/data", ignore=["runs"])
+)
+out_volume = modal.Volume.from_name("rl-coop-deep", create_if_missing=True)
+VOLUMES = {
+    "/root/.cache/huggingface": modal.Volume.from_name("huggingface-cache", create_if_missing=True),
+    "/root/.cache/vllm": modal.Volume.from_name("vllm-cache", create_if_missing=True),
+    "/out": out_volume,
+}
+app = modal.App("rl-coop-deep")
+
+
+def _run(cmd, run_name):
+    """Run a vendored script, record the environment, and keep the volume current."""
+    run_dir = Path("/out/runs") / run_name
+    run_dir.mkdir(parents=True, exist_ok=True)
+    freeze = subprocess.run(["uv", "pip", "freeze", "--python", sys.executable],
+                            capture_output=True, text=True).stdout
+    (run_dir / "env.txt").write_text(freeze)
+    (run_dir / "command.txt").write_text(" ".join(cmd) + "\n")
+    stop = threading.Event()
+
+    def keep_committing():
+        while not stop.wait(300):
+            out_volume.commit()
+    threading.Thread(target=keep_committing, daemon=True).start()
+    try:
+        with open(run_dir / "stdout.log", "w") as log:
+            code = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT,
+                                  cwd="/root/deep").returncode
+    finally:
+        stop.set()
+        out_volume.commit()
+    tail = (run_dir / "stdout.log").read_text().splitlines()[-15:]
+    return {"run": run_name, "exit": code, "tail": tail}
+
+
+@app.function(image=image, gpu="L40S", volumes=VOLUMES, timeout=TIMEOUT)
+def warmup(targets, run_name):
+    return _run(["python", "warmup.py", "--targets", f"/root/data/{targets}.jsonl",
+                 "--run-name", run_name], run_name)
+
+
+@app.function(image=image, gpu="A100-80GB", volumes=VOLUMES, timeout=TIMEOUT)
+def train(run_name, adapter_run, lam, seed, lr=1e-4, steps=100, loss_type=None,
+          mode="joint", dual_target=None, prompts_per_step=8, num_generations=8,
+          micro_batch=4, ckpt_every=25):
+    cmd = ["python", "grpo.py", "--adapter", f"/out/runs/{adapter_run}/adapter",
+           "--lam", str(lam), "--c-big", str(C_BIG), "--pool", "/root/data/pool.jsonl",
+           "--mode", mode, "--steps", str(steps), "--prompts-per-step", str(prompts_per_step),
+           "--num-generations", str(num_generations), "--micro-batch", str(micro_batch),
+           "--temperature", "0.9", "--max-completion-length", "2048", "--lr", str(lr),
+           "--beta", "0.04", "--ckpt-every", str(ckpt_every), "--seed", str(seed),
+           "--run-name", run_name]
+    if loss_type:
+        cmd += ["--loss-type", loss_type]
+    if dual_target is not None:
+        cmd += ["--dual-target", str(dual_target)]
+    return _run(cmd, run_name)
+
+
+@app.local_entrypoint()
+def warmups():
+    calls = [warmup.spawn(t, f"warmup-{t}") for t in ("W_R", "W_S", "W_0")]
+    for call in calls:
+        r = call.get()
+        print(f"\n== {r['run']} exit {r['exit']}\n" + "\n".join(r["tail"]))
+
+
+@app.local_entrypoint()
+def smoke(adapter_run: str = "warmup-W_R", steps: int = 4):
+    """A few real-sized GRPO steps: does it run, and is the importance ratio about 1?"""
+    r = train.remote("smoke-grpo", adapter_run, lam=0.3, seed=0, steps=steps,
+                     ckpt_every=steps)
+    print(f"\n== {r['run']} exit {r['exit']}\n" + "\n".join(r["tail"]))
