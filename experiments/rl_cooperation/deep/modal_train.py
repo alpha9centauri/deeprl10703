@@ -256,6 +256,11 @@ def wave1_remote(lr, seeds=(0, 1, 2)):
     calls = {name: train.spawn(name, seed=int(name.rsplit("-s", 1)[1]), lr=lr, **kw)
              for name, kw, _ in runs}
     summary, evals = {}, []
+    # the starting policies on full dev: E2's reference point, and W_S's mid-solution share
+    # before GRPO, which is what E4a's kept, sharpened or abandoned is measured against
+    for w in ("warmup-W_R", "warmup-W_S", "warmup-W_0"):
+        evals.append(evaluate.spawn(w, ["adapter"], rows, "dev", False))
+        evals.append(evaluate.spawn(w, ["adapter"], rows, "dev", True))
     for name, kw, blocked in runs:
         try:
             summary[name] = calls[name].get()
