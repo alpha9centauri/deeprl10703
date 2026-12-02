@@ -79,3 +79,29 @@ and every λ.
 | Outcome 1 | +2.5 | 0 to +6 |
 | Outcome 2 | +1.0 | −1 to +3 |
 | Verdict | between, weak signal | |
+
+## Amendment 1, before the one look at test (2026-12-02)
+
+**What prompted it.** A check run used only train and dev, with dev split in half to stand
+in for dev and test (`probe/analyze.py --check`). The probes predict the 1.5B's
+correctness very well: about 0.86 AUROC at t = 0 and 0.90 at the end. Yet the dev-tuned
+policy at λ = 0.3 hands off on nothing. A dev-only diagnosis shows why. On the fifth of
+questions the probe rates least likely to be solved, the 7B is right only about half the
+time, so the advantage of handing off is about 0.38 against a cost of about 0.30. The
+preregistered policy thresholds the 1.5B's predicted correctness alone, and so ignores
+the partner's side of the trade.
+
+**Unchanged:** the primary outcomes, the policies they are computed from, and the go and
+stop thresholds.
+
+**Added as secondary, reported on test beside the primary:**
+
+- **A gain policy.** A second probe, with the same layer and strength, predicts the 7B's
+  correctness from the same 1.5B states. The policy hands off where the predicted 1.5B
+  correctness minus the predicted 7B correctness falls below a threshold, chosen on dev
+  per λ, during or after the answer.
+- **The diagnosis.** By fifth of the predicted 1.5B correctness, at t = 0 and at the end:
+  observed 1.5B accuracy, 7B accuracy and the rescuable share (1.5B wrong, 7B right).
+  Plus AUROC for the 7B's correctness and for rescuability.
+
+The verdict still comes from the primary outcomes alone.
