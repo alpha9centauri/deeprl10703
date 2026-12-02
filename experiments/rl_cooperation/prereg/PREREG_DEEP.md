@@ -239,3 +239,31 @@ level, 3 seeds. Measured: realized cost per stated budget. No primary test.
   programming found. The value of trying first is real but not reachable this way.
 - **E5: a resolved level in either direction** is a finding about what joint training does
   to the solver, whichever way it goes.
+
+---
+
+## Amendment 1, before the learning-rate pilot (2026-12-02)
+
+Committed after the engineering smoke test and **before any pilot run**.
+
+**What prompted it.** The smoke test ran 3 steps at lr 1e-4, λ = 0.3, seed 0. In all three
+handoff-capable configurations (V1, V3, dual ascent), the rollout handoff rate went from
+9.4% to 0% after one step and stayed at 0%. At λ = 0.3 this is ambiguous: E1 found never
+handing off earns almost exactly what the best question-only policy does there (dev
+reward 0.562 against 0.568), so the move could be correct. It could also be a step large
+enough to extinguish the action. The preregistered pilot, at λ = 0.3 only, with a guard on
+answer length and accuracy only, cannot tell these apart.
+
+**The change.** The preregistered pilot runs unchanged: V1, λ = 0.3, seed 0, 25 steps, at
+1e-4 and at 2e-5. Two runs are added: the same at **λ = 0.1**, where E1's best
+question-only policy hands off about 70% of the time, so losing the action means moving
+away from the optimum. The rule becomes:
+
+> **1e-4 is used unless, at either λ, it trips the collapse guard, or at λ = 0.1 its
+> rollout handoff rate is 0% for 10 consecutive steps.** Otherwise 2e-5.
+
+A falling rate at λ = 0.3 is not used, because there it may be correct. If **both** rates
+extinguish handoffs at λ = 0.1, 2e-5 is used and that fact is reported with E2, since it
+would mean GRPO cannot hold the action at either rate.
+
+Nothing else in this preregistration changes.

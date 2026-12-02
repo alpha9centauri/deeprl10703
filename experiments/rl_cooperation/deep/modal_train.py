@@ -206,11 +206,22 @@ def smoke(steps: int = 3):
 
 @app.local_entrypoint()
 def pilot(steps: int = 25):
-    """The preregistered learning-rate pilot: V1, lambda 0.3, seed 0, at 1e-4 and 2e-5."""
-    calls = [train.spawn(f"pilot-lr{lr}", "warmup-W_R", lam=0.3, seed=0, lr=lr, steps=steps,
-                         ckpt_every=steps) for lr in (1e-4, 2e-5)]
-    for call in calls:
-        _report(call.get())
+    """The learning-rate pilot, as amended: V1, seed 0, at lambda 0.3 and 0.1, lr 1e-4 and 2e-5."""
+    runs = [(lr, lam) for lam in (0.3, 0.1) for lr in (1e-4, 2e-5)]
+    calls = [train.spawn(f"pilot-lr{lr}-l{lam}", "warmup-W_R", lam=lam, seed=0, lr=lr,
+                         steps=steps, ckpt_every=steps) for lr, lam in runs]
+    results = {}
+    for (lr, lam), call in zip(runs, calls):
+        r = call.get()
+        _report(r)
+        path = r.get("handoff_rate_path", [])
+        dead = any(all(x == 0 for x in path[i:i + 10]) for i in range(max(0, len(path) - 9)))
+        results[(lr, lam)] = (r.get("collapse_guard_tripped", True), dead)
+    bad = lambda lr: any(results[(lr, lam)][0] for lam in (0.3, 0.1)) or results[(lr, 0.1)][1]
+    choice = 2e-5 if bad(1e-4) else 1e-4
+    print(f"\namended rule: 1e-4 {'fails' if bad(1e-4) else 'passes'} -> use lr {choice}"
+          + ("; 2e-5 also extinguishes handoffs at 0.1, report this with E2"
+             if bad(1e-4) and results[(2e-5, 0.1)][1] else ""))
 
 
 def wave1_runs():
