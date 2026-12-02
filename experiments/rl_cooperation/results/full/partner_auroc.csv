@@ -1,0 +1,17 @@
+option,C,dev_auroc,features
+L7,0.001,0.8253417439703153,7B prompt state -> 7B correct
+L7,0.01,0.8152578849721708,7B prompt state -> 7B correct
+L7,0.1,0.7870159554730984,7B prompt state -> 7B correct
+L7,1.0,0.7713988868274584,7B prompt state -> 7B correct
+L14,0.001,0.853221521335807,7B prompt state -> 7B correct
+L14,0.01,0.8388007421150279,7B prompt state -> 7B correct
+L14,0.1,0.8142545454545455,7B prompt state -> 7B correct
+L14,1.0,0.8050285714285715,7B prompt state -> 7B correct
+L21,0.001,0.8756185528756957,7B prompt state -> 7B correct
+L21,0.01,0.8620526901669759,7B prompt state -> 7B correct
+L21,0.1,0.8367376623376624,7B prompt state -> 7B correct
+L21,1.0,0.8273217068645641,7B prompt state -> 7B correct
+L28,0.001,0.8688326530612245,7B prompt state -> 7B correct
+L28,0.01,0.8567896103896103,7B prompt state -> 7B correct
+L28,0.1,0.8276749536178107,7B prompt state -> 7B correct
+L28,1.0,0.8144920222634507,7B prompt state -> 7B correct

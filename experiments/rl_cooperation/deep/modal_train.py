@@ -289,3 +289,21 @@ def wave1(lr: float = 1e-4):
     call = wave1_remote.spawn(lr)
     print(f"wave 1 launched in the cloud: {len(wave1_runs())} runs at lr {lr}; "
           f"function call {call.object_id}. Summary lands in rl-coop-deep:/wave1_summary.json")
+
+
+@app.local_entrypoint()
+def evals(names: str, split: str = "dev"):
+    """Evaluate finished runs, as wave1_remote does, for runs it never reached. names is
+    comma-separated, each "run" for ckpt-25, 50 and 100, or "run:ckpt" for one checkpoint.
+    Run with --detach; the spawned calls outlive the client."""
+    import json
+    rows = [{"id": r["id"], "question": r["question"]}
+            for r in map(json.loads, open(ROOT.parent.parent / "data" / "splits" / f"math_{split}.jsonl"))]
+    blocked = {name: b for name, _, b in wave1_runs()}
+    for item in names.split(","):
+        name, _, ckpt = item.partition(":")
+        ckpts = [ckpt] if ckpt else ["ckpt-25", "ckpt-50", "ckpt-100"]
+        calls = [evaluate.spawn(name, ckpts, rows, split, False)]
+        if blocked[name]:
+            calls.append(evaluate.spawn(name, ckpts, rows, split, True))
+        print(item, [c.object_id for c in calls])

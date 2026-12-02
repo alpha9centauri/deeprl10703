@@ -1,0 +1,25 @@
+{
+  "kind_chosen_on_dev": "after",
+  "outcome1_hidden_minus_never": {
+    "mean": -1.129553075796033,
+    "lo": -1.6719935301835909,
+    "hi": -0.5765045988189322,
+    "p": 0.0002
+  },
+  "outcome2_hidden_minus_logprob": {
+    "mean": -0.9294627073058319,
+    "lo": -1.4792909663323628,
+    "hi": -0.37606113114522927,
+    "p": 0.0004
+  },
+  "verdict": "stop",
+  "secondary_gain_policy": {
+    "kind_chosen_on_dev": "after",
+    "minus_never": {
+      "mean": 0.5074114199632682,
+      "lo": -0.02633445498600151,
+      "hi": 1.0463395194047205,
+      "p": 0.0612
+    }
+  }
+}

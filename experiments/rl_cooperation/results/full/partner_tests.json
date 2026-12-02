@@ -1,0 +1,27 @@
+{
+  "7B_state_layer": "L21",
+  "C": 0.001,
+  "dev_auroc_7B_correct": 0.8756185528756957,
+  "test_auroc_7B_correct": 0.8520255683861473,
+  "test_auroc_rescuable": 0.6490503155285103,
+  "test_auroc_rescuable_from_cascade_score": 0.7006406355645707,
+  "P1_cascade_minus_never": {
+    "mean": -0.24516360909910057,
+    "lo": -0.6689708159646983,
+    "hi": 0.19006645007463344,
+    "p": 0.2674
+  },
+  "P2_cascade_minus_1.5B_only_gain": {
+    "mean": -0.752575029062369,
+    "lo": -1.3172544272821698,
+    "hi": -0.19873842879203735,
+    "p": 0.0094
+  },
+  "free_consult_minus_never": {
+    "mean": 1.0013025616156623,
+    "lo": 0.28429734629618225,
+    "hi": 1.713477022242171,
+    "p": 0.006
+  },
+  "verdict": "out of reach"
+}
