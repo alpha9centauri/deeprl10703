@@ -1,0 +1,100 @@
+\documentclass{article}
+\pdftrailerid{} % Keep the PDF independent of the temporary build directory.
+\usepackage[T1]{fontenc}
+\usepackage{microtype,graphicx,booktabs,amsmath,amssymb,hyperref}
+\usepackage[preprint]{icml2026}
+\hypersetup{pdftitle={When Does Model Routing Buy Accuracy?},pdfauthor={CMU 10-703 Project Team},colorlinks=true,linkcolor=black,urlcolor=blue}
+\renewcommand{\today}{December 2, 2026}
+\icmltitlerunning{When Does Model Routing Buy Accuracy?}
+\newcommand{\gatewayref}{https://github.com/alpha9centauri/deeprl10703/blob/1adec5e2c1d52638d23286bf879432686cd7aea6/experiments/gateway_final}
+\newcommand{\cooperationref}{https://github.com/alpha9centauri/deeprl10703/tree/b7dd654fd4b1b6f52b189d3e42f3c640411aee16/experiments/rl_cooperation/results/full}
+\newcommand{\handoffref}{https://github.com/alpha9centauri/deeprl10703/tree/51899fa88acc2750c360107f577428d4990ae9f9/handoff-rl}
+\newcommand{\widefig}[3]{\begin{minipage}{\textwidth}\centering\includegraphics[width=\linewidth]{#1}\captionof{figure}{#2}\label{#3}\end{minipage}\vspace{1em}}
+\begin{document}
+\raggedbottom
+\twocolumn[\icmltitle{When Does Model Routing Buy Accuracy?\texorpdfstring{\\}{ }Evidence from the 10-703 Math Handoff Experiments}
+\begin{icmlauthorlist}\icmlauthor{10-703 Project Team}{cmu}\end{icmlauthorlist}
+\icmlcorrespondingauthor{Project team}{\href{https://github.com/alpha9centauri/deeprl10703}{project repository}}
+\icmlaffiliation{cmu}{Carnegie Mellon University, Pittsburgh, PA, USA}
+\icmlkeywords{model routing, optimal stopping, inference cost, selective prediction}
+\vskip 0.3in]
+\printAffiliationsAndNotice{}
+\hypersetup{pdftitle={When Does Model Routing Buy Accuracy? Evidence from the 10-703 Math Handoff Experiments},pdfsubject={CMU 10-703 project research note}}
+\begin{abstract}
+A gateway can reduce inference cost by assigning questions to a smaller model. Does it identify the questions on which the larger model improves the answer? Across five launches on the same 1,400 held-out MATH questions, a question-only router achieved 71.30\% accuracy at 69.60\% of direct 7B's weighted output cost. Its accuracy deficit was 4.60 percentage points, outside the prespecified two-point margin, and its advantage over a cost-matched random mixture was 0.06 points. Across the project's other studies, stopping after a partial attempt improved a cost-penalized reward over a fixed threshold, while positive effects for trained handoffs depended on the control and training seed.
+\end{abstract}
+\section{The Held-Out Gateway Test}
+The gateway selects between frozen Qwen2.5-Instruct 3B and 7B workers. Family A chooses from the question alone. Family B starts on 3B, accepts an early final answer, and otherwise chooses whether 3B or 7B should continue the same 256-token prefix. Each answer has up to 2,048 emitted tokens. For worker token counts $T_s$, the gateway pays $C=2T_{3}+5T_{7}$, including the prefix. This is an output-cost proxy. Latency and dollar charges are measured separately.
+
+Ridge regressions fit paired correctness and cost differences on 1,000 training questions. The cheapest qualifying policy on 600 development questions chose 7B on 303. We froze it before test. Write $A_j=\mathbb{E}[Y_j]$ for accuracy and $\bar C_j=\mathbb{E}[C_j]$ for mean cost. The registered test required both
+\begin{align*}
+\mathrm{LCB}_{95}(A_G-A_7)&>-0.02,\\
+\mathrm{UCB}_{95}(\bar C_G-0.8\bar C_7)&\leq 0.
+\end{align*}
+LCB and UCB are endpoints of two-sided 95\% intervals. Resampling preserves shared questions within subject and level and draws entire launches. There are 1,400 unique questions and 7,000 question--launch observations.
+
+The gateway scored 71.30\%, between direct 3B (66.74\%) and 7B (75.90\%). Its paired accuracy gap was $-4.60$ points $[-6.03,\,-3.06]$. Its cost ratio was 69.60\% (95\% interval 67.60--71.52\%). Against question-independent random routing matched to its mean cost, the gateway gained $+0.06$ points $[-1.14,\,+1.43]$. The difference in mean cost from the registered cap was $-324.1$ weighted units $[-389.4,\,-263.6]$.
+
+\section{Which Questions Benefited?}
+The gateway sent the same 676 test questions to 7B in each launch. Both direct workers answered every question. Their paired outcomes estimate $D(S)=100\,\mathbb{E}[Y_7-Y_3\mid S]$ for each routing group $S$. This post hoc diagnostic measures the value of assigning a larger model on the questions the policy actually chose.
+\begin{figure}[H]
+\centering\includegraphics[width=\columnwidth]{routing-gain}
+\caption{Direct-worker gain within each routing group. Difference is sent minus kept. Bars show 95\% intervals. Development intervals condition on the selected policy.}\label{fig:gain}
+\end{figure}
+On development, the advantage of 7B was 9.90 points on questions sent to it and 3.37 on those kept on 3B. On test, the corresponding gains were 9.59 and 8.76 points. The difference between groups shrank from $+6.53$ $[+1.07,\,+11.90]$ to $+0.83$ $[-2.99,\,+4.82]$. The large model still helped on questions the router retained (Fig.~\ref{fig:gain}).
+
+\twocolumn[{\widefig{budget-and-frontier}{How the budget changes the comparison. (a) Accuracy under per-question hard caps on the same 100 MATH development questions. The confidence and Laya controllers use all three workers. (b) Live results on the final 1,400-question test sample. The line interpolates the expected accuracy of blind direct-model mixtures. The shaded region marks the registered accuracy and cost targets using the observed 7B means. Points are within-study means.}{fig:budget}}]
+\section{Budget Rules Change the Model Ranking}
+In the three-worker study, a 1.5B, 3B or 7B output token cost 1, 2 or 5 units. A hard cap of 2,048 weighted units therefore allowed at most 409 direct 7B tokens. On the matched MATH development sample, 64 of 100 direct 7B answers stopped at the budget. Accuracy fell from 84\% in the earlier full-length reference to 45\% in the capped run (paired change $-39$ points $[-49,\,-29]$). Under the same cap, direct 3B reached 72\%, compared with 63\% for three-worker confidence routing and 60\% for Laya. At 4,096 units, direct 3B and 7B each reached 75\% (Fig.~\ref{fig:budget}a).
+
+GSM8K showed a less sensitivity. At 2,048 units, direct 7B lost five points on its 100 development questions, from 94\% to 89\%. In the earlier 1,500-question MATH development bank with a common emission allowance, 3B scored 73.27\% and 7B scored 81.13\%. These comparisons explain why the final experiment imposed a common token allowance and a mean-cost target. The final test also drew from a different split. Its 7B accuracy cannot be used as a paired estimate of the effect of removing the cap.
+
+\paragraph{Evidence from post-answer routers.} An earlier supervised router paid for a complete 1.5B attempt before escalating. At the reported Week~4 operating points, it exceeded the blind reference by $+3.22$ points $[+2.02,\,+4.44]$ on 1,319 GSM8K questions and $+4.35$ $[+1.81,\,+6.87]$ on MATH-500. These exploratory operating points use richer information, incur the initial generation cost, and use the original benchmark samples. MATH-500 is excluded from the final gateway test. They establish why a cheap question-only decision and a paid diagnostic need separate baselines.
+
+\section{What Carries Across a Handoff?}
+In the gateway's 300-question development screen, a hindsight selector could score 80.33\% under the 80\% cost cap, compared with 81.00\% for direct 7B. The learned checkpoint finalist subsequently switched on every eligible prefix. Across the 300-question test audit in five launches, switching rescued 117 incorrect stays and harmed 39 correct stays among 1,418 eligible observations. The prefix-masked policy and the all-switch random endpoint made exactly the same decisions. The checkpoint cost fell outside the frozen question-only bracket, so the audit gives no equal-cost ranking of those two families.
+
+\paragraph{A comparison on shared questions.} The cooperation study E3 measured 7B restart, continuation and draft-reading after a 1.5B attempt. The gateway measured live restart and continuation after a 3B attempt. We joined the nominal 256-token E3 rows to the registered gateway restart audit by MATH question ID. Of 96 gateway-eligible questions, 92 also had an E3 prefix. On these same 92 questions, restart minus continuation was $+8.70$ points $[+1.09,\,+16.30]$ after 1.5B and $+3.26$ $[-4.35,\,+10.87]$ after 3B. The paired difference between effects (3B minus 1.5B) was $-5.43$ $[-15.22,\,+4.35]$. Prefix author, cut rule, continuation allowance and reference generation all differ. The comparison controls question composition and leaves those differences entangled.
+
+
+\twocolumn[{\widefig{prefix-transfer}{Transfer of partial answers. (a) E3 development accuracy on prefixes whose full 1.5B answer was incorrect. The 128-, 256- and 512-token cuts include 553, 554 and 388 prefixes, respectively. Eligibility varies by cut. (b) Exploratory restart-minus-continuation contrasts on the 92 questions eligible in both experiments at the nominal 256-token cut. Difference is the 3B-prefix effect minus the 1.5B-prefix effect. Bars resample the same question IDs across both systems.}{fig:prefix}}]
+\paragraph{When the first answer fails.} E3's larger development bank clarifies the cost of inheriting an unsuccessful attempt. On prefixes from ultimately incorrect 1.5B answers, restart beat continuation by 18.80 points $[15.18,\,22.43]$ pooled over cuts. Treating the prefix as an untrusted draft recovered 5.15 points $[2.76,\,7.50]$ over continuation. On ultimately correct answers, continuation saved 44.47\% $[43.07,\,45.81]$ of 7B output tokens (Fig.~\ref{fig:prefix}a). These retrospective groups depend on the completed small-model answer. They are unavailable at a live checkpoint.
+
+\section{Stopping, Training, and the Choice of Control}
+The final gateway asks for near-7B accuracy. In E1, a frozen 1.5B policy can try, stop and ask 7B to restart. E1 prices accuracy and tokens together using
+\[
+R_\lambda=Y-\lambda(T_{1.5}+5T_7)/\bar C_{7,\mathrm{train}}.
+\]
+At $\lambda=0.3$, a policy trained by optimal stopping (S3) handed off on 20.5\% of test questions. Of its handoffs, 91.9\% came after the start, with median late handoff at 256 tokens. S3 scored 63.24\% at 40.9\% of 7B's cost. The threshold policy scored 72.44\% at 78.3\% of 7B's cost. The reduction in cost gave S3 a gain of $+2.17$ units of $100R_\lambda$ $[1.13,\,3.25]$ over the threshold (Holm $p=0.0004$). Against the best dev-selected at-start policy, the gain was $+0.76$ $[-0.16,\,+1.68]$ (Holm $p=0.104$). On the same cached bank, an exploratory interpolation at S3's cost gave S3 an accuracy advantage of 2.26 points over random assignment and 1.06 over supervised at-start routing (A1). Table~\ref{tab:scope} gives the native operating points.
+
+\begin{table}[ht]
+\caption{Selected MATH test operating points. Each cost uses that study's own 7B mean. The 1,400 gateway questions are a subset of the 4,500-question project test pool. A2 averages five training seeds. Cross-row differences are descriptive.}\label{tab:scope}
+\centering\small\begin{tabular}{@{}lrrr@{}}\toprule
+Policy & $n$ & Acc. (\%) & Cost / 7B (\%)\\\midrule
+Gateway (3B/7B) & 1,400 & 71.30 & 69.6\\
+E1 at-start A1 & 4,500 & 65.47 & 52.1\\
+E1 at-start A2 & 4,500 & 61.44 & 37.4\\
+E1 threshold S1 & 4,500 & 72.44 & 78.3\\
+E1 stopping S3 & 4,500 & 63.24 & 40.9\\
+DAPO, $\lambda=0.1$ & 4,500 & 64.29 & 56.5\\\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{Same rate versus equal cost.} In the restart-training study, a checkpoint selected on development with the DAPO loss at $\lambda=0.1$ beat a random rule with the same handoff frequency by $+2.25$ accuracy points $[1.20,\,3.27]$ (Holm $p=0.0003$). It spent 100.2 more weighted units per question. Against the cost-matched supervised Router~2, the advantage was $+0.53$ $[-0.67,\,+1.71]$. Three fresh training seeds produced same-rate gains of $+2.20,-0.20,+0.54$ points. The registered four-run mean was $+1.20$ $[-0.75,\,+3.15]$. The three-new-seed mean was $+0.84$ $[-2.21,\,+3.90]$. The original run used a different prompt-draw horizon. The original trainer supplied incorrect rollout log probabilities in the restart-training series. The checkpoint evaluations measure outcomes, but attributing them to the intended optimization rule would require corrected training.
+
+
+\paragraph{Training with a budget.} The corrected E6a runs set target costs of 1,000 or 1,800 units. All six fell outside their registered 15\% tolerance. In the V3 comparison at $\lambda=0.3$, the warm-started E4a and baseline E2 policies each handed off on fewer than 0.2\% of questions. Their test reward difference was $+0.47$ across three seeds ($95\%$ interval $[-0.78,\,+1.72]$). Sparse handoffs made these runs primarily comparisons of the small solvers.
+
+\twocolumn[{\widefig{learning-and-controls}{Uncertainty in the learned-handoff studies. (a) Native reward contrasts on 4,500 MATH test questions at $\lambda=0.3$. S3 is optimal stopping, at-start is E1's dev-selected A2, and solo means never asking for help. (b) MATH accuracy gains over same-rate random for four DAPO training runs at $\lambda=0.1$. Per-seed bars bootstrap questions. The diamond uses a Student $t$ interval across four runs. The two panels have different units.}{fig:learning}}]
+\paragraph{Can the models recognize a rescue?} In the corrected deep-RL wave, all 18 E2 runs at $\lambda\in\{0.1,1.0\}$ recorded zero test handoffs. The separate probe study found that question representations predicted a model's own correctness well (AUROC 0.842 for 1.5B and 0.852 for 7B). Predicting a 1.5B failure that 7B would rescue was harder (0.645 and 0.649). The charged two-probe cascade changed $100R_{0.3}$ by $-0.25$ $[-0.67,\,+0.19]$ versus solving with 1.5B. A free consult gained 1.00 reward points $[0.28,\,1.71]$ over solving alone. Accounting for its cost changed the conclusion.
+
+\section{Conclusions and Reproducibility}
+All five gateway launches missed the two-point accuracy margin. The gateway saved about 30\% of weighted output cost. The marginal gain from 7B was similar on held-out questions sent to either worker. The checkpoint audit identifies useful individual switches, but the selected all-switch policy provides no evidence that the prefix features identified them. In the full gateway development restart audit, continuing a 3B prefix saved 1,338 weighted units per eligible question while changing accuracy by $-3.13$ points $[-9.38,\,+3.13]$. The interval permits both an accuracy loss and a small gain from continuing.
+
+E1 provides positive evidence for learning when to stop at a specified token price. Its strongest preregistered comparison was against a fixed threshold. The DAPO experiments show why both resource matching and replication matter (Fig.~\ref{fig:learning}). The positive same-rate result for one checkpoint weakened against a cost-matched controller and had a wide across-seed interval. The final gateway matched the accuracy expected from blind routing at its cost. E1's exploratory stopping frontier exceeded its own blind control. Those claims apply to different workers and operating points.
+
+\paragraph{Uncertainty and scope.} The frozen gateway analysis used 2,000 crossed bootstrap draws. The exploratory routing-gain analysis reused that design on test and resampled questions within strata on development. Intervals condition on the fitted policy. For the cross-study prefix contrast, 2,000 paired draws resampled the 92 shared IDs with replacement. Within each draw we recomputed both effects and their difference. These exploratory intervals are pointwise and do not adjust for multiple comparisons. The 1.5B cut uses the last newline within 256 tokens, and its restart is cached. The gateway cut uses exactly 256 tokens and its live restart has up to 1,792 more output tokens. The shared-prefix estimates apply only to questions that reached both cuts.
+
+\paragraph{Serving cost.} Weighted output units, GPU charges and latency measure different resources. On the matched 32-question timing workload, the gateway averaged 56.9 seconds of summed warm generation time versus 44.6 for direct 7B. The gateway runs consumed \$16.87 in Modal resources, covered by credits and allowances.
+
+\paragraph{Project records.} The supplement shows development selection and the five launch estimates. Scripts, paired outcomes and source hashes accompany the figures. The archived studies report the \href{\gatewayref/RESULTS.md}{gateway}, \href{https://github.com/alpha9centauri/deeprl10703/blob/b7dd654fd4b1b6f52b189d3e42f3c640411aee16/tables/w5_s2_budget_curve.csv}{hard-cap sweep}, \href{https://github.com/alpha9centauri/deeprl10703/blob/1adec5e2c1d52638d23286bf879432686cd7aea6/tables/w4_curve_gap_ci.csv}{post-answer routers}, \href{\cooperationref}{stopping and probe tests}, \href{\handoffref/tables}{restart training} and \href{https://github.com/alpha9centauri/deeprl10703/blob/b7dd654fd4b1b6f52b189d3e42f3c640411aee16/HANDOFF_IS_BUG.md}{rollout audit}.
+\end{document}

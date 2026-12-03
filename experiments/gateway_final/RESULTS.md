@@ -1,5 +1,7 @@
 # MATH gateway results
 
+The cross-project analysis compares these results with earlier routing, prefix-transfer and learned-stopping experiments. It reports the gains within each routing group and a paired comparison on 92 shared questions. [Research note (PDF)](comparison/paper.pdf) · [Figures, estimates and data](comparison/README.md)
+
 ## Held-out result
 
 **The frozen gateway missed the two-point accuracy target.** Across five fresh launches on the same 1,400 MATH test questions, gateway minus direct 7B accuracy was −4.60 percentage points (95% interval −6.03 to −3.06). The gateway used 69.60% of direct 7B’s weighted output cost (95% interval 67.60 to 71.52%). The paired mean difference between gateway cost and 80% of 7B cost was −324.1 weighted units (95% interval −389.4 to −263.6). [Paired results](artifacts/freeze-v1/final-results.json) · [Confirmation figure](artifacts/freeze-v1/confirmation.pdf)

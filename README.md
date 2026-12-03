@@ -11,6 +11,8 @@ The new [gateway baseline for experiment (2)](#gateway-baseline-experiment-2)
 adds a separate controller and a 3B middle worker. The historical results below
 remain the original two-worker measurements.
 
+The final gateway saved 30.40% of weighted output cost and lost 4.60 accuracy points relative to direct 7B. The project comparison examines which questions benefited from 7B and how the result compares with hard budgets, prefix transfer, optimal stopping and trained handoffs. [Research note (PDF)](experiments/gateway_final/comparison/paper.pdf) · [Figures, estimates and data](experiments/gateway_final/comparison/README.md)
+
 Everything in this repo is measurement and analysis. No GPU is needed to rebuild
 any table or plot here: every generation is saved under `results/`.
 
