@@ -132,7 +132,7 @@ def bernoulli_kl(logit, reference):
             + (1-p) * (F.logsigmoid(-logit)-F.logsigmoid(-reference)))
 
 
-def episode_loss(logits, ref, values, arm):
+def episode_loss(logits, ref, values, arm, *, price=LAMBDA):
     arm = arm.removesuffix("_masked")
     ys, yb, ts, tb = values.T
     eligible = (ts > PREFIX).float()
@@ -140,14 +140,14 @@ def episode_loss(logits, ref, values, arm):
     p = entry.sigmoid() if arm != "handoff" else torch.zeros_like(entry)
     q = late.sigmoid() if arm in ("handoff", "combined") else torch.zeros_like(late)
     correct, cost, _ = outcomes(p, q, eligible, ys, yb, ts, tb)
-    reward = correct - LAMBDA * cost / CBIG
-    gap = (yb-ys) - LAMBDA * (5*tb-ts) / CBIG
+    reward = correct - price * cost / CBIG
+    gap = (yb-ys) - price * (5*tb-ts) / CBIG
     if arm == "sft":
         ce = F.binary_cross_entropy_with_logits(entry, (gap > 0).float(), reduction="none")
         return (gap.abs() * ce).mean()
     if arm == "grpo":
         choices = torch.bernoulli(p.detach()[:, None].expand(-1, 8))
-        observed = (ys-LAMBDA*ts/CBIG)[:, None] + choices * gap[:, None]
+        observed = (ys-price*ts/CBIG)[:, None] + choices * gap[:, None]
         centered = observed-observed.mean(dim=1, keepdim=True)
         logp = choices*F.logsigmoid(entry[:, None]) + (1-choices)*F.logsigmoid(-entry[:, None])
         ratio = (logp-logp.detach()).exp()

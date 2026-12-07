@@ -105,5 +105,38 @@ def save_figure(fig, name):
     plt.close(fig)
 
 
+def training_diagnostic():
+    audit = load(RESULT / "training-audit.json")["followup"]["arms"]
+    gateway, combined = (audit[k]["mean"] for k in ("gateway", "combined"))
+    early = combined["early_rescue"] - combined["early_harm"] - gateway["early_rescue"] + gateway["early_harm"]
+    late = combined["late_rescue"] - combined["late_harm"]
+    diff = 100 * np.array([early, late, early + late])
+    budget = load(RESULT / "budget-pilot.json")
+    prefix = load(RESULT / "prefix-pilot.json")
+    with plt.rc_context({"font.family": "DejaVu Serif", "font.size": 8, "axes.titlesize": 9,
+                         "axes.titleweight": "bold", "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.linewidth": 0.65, "pdf.fonttype": 42, "savefig.bbox": "tight"}):
+        fig, (left, right) = plt.subplots(1, 2, figsize=(7.2, 2.5), layout="constrained")
+        left.set_title("(a) Combined minus gateway\nMATH follow-up ($n=3{,}494$)", loc="left")
+        left.axvline(0, lw=0.75, color="#555555", zorder=0)
+        left.barh([0, 1, 2], diff, height=0.46, color=[COLORS["gateway"], COLORS["handoff"], COLORS["control"]])
+        for i, x in enumerate(diff):
+            left.text(x + (0.06 if x >= 0 else -0.06), i, f"{x:+.2f}",
+                      ha="left" if x >= 0 else "right", va="center", fontsize=7.5)
+        left.set(yticks=[0, 1, 2], yticklabels=["Entry switches", "Late switches", "Total"],
+                 ylim=(2.65, -0.65), xlim=(-2.25, 2.25), xticks=[-2, -1, 0, 1, 2],
+                 xlabel="Contribution to accuracy difference (pp)")
+        right.set_title("(b) Training and checkpoint pilots\nMATH development ($n=1{,}000$)", loc="left")
+        result = {"comparisons": budget["comparisons"] + prefix["comparisons"]}
+        paired(right, result, [("budget", "fixed_price", "Budget-targeted RL"),
+                               ("conditional_checkpoint", "marginal_checkpoint", "Refit late cutoff"),
+                               ("combined_prefix", "combined_prompt", "Add worker state"),
+                               ("combined_prefix", "gateway", "New combined vs. gateway")])
+        right.set_xlabel("Accuracy difference (pp), paired 95% interval")
+        save_figure(fig, "training-diagnostic")
+
+
 if __name__ == "__main__":
     render(load(RESULT/"estimates.json"))
+    if (RESULT / "prefix-pilot.json").is_file():
+        training_diagnostic()

@@ -66,6 +66,8 @@ We fit the prompt probe on the 2,000 MATH warm-up questions and keep it frozen. 
 
 \input{results/worker-interpretation.tex}
 
+Appendix~\ref{sec:diagnosis} follows the reward and the early and late routing decisions. It also reports exploratory development pilots.
+
 \section{Scope}
 The primary analysis replays actual worker completions on a known project benchmark. It quantifies training-seed and question variation conditional on this worker bank. A fresh batch or a different GPU can change a greedy completion. The token metric omits prefill, routing FLOPs, queueing and latency. The native system also changes the small worker's generation weights and can emit a handoff marker at variable times. Its archived outcomes support a system comparison. The masked-input controls isolate access to prefix text within the matched Laya setup.
 
@@ -74,4 +76,23 @@ The primary analysis replays actual worker completions on a known project benchm
 \bibitem[Ong et~al.(2024)]{ong} Ong, I., Almahairi, A., Wu, V., Chiang, W.-L., Wu, T., Gonzalez, J.~E., Kadous, M.~W., and Stoica, I. \href{https://arxiv.org/abs/2406.18665}{RouteLLM: Learning to Route LLMs with Preference Data}. arXiv:2406.18665, 2024.
 \bibitem[Shao et~al.(2024)]{shao} Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang, H., Zhang, M., Li, Y.~K., Wu, Y., and Guo, D. \href{https://arxiv.org/abs/2402.03300}{DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models}. arXiv:2402.03300, 2024.
 \end{thebibliography}
+\onecolumn
+\appendix
+\section{Training Reward and the Value of Reconsideration}
+\label{sec:diagnosis}
+
+On the disjoint follow-up, the worker-informed gateway scored 67.39\%, versus 67.66\% for its supervised initialization. The difference was $-0.27$ pp, with a paired 95\% interval of $[-0.72, 0.18]$. We replayed the training draws and the frozen test policies to examine this difference. We then specified two corrective experiments on the original 1,000-question MATH development set.
+
+\paragraph{Training reward.} Of the 1,000 distinct RL questions, the workers tied on correctness on 831. The 7B worker cost more on every tie. It uniquely solved 152 questions and lost 17 answers that 1.5B got right. A seed visited 521 distinct questions on average. Fixed-price RL increased the regularized training objective in all five seeds. On MATH development it also raised that objective, from 0.4795 to 0.4991, while raw 7B use fell from 43.65\% to 28.97\%. Expected accuracy fell from 72.85\% to 69.62\% as mean cost fell from 1,835.1 to 1,442.0. On the follow-up, the trained and initial gateway rankings had mean Spearman correlation 0.945.
+
+\paragraph{Value of the second decision.} Relative to finishing with 1.5B on the same retained cases, delayed restarts rescued 1.62 answers and spoiled 0.18 per 100 follow-up questions. At equal total cost, the combined policy gained 1.44 pp at the checkpoint and gave up 1.46 pp at entry. Ranking the reachable cases by the question-only worker probe at the same late spend recovered 1.54 net answers per 100. The combined policy's early and late scores had mean rank correlation 0.890 on eligible questions.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.94\linewidth]{results/training-diagnostic.pdf}
+\caption{Early and late contributions on the published follow-up and exploratory development contrasts. The development controls are fixed-price RL, the original marginal late cutoff, a prompt-only checkpoint with identical early decisions, and the published gateway alone, respectively. Intervals use 5,000 paired question-and-seed bootstrap samples at 56.5\% of direct 7B cost.}
+\end{figure}
+
+\paragraph{Development pilots.} A budget-constrained gateway used the original five seeds and batches. Every ten updates it fit an intercept to the training budget and estimated its marginal price. Raw development accuracy recovered to 73.11\% at 1,870.2 units. At equal cost the gain over fixed-price training was $+0.01$ pp $[-0.89, 0.91]$. Fitting the original combined model's late cutoff on reachable cases raised the late switch rate from 4.95\% to 15.43\%. The matched accuracy difference was $-0.31$ pp $[-1.17, 0.37]$.
+
+Separate checkpoint policies learned from all eligible MATH warm-up and RL cases (1,838 and 456). Both saw the prompt and that generation reached token 256. One also saw the small worker's mean hidden state and token surprisal near the checkpoint. At identical early decisions, adding these features changed matched accuracy by $+0.94$ pp $[-0.05, 2.07]$. The resulting combined policy scored 73.56\% versus 73.34\% for the gateway alone, a paired difference of $+0.22$ pp $[-1.02, 1.55]$. The two development folds exchanged calibration and evaluation roles. These exploratory intervals condition on the fitted heads and cutoffs.
 \end{document}

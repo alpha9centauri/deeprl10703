@@ -6,6 +6,8 @@ This study tests three decision policies on the project's original MATH handoff 
 
 The worker-informed follow-up uses a separate 3,494-question MATH population. It tests an RL-trained Laya correction to a frozen 1.5B prompt probe and compares it with the unmodified probe. [Follow-up design](FOLLOWUP.md)
 
+The training diagnosis replays both published policies and tests two changes on development. [Reward, routing decisions, and development pilots](DIAGNOSIS.md)
+
 ## Reproduce the analysis
 
 Start in the repository root. The held-out archive contains the aligned worker outcomes, original native handoff outcomes and decision scores for every selected model. The archive uses the question order in `data/splits/math_test.jsonl`. The analysis uses NumPy and Matplotlib.
@@ -70,6 +72,10 @@ To use a trained policy on a question, run `.policy-env/bin/python "$study/route
 - The 64-question deployment audit uses `live_workers.py` to run 1.5B for at most 256 tokens, consult the trained Laya model, and dispatch only the selected completion. `results/live-audit.json.gz` contains all routes, emitted prefixes, answers and costs.
 - The independent MATH follow-up uses `results/followup-questions.json.gz` and `results/followup-outputs.tar.gz`. Extract the latter into `runs/gateway-handoff`. Run `worker_aware.py fit` in a reproduction checkout before opening the new outcomes. It learns a correction to the worker-specific prior from the original training bank. Once the follow-up freeze is committed, use `prompt_baseline.py --splits fresh`, `laya_policy.py --splits fresh --stages entry late`, `worker_aware.py score` and `worker_analysis.py`. The archived numerical probe in `results/worker-probe.npz` reproduces the development prior from its exported coefficients.
 - To run a worker-informed checkpoint, extract its local adapter bundle into `runs/gateway-handoff`. Run `worker_route.py --arm gateway --question 'What is the sum of the first ten squares?'` in the policy environment. The command can reuse an existing 1.5B prefill through `--prompt-state`. Each bundle uses the public Laya base. Training reproduces the scorer and adapter files locally.
+
+## Reproduce the training diagnostics
+
+To reproduce the diagnostic tables from committed scores, run `training_audit.py`, `pilot_analysis.py`, and `checkpoint_pilot.py` in the policy environment. Run `figures.py` to rebuild the figures. To repeat the fits, use the original local banks, checkpoints, and activations. Run `audit_scores.py`, `budget_pilot.py`, `checkpoint_features.py`, and `checkpoint_pilot.py --fit` in that order. Checkpoint feature extraction uses the small worker's archived token IDs. All four programs use local compute.
 
 ## Build the research note
 
