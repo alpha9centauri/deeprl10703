@@ -77,7 +77,31 @@ To use a trained policy on a question, run `.policy-env/bin/python "$study/route
 
 To reproduce the diagnostic tables from committed scores, run `training_audit.py`, `pilot_analysis.py`, and `checkpoint_pilot.py` in the policy environment. Run `figures.py` to rebuild the figures. To repeat the fits, use the original local banks, checkpoints, and activations. Run `audit_scores.py`, `budget_pilot.py`, `checkpoint_features.py`, and `checkpoint_pilot.py --fit` in that order. Checkpoint feature extraction uses the small worker's archived token IDs. All four programs use local compute.
 
-## Build the research note
+## Reproduce the diverse-RL study
+
+The diverse-RL study compares the historical handoff sampling mix, an expanded pool, enrichment of all four paired correctness outcomes, and importance correction. It also compares three representations at token 256. [Study design](DIVERSITY_PROTOCOL.md)
+
+The scripts below use the policy environment and the repository root as the working directory. The released score archives support evaluation without generating worker answers or loading a GPU. The four bootstrap evaluations read the committed freeze.
+
+```sh
+study=experiments/gateway_handoff
+OPENBLAS_NUM_THREADS=4 python "$study/mix_analysis.py" evaluate
+python "$study/mix_outputs.py" report
+```
+
+For training reproduction, use the study's pre-freeze code at `cc442b8`. The earlier training archive supplies the original banks and Laya warm-up. The new worker archive unpacks under `runs/gateway-handoff`. Fit the numeric priors on the original warm-up, then apply them to the training and development sets. The experiment fit the historical recipe separately, followed by the three expanded recipes. The worker-state script reads the stored first 256 token IDs.
+
+```sh
+python "$study/mix_features.py" entry train dev mixtrain mixdev
+python "$study/mix_features.py" late train dev mixtrain mixdev
+python "$study/mix_native.py" --fit train dev mixtrain mixdev
+python "$study/mix_train.py" fit --recipes historical
+python "$study/mix_train.py" fit --recipes expanded enriched corrected
+python "$study/mix_train.py" score --splits dev mixdev
+python "$study/mix_analysis.py" freeze
+```
+
+## Compile the paper
 
 The figures are standalone vector PDFs. The paper uses the official ICML 2026 preprint style. Use TeX Live and `latexmk`. [ICML author instructions](https://icml.cc/Conferences/2026/AuthorInstructions)
 

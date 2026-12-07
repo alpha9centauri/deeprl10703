@@ -22,6 +22,7 @@ for kind in ("prompt", "last"):
 for timing in ("gateway", "handoff", "combined"):
     SYSTEMS["prior_" + timing] = ("prior_entry", "prior_trajectory", timing)
 SYSTEMS["enriched_entry_prior_late"] = ("enriched_entry", "prior_trajectory", "combined")
+SYSTEMS["enriched_adaptive"] = ("enriched_entry", "enriched_trajectory", "adaptive")
 PRIMARY = [("enriched_combined", "expanded_combined"), ("expanded_combined", "historical_combined"),
            ("enriched_combined", "enriched_combined_prompt"), ("enriched_combined", "enriched_gateway")]
 SECONDARY = [("enriched_combined", "enriched_combined_last"), ("enriched_combined_last", "enriched_combined_prompt"),
@@ -31,7 +32,8 @@ SECONDARY = [("enriched_combined", "enriched_combined_last"), ("enriched_combine
              ("enriched_combined", "enriched_entry_prior_late"), ("enriched_gateway", "prior_gateway"),
              ("enriched_handoff", "prior_handoff"), ("enriched_gateway", "expanded_gateway"),
              ("enriched_handoff", "expanded_handoff"), ("expanded_gateway", "historical_gateway"),
-             ("enriched_gateway", "random"), ("enriched_combined", "random"), ("prior_gateway", "random")]
+             ("enriched_gateway", "random"), ("enriched_combined", "random"), ("prior_gateway", "random"),
+             ("enriched_adaptive", "enriched_gateway"), ("enriched_adaptive", "enriched_combined")]
 
 
 def scores(data, system, i):
@@ -39,10 +41,10 @@ def scores(data, system, i):
     return np.column_stack([data[k] if data[k].ndim == 1 else data[k][i] for k in (entry, late)])
 
 
-def cutoff(z, values, timing):
+def cutoff(z, values, timing, early_rate=0.2):
     if timing != "combined":
         return thresholds(z, values, timing)
-    early = cuts(z[:, 0], [0.2])[0]
+    early = cuts(z[:, 0], [early_rate])[0]
     reached = (z[:, 0] <= early) & (values[:, 2] > PREFIX)
     return np.stack([np.full(len(RATES), early), cuts(z[reached, 1], RATES)])
 
@@ -75,15 +77,22 @@ def freeze():
         target = FRACTION * 5 * values[:, 3].mean(dtype=float)
         calibration[split] = {}
         for name, (_, _, timing) in SYSTEMS.items():
-            points = []
-            for i in range(len(SEEDS)):
-                z = scores(data, name, i)
-                cut = cutoff(z, values, timing)
-                acc, c = frontier(z, values, cut)
-                costs = c.mean(0, dtype=float)
-                points.append(dict(cut=cut.tolist(), deployment=int(np.argmin(abs(costs - target))),
-                    dev_accuracy=float(at_budget(acc.mean(0, dtype=float), costs, target))))
-            calibration[split][name] = points
+            choices = [("gateway", 0.), ("handoff", 0.), ("combined", 0.1), ("combined", 0.2), ("combined", 0.3)] if timing == "adaptive" else [(timing, 0.2)]
+            candidates = []
+            for mode, rate in choices:
+                points = []
+                for i in range(len(SEEDS)):
+                    z = scores(data, name, i)
+                    cut = cutoff(z, values, mode, rate)
+                    if timing == "adaptive":
+                        cut[:, 0], cut[:, -1] = [1e6, 1e6], [-1e6, 1e6]
+                    acc, c = frontier(z, values, cut)
+                    costs = c.mean(0, dtype=float)
+                    points.append(dict(cut=cut.tolist(), deployment=int(np.argmin(abs(costs - target))),
+                        mode=mode, early_rate=rate if mode == "combined" else None,
+                        dev_accuracy=float(at_budget(acc.mean(0, dtype=float), costs, target))))
+                candidates.append(points)
+            calibration[split][name] = max(candidates, key=lambda ps: np.mean([p["dev_accuracy"] for p in ps]))
     save(RESULT / "freeze.json", dict(actors=actors, calibration=calibration, seeds=SEEDS, primary=PRIMARY,
          prior_sha256=digest(RESULT / "native-priors.npz"), questions_sha256=digest(RESULT / "questions.json.gz"),
          development_sha256={s: digest(RESULT / f"scores-{s}.npz") for s in calibration}))
@@ -134,7 +143,7 @@ def summarize(split):
                 matched[timing + "_harm"] = np.mean(event * (cells == 2))
             matched["deployment_accuracy"] = means["accuracy"][cfg["deployment"]]
             matched["deployment_cost"] = means["cost"][cfg["deployment"]]
-            mode = SYSTEMS[name][2]
+            mode = cfg["mode"]
             risk = (ys != yb) if mode == "gateway" else ((ys != yb) & (ts > PREFIX) & (z[:, 0] <= cut[0, low]))
             if len(np.unique(yb[risk])) == 2:
                 matched["disagreement_auc"] = roc_auc_score(yb[risk], z[risk, int(mode != "gateway")])

@@ -7,7 +7,7 @@ import numpy as np
 
 from archive import digest, pack
 from data import DIVERSE_SPLITS, ROOT, WORK, load, questions, save
-from mix_native import RESULT
+from mix_native import RESULT, store_npz
 
 COHORTS = {"mixtest": "Numina", "reserve": "MATH reserve", "test": "Historical MATH", "transfer": "Historical GSM8K"}
 CELLS = ("both_wrong", "large_only", "small_only", "both_correct")
@@ -22,14 +22,20 @@ def write_csv(filename, rows):
 
 def training_profile():
     training = load(RESULT / "training.json.gz")
-    pool = [r for s in ("train", "mixtrain") for r in load(WORK / "banks" / f"{s}.json.gz") if r["role"] != "warm"]
-    labels = {r["id"]: 2*r["ys"] + r["yb"] for r in pool}
-    manifest = {r["id"]: r["source"] for r in questions("mixtrain")}
-    source = np.array([manifest.get(r["id"], r["dataset"]) for r in pool])
+    path = RESULT / "training-pool.npz"
+    if not path.exists():
+        pool = [r for s in ("train", "mixtrain") for r in load(WORK / "banks" / f"{s}.json.gz") if r["role"] != "warm"]
+        manifest = {r["id"]: r["source"] for r in questions("mixtrain")}
+        store_npz(path, ids=np.array([r["id"] for r in pool]), source=np.array([manifest.get(r["id"], r["dataset"]) for r in pool]),
+                  outcomes=np.array([[r[k] for k in ("ys","yb","ts","tb")] for r in pool], dtype=np.int32))
+    with np.load(path) as data:
+        source, values = data["source"], data["outcomes"]
+        cell = 2 * values[:, 0] + values[:, 1]
+        labels = dict(zip(data["ids"], cell, strict=True))
     profile = []
     for group in sorted(set(source)):
         mask = source == group
-        cells = np.bincount([labels[r["id"]] for r, use in zip(pool, mask) if use], minlength=4)
+        cells = np.bincount(cell[mask], minlength=4)
         profile.append(dict(source=group, n=int(mask.sum()), **dict(zip(CELLS, cells.tolist())),
                             small_accuracy=(cells[2]+cells[3])/cells.sum(), large_accuracy=(cells[1]+cells[3])/cells.sum()))
     write_csv("training-sources.csv", profile)
