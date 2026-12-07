@@ -52,8 +52,14 @@ def paired_gain_auc(labels, gains):
 def evaluate(split):
     if digest(RESULT / "worker-state-probes.npz") != load(RESULT / "freeze.json")["probe_sha256"]:
         raise ValueError("The supervised probes differ from the freeze")
-    with np.load(RESULT / f"scores-{split}.npz") as src:
-        ids, v = src["ids"], src["outcomes"].astype(float)
+    score_path = RESULT / f"scores-{split}.npz"
+    if score_path.exists():
+        with np.load(score_path) as src:
+            ids, v = src["ids"], src["outcomes"].astype(float)
+    else:
+        bank = load(WORK / "banks" / f"{split}.json.gz")
+        ids = [r["id"] for r in bank]
+        v = np.array([[r[k] for k in ("ys", "yb", "ts", "tb")] for r in bank], dtype=float)
     eligible = v[:, 2] > PREFIX
     with np.load(OUT / f"design-{split}.npz") as design:
         np.testing.assert_array_equal(ids, design["ids"])

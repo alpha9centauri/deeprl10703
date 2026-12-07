@@ -1,0 +1,11 @@
+\begin{table}[h]\centering\small
+\caption{Accuracy (\%) on 2,400 previously unused Numina problems. All entries use the same weighted output budget. Each row shares the supervised initializer and each RL recipe uses five seeds.}
+\begin{tabular}{lrrr}\toprule
+Policy initialization or RL sampling recipe & Gateway alone & Checkpoint alone & Combined\\\midrule
+Supervised initializer & 47.82 & 48.20 & 48.38\\
+Historical MATH/GSM8K mix & 47.97 & 47.42 & 47.92\\
+Historical, outcome-enriched & 48.08 & 47.63 & 48.18\\
+Expanded source mix & 48.27 & 48.20 & 48.46\\
+Outcome-enriched & 47.82 & 47.93 & 48.27\\
+Enriched, importance-corrected & 48.46 & 48.17 & 48.54\\
+\bottomrule\end{tabular}\end{table}

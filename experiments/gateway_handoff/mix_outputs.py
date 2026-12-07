@@ -15,7 +15,7 @@ CELLS = ("both_wrong", "large_only", "small_only", "both_correct")
 
 def write_csv(filename, rows):
     with (RESULT / filename).open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=rows[0])
+        writer = csv.DictWriter(handle, fieldnames=rows[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -199,6 +199,32 @@ def oracle_table():
     write_csv("oracle-bounds.csv", rows)
 
 
+def development_objectives():
+    from scipy.special import expit, log_expit
+    from data import CBIG, PREFIX
+    from mix_native import PRICE
+    actors = list(load(RESULT / "freeze.json")["actors"])
+    rows = []
+    for split in ("dev", "mixdev"):
+        with np.load(RESULT / f"scores-{split}.npz") as data:
+            ys, yb, ts, tb = data["outcomes"].astype(float).T
+            for name in ["prior_entry", "prior_prompt", "prior_last", "prior_trajectory", *actors]:
+                kind = name.rsplit("_", 1)[1]
+                late = kind != "entry"
+                eligible = ts > PREFIX if late else np.ones(len(ts), bool)
+                z = np.atleast_2d(data[name].astype(float))[:, eligible]
+                z0 = data["prior_" + kind][eligible].astype(float)
+                p = expit(z)
+                accuracy = ys[eligible] + p*(yb-ys)[eligible]
+                cost = ts[eligible] + p*(5*tb-ts+PREFIX*late)[eligible]
+                kl = p*(log_expit(z)-log_expit(z0)) + (1-p)*(log_expit(-z)-log_expit(-z0))
+                reward = accuracy-PRICE*cost/CBIG
+                rows.append(dict(development=split, actor=name, n=int(eligible.sum()), large_probability=p.mean(),
+                                 accuracy=accuracy.mean(), cost=cost.mean(), reward=reward.mean(), kl=kl.mean(),
+                                 regularized_objective=(reward-0.02*kl).mean()))
+    write_csv("development-objectives.csv", rows)
+
+
 def results_tables():
     operating, contrasts, probes = [], [], []
     for part, label in COHORTS.items():
@@ -326,5 +352,6 @@ if __name__ == "__main__":
     else:
         results_tables()
         oracle_table()
+        development_objectives()
         figure(training_profile())
         paper_table()
