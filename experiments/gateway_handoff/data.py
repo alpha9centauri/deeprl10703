@@ -17,6 +17,7 @@ HANDOFF = "603fa98ad40f1af7a1662716fbbc2de5039afb20"
 PREFIX = 256
 CBIG = 2210.64
 LAMBDA = 0.3
+DIVERSE_SPLITS = ("mixtrain", "mixdev", "mixtest", "reserve")
 
 
 def save(path, data):
@@ -40,6 +41,8 @@ def archived(relpath):
 
 
 def questions(split):
+    if split in DIVERSE_SPLITS:
+        return load(HERE / "results/diversity/questions.json.gz")[split]
     if split == "fresh":
         return load(HERE/"results/followup-questions.json.gz")
     rows = []
@@ -121,7 +124,7 @@ def make_bank(split):
 
 if __name__ == "__main__":
     parse = argparse.ArgumentParser(description=__doc__)
-    parse.add_argument("split", choices=["train", "dev", "test", "transfer", "fresh"])
+    parse.add_argument("split", choices=["train", "dev", "test", "transfer", "fresh", *DIVERSE_SPLITS])
     parse.add_argument("--score-only", action="store_true")
     args = parse.parse_args()
     score_available(args.split)
