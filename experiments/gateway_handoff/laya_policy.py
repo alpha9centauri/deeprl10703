@@ -2,7 +2,6 @@
 import argparse
 import hashlib
 import os
-from pathlib import Path
 
 import numpy as np
 import torch
@@ -168,6 +167,20 @@ class Policy:
         owner = torch.tensor(owners, device=self.device)
         delta = logits[:, 1] - logits[:, 0]
         return delta.new_zeros(len(records)).index_add(0, owner, delta) / owner.bincount(minlength=len(records))
+
+    @torch.inference_mode()
+    def live(self, text, stage):
+        ws = self.windows(text, stage)
+        ids = pad_sequence([torch.tensor(w, dtype=torch.long) for w in ws], batch_first=True,
+                           padding_value=self.tok.pad_token_id).to(self.device)
+        length = torch.tensor([len(w) for w in ws], device=self.device)
+        mask = torch.arange(ids.shape[1], device=self.device)[None, :] < length[:, None]
+        marker = torch.tensor([self.heads[stage][1]]*len(ws), device=self.device)
+        with torch.autocast("cuda", torch.bfloat16):
+            logits, _ = self.model(ids, mask, marker, torch.ones_like(marker).bool(),
+                                   torch.zeros(len(ws), device=self.device, dtype=torch.long))
+        delta = (logits[:, 1].float()-logits[:, 0].float()).mean().item()
+        return delta, len(ws)
 
     @torch.inference_mode()
     def audit(self, row, stage):

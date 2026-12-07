@@ -12,6 +12,7 @@ SECONDARY = (("gateway", "sft"), ("gateway", "warm"), ("gateway", "grpo"),
              ("gateway", "ridge"), ("gateway", "a1"), ("handoff", "eligible_random"),
              ("handoff", "handoff_masked"), ("combined", "combined_masked"),
              ("combined", "random"), ("native", "native_budget_random"),
+             ("native", "native_original_random"), ("native", "native_same_rate"),
              ("hybrid75", "native_random75"), ("hybrid75", "gateway75"),
              ("hybrid75", "random75"), ("combined", "timing_random"))
 
@@ -22,6 +23,23 @@ def average(array):
 
 def interval(values):
     return np.percentile(values, [2.5, 97.5]).tolist()
+
+
+def oracle(ys, yb, cs, cb, target):
+    """Fractional hindsight upper bound over the two direct worker outcomes."""
+    big_cheaper = (cb < cs) | ((cb == cs) & (yb > ys))
+    y = np.where(big_cheaper, yb, ys)
+    cheapest = np.minimum(cs, cb)
+    extra = np.sort(np.abs(cb-cs)[np.where(big_cheaper, ys, yb)>y]).astype(float)
+    remaining = target*len(y)-cheapest.sum(dtype=float)
+    if remaining < 0:
+        raise ValueError("Oracle target is below the cheapest feasible worker assignment")
+    cumulative = np.cumsum(extra)
+    whole = int(np.searchsorted(cumulative, remaining, side="right"))
+    used = cumulative[whole-1] if whole else 0.
+    partial = min(1., (remaining-used)/extra[whole]) if whole < len(extra) else 0.
+    used += partial*extra[whole] if whole < len(extra) else 0.
+    return dict(accuracy=float((y.sum()+whole+partial)/len(y)), cost=float(average(cheapest)+used/len(y)))
 
 
 def holm(pvalues):
@@ -71,9 +89,11 @@ def summarize_traces(traces, freeze, target, larger):
 def resample(traces, data, freeze):
     ys, yb, ts, tb = data["outcomes"].T
     yn, cn = data["native"].T[:2]
+    so, co = data["old_small"].T
+    original_native_rate = average(data["native"][:, 2])
     eligible = (ts > PREFIX).astype(np.float32)
     # Per-question baseline quantities are resampled together with all policies.
-    basics = np.stack([ys, yb, ts, 5*tb, eligible*(yb-ys), eligible*(5*tb+PREFIX-ts), yn, cn], axis=1)
+    basics = np.stack([ys, yb, ts, 5*tb, eligible*(yb-ys), eligible*(5*tb+PREFIX-ts), yn, cn, so, co], axis=1)
     blocks = [basics]
     layout = {}
     for name, seeds in traces.items():
@@ -95,15 +115,18 @@ def resample(traces, data, freeze):
             counts[0, :] = 1
             seed_weights[0, :] = 1/seed_count
         means = (counts @ matrix).astype(np.float64) / n
-        s, big, cs, cb, eligible_gain, eligible_cost, native, nc = means[:, :8].T
+        n_basic = basics.shape[1]
+        s, big, cs, cb, eligible_gain, eligible_cost, native, nc, small_old, cost_old = means[:, :n_basic].T
         target, larger = cb*freeze["budget_fraction"], cb*freeze["native_secondary_fraction"]
         rates = (target-cs)/eligible_cost
         if np.any((rates < 0) | (rates > 1)):
             raise ValueError("Checkpoint-eligible random cannot attain the target")
         batch = dict(small=s, large=big, native=native, random=random_at(s,big,cs,cb,target),
                      eligible_random=s+rates*eligible_gain, native_budget_random=random_at(s,big,cs,cb,nc),
+                     native_original_random=random_at(small_old,big,cost_old,cb,nc),
+                     native_same_rate=small_old+original_native_rate*(big-small_old),
                      random75=random_at(s,big,cs,cb,larger), native_random75=random_at(native,big,nc,cb,larger))
-        pos = 8
+        pos = n_basic
         for name, shape in layout.items():
             width = int(np.prod(shape))
             chunk = means[:, pos:pos+width].reshape(b, *shape)
@@ -155,7 +178,8 @@ def analyze():
         row["holm_p"] = p
     native = average(data["native"])
     old_y, old_t = data["old_small"].T
-    workers = dict(small=dict(accuracy=float(average(ys)), cost=float(average(ts))),
+    workers = dict(oracle=oracle(ys, yb, ts, 5*tb, target),
+                   small=dict(accuracy=float(average(ys)), cost=float(average(ts))),
                    large=dict(accuracy=float(average(yb)), cost=float(5*average(tb))),
                    native=dict(accuracy=float(native[0]), cost=float(native[1]), handoff=float(native[2]),
                                at_start=float(native[3])),

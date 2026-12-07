@@ -1,9 +1,7 @@
 """Supervised warm-up and reward fine-tuning of Laya on paired solver outcomes."""
 import argparse
 import gc
-import json
 import os
-from pathlib import Path
 import time
 
 import numpy as np
@@ -109,7 +107,9 @@ def update(policy, opt, loss):
 
 
 def warm_up(policy, bank, seed, audit):
-    pool = np.array([i for i, r in enumerate(bank.rows) if r["role"] == "warm"])
+    # The native handoff trainer concatenates GSM8K before MATH for the holdout draw.
+    pool = np.array([i for ds in ("gsm8k", "math") for i, r in enumerate(bank.rows)
+                     if r["role"] == "warm" and r["dataset"] == ds])
     permutation = np.random.default_rng(40202).permutation(pool)
     subset = np.random.default_rng(seed).permutation(permutation[len(pool)//10:])
     opt = optimizer(policy)
