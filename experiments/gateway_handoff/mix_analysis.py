@@ -98,6 +98,7 @@ def freeze():
             calibration[split][name] = max(candidates, key=lambda ps: np.mean([p["dev_accuracy"] for p in ps]))
     save(RESULT / "freeze.json", dict(actors=actors, calibration=calibration, seeds=SEEDS, primary=PRIMARY,
          prior_sha256=digest(RESULT / "native-priors.npz"), questions_sha256=digest(RESULT / "questions.json.gz"),
+         probe_sha256=digest(RESULT / "worker-state-probes.npz"),
          development_sha256={s: digest(RESULT / f"scores-{s}.npz") for s in calibration}))
 
 

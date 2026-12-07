@@ -95,6 +95,7 @@ For training reproduction, use the parent of the commit that added `results/dive
 python "$study/mix_features.py" entry train dev mixtrain mixdev
 python "$study/mix_features.py" late train dev mixtrain mixdev
 python "$study/mix_native.py" --fit train dev mixtrain mixdev
+python "$study/mix_probes.py" fit
 python "$study/mix_train.py" fit --recipes historical historical_enriched
 python "$study/mix_train.py" fit --recipes expanded enriched corrected
 python "$study/mix_train.py" score --splits dev mixdev

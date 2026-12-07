@@ -99,7 +99,7 @@ def collect_artifacts():
 
 
 def results_tables():
-    operating, contrasts = [], []
+    operating, contrasts, probes = [], [], []
     for part, label in COHORTS.items():
         data = load(RESULT / f"results-{part}.json")
         for arm, row in data["systems"].items():
@@ -111,8 +111,16 @@ def results_tables():
         for row in data["comparisons"]:
             contrasts.append(dict(cohort=label, first=row["first"], second=row["second"], difference=row["estimate"],
                                   low=row["ci95"][0], high=row["ci95"][1], holm_p=row.get("holm_p","")))
+        for view, record in load(RESULT / f"probes-{part}.json")["views"].items():
+            for worker in ("small", "large"):
+                r = record[worker]
+                probes.append(dict(cohort=label, view=view, worker=worker, brier=r["brier"], auc=r["auc"],
+                                   brier_improvement=r["brier_improvement"], low=r["improvement_ci95"][0],
+                                   high=r["improvement_ci95"][1], disagreement_gain_auc=record["disagreement_gain_auc"],
+                                   cost_spearman=record["cost_spearman"]))
     write_csv("operating-points.csv", operating)
     write_csv("contrasts.csv", contrasts)
+    write_csv("worker-state-probes.csv", probes)
 
 
 def figure(sampled):
@@ -149,6 +157,39 @@ def figure(sampled):
         right.grid(axis="x", lw=0.4, alpha=0.35)
         fig.savefig(RESULT / "diverse-routing.pdf", metadata={"CreationDate":None}, bbox_inches="tight")
         fig.savefig(RESULT / "diverse-routing.png", dpi=220, bbox_inches="tight")
+        plt.close(fig)
+        diagnostics = load(RESULT / "probes-mixtest.json")
+        views = [("confidence","Token surprisal"), ("hidden","Hidden states"), ("trajectory","Both")]
+        fig, (left, right) = plt.subplots(1, 2, figsize=(7.4, 2.6), layout="constrained")
+        left.set_title("(a) Predicting worker correctness", loc="left")
+        for worker, color, shift, label in (("small","#2478a8",-0.12,"1.5B"),("large","#c9651b",0.12,"7B")):
+            for i,(k,_) in enumerate(views):
+                r=diagnostics["views"][k][worker]
+                lo,hi=100*np.array(r["improvement_ci95"])
+                left.plot([lo,hi],[i+shift,i+shift],color=color,lw=1.2)
+                left.scatter(100*r["brier_improvement"],i+shift,s=21,color=color,label=label if i==0 else None)
+        left.axvline(0,color="#555555",ls="--",lw=0.75)
+        left.set(yticks=range(len(views)),yticklabels=[v for _,v in views],ylim=(2.65,-0.65),
+                 xlabel="Reduction in Brier score × 100")
+        left.legend(loc="upper center",bbox_to_anchor=(0.5,-0.2),ncol=2,frameon=False,fontsize=7)
+        right.set_title("(b) Routing at equal cost", loc="left")
+        pairs=[("enriched_combined_last","enriched_combined_prompt","Last window − prompt"),
+               ("enriched_combined","enriched_combined_prompt","Trajectory − prompt"),
+               ("enriched_combined","enriched_combined_last","Trajectory − last window")]
+        by_pair={(r["first"],r["second"]):r for r in published["comparisons"]}
+        for i,(a,b,_) in enumerate(pairs):
+            r=by_pair[a,b]
+            lo,hi=100*np.array(r["ci95"])
+            right.plot([lo,hi],[i,i],color="#315977",lw=1.3)
+            right.scatter(100*r["estimate"],i,color="#086c91",s=23)
+        right.axvline(0,color="#555555",ls="--",lw=0.75)
+        right.set(yticks=range(3),yticklabels=[p[2] for p in pairs],ylim=(2.6,-0.65),
+                  xlabel="Combined accuracy difference (pp)")
+        for ax in (left,right):
+            ax.grid(axis="x",lw=0.4,alpha=0.35)
+            ax.xaxis.set_major_locator(MaxNLocator(nbins=5))
+        fig.savefig(RESULT / "worker-state-signals.pdf",metadata={"CreationDate":None},bbox_inches="tight")
+        fig.savefig(RESULT / "worker-state-signals.png",dpi=220,bbox_inches="tight")
         plt.close(fig)
 
 
