@@ -1,5 +1,6 @@
 """Train and score Laya entry and checkpoint actors on paired worker returns."""
 import argparse
+import fcntl
 import hashlib
 from pathlib import Path
 import subprocess
@@ -13,7 +14,7 @@ from mix_native import OUT, PRICE, RESULT, WIDTH, store_npz
 from train import Bank, SEEDS, bernoulli_kl
 from worker_aware import SCALE, model_for
 
-RECIPES = ("historical", "expanded", "enriched", "corrected")
+RECIPES = ("historical", "historical_enriched", "expanded", "enriched", "corrected")
 ACTORS = [(r, k) for r in RECIPES for k in ("entry", "trajectory")] + [
     ("enriched", "prompt"), ("enriched", "last")]
 STEPS, BATCH = 192, 16
@@ -44,7 +45,7 @@ def sample(bank, seed, recipe, late):
     ys, yb = bank.values[:, :2].T
     cells = (2 * ys + yb).astype(int)
     n = STEPS * BATCH
-    sizes = {"math": 3*n//4, "gsm8k": n//4} if recipe == "historical" else {
+    sizes = {"math": 3*n//4, "gsm8k": n//4} if recipe.startswith("historical") else {
         "math": n//4, "numina": n//2, "gsm8k": n//4}
     indices, weights, populations = [], [], {}
     for name, size in sizes.items():
@@ -53,7 +54,7 @@ def sample(bank, seed, recipe, late):
         if not len(ix):
             raise ValueError(f"Empty RL source {name}")
         prob = np.full(len(ix), 1 / len(ix))
-        if recipe in ("enriched", "corrected"):
+        if recipe in ("historical_enriched", "enriched", "corrected"):
             prob = 0.5 * prob + 0.5 / (np.count_nonzero(counts) * counts[cells[ix]])
         draw = rng.choice(len(ix), size=size, replace=True, p=prob)
         w = 1 / (len(ix) * prob[draw]) if recipe == "corrected" else np.ones(size)
@@ -202,13 +203,15 @@ if __name__ == "__main__":
     if args.phase == "fit":
         if (RESULT / "freeze.json").exists():
             raise FileExistsError("The final actors are frozen")
-        splits = ["train"] if args.recipes == ["historical"] else ["train", "mixtrain"]
-        bank = Bank(splits)
-        data = design(bank, splits)
-        for seed in args.seeds:
-            for recipe, kind in ACTORS:
-                if recipe in args.recipes:
-                    fit_actor(bank, data, splits, seed, recipe, kind)
+        splits = ["train"] if all(r.startswith("historical") for r in args.recipes) else ["train", "mixtrain"]
+        with (OUT / "training.lock").open("a") as gpu:
+            fcntl.flock(gpu, fcntl.LOCK_EX)
+            bank = Bank(splits)
+            data = design(bank, splits)
+            for seed in args.seeds:
+                for recipe, kind in ACTORS:
+                    if recipe in args.recipes:
+                        fit_actor(bank, data, splits, seed, recipe, kind)
     else:
         for split in args.splits or ["dev", "mixdev"]:
             score(split)

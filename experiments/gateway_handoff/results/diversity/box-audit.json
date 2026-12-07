@@ -1,0 +1,1 @@
+{"both_wrong":{"n":100,"strict_cells":[100,0,0,0],"missing_final_box":{"small":17,"large":12}},"large_only":{"n":100,"strict_cells":[0,100,0,0],"missing_final_box":{"small":13,"large":0}},"small_only":{"n":100,"strict_cells":[5,0,92,3],"missing_final_box":{"small":5,"large":7}},"both_correct":{"n":100,"strict_cells":[0,2,0,98],"missing_final_box":{"small":2,"large":0}}}

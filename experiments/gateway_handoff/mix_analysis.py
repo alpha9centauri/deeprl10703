@@ -3,10 +3,12 @@ import argparse
 import subprocess
 
 import numpy as np
+from scipy.special import expit
 from sklearn.metrics import roc_auc_score
 
 from analyze import holm
 from data import PREFIX, ROOT, load, questions, save
+from environment import outcomes
 from mix_native import RESULT
 from mix_train import ACTORS, RECIPES, asset, digest
 from operating import FRACTION, RATES, at_budget, bracket, cuts, frontier, interpolate, random_at, thresholds
@@ -33,7 +35,8 @@ SECONDARY = [("enriched_combined", "enriched_combined_last"), ("enriched_combine
              ("enriched_handoff", "prior_handoff"), ("enriched_gateway", "expanded_gateway"),
              ("enriched_handoff", "expanded_handoff"), ("expanded_gateway", "historical_gateway"),
              ("enriched_gateway", "random"), ("enriched_combined", "random"), ("prior_gateway", "random"),
-             ("enriched_adaptive", "enriched_gateway"), ("enriched_adaptive", "enriched_combined")]
+             ("enriched_adaptive", "enriched_gateway"), ("enriched_adaptive", "enriched_combined"),
+             ("historical_enriched_combined", "historical_combined"), ("enriched_combined", "historical_enriched_combined")]
 
 
 def scores(data, system, i):
@@ -144,6 +147,11 @@ def summarize(split):
             matched["deployment_accuracy"] = means["accuracy"][cfg["deployment"]]
             matched["deployment_cost"] = means["cost"][cfg["deployment"]]
             mode = cfg["mode"]
+            p = expit(z[:, 0].astype(float)) if mode != "handoff" else np.zeros(n)
+            q = expit(z[:, 1].astype(float)) if mode != "gateway" else np.zeros(n)
+            raw_accuracy, raw_cost, raw_late = outcomes(p, q, ts > PREFIX, ys, yb, ts, tb)
+            matched.update(raw_accuracy=raw_accuracy.mean(), raw_cost=raw_cost.mean(),
+                           raw_early=p.mean(), raw_late=raw_late.mean())
             risk = (ys != yb) if mode == "gateway" else ((ys != yb) & (ts > PREFIX) & (z[:, 0] <= cut[0, low]))
             if len(np.unique(yb[risk])) == 2:
                 matched["disagreement_auc"] = roc_auc_score(yb[risk], z[risk, int(mode != "gateway")])
@@ -182,9 +190,13 @@ def summarize(split):
             row["holm_p"] = adjusted
     for j, k in enumerate(index):
         systems[k]["ci95"] = np.percentile(samples[:, j], [2.5, 97.5]).tolist()
+    factorial = ["enriched_combined", "expanded_combined", "historical_enriched_combined", "historical_combined"]
+    signs = np.array([1, -1, -1, 1])
+    interaction = dict(estimate=float(np.array([systems[k]["accuracy"] for k in factorial]) @ signs),
+                       ci95=np.percentile(samples[:, [index.index(k) for k in factorial]] @ signs, [2.5, 97.5]).tolist())
     save(RESULT / f"results-{split}.json", dict(n=n, budget=target, small=ys.mean(), large=yb.mean(),
          small_cost=ts.mean(), large_cost=5*tb.mean(), cells=np.bincount(cells, minlength=4).tolist(),
-         by_source=by_source, systems=systems, comparisons=comparisons,
+         by_source=by_source, systems=systems, comparisons=comparisons, factorial_interaction=interaction,
          scores_sha256=digest(RESULT / f"scores-{split}.npz")))
     print(f"{split}: {n} questions at {target:.2f} units", flush=True)
 

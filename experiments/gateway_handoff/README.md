@@ -89,13 +89,13 @@ OPENBLAS_NUM_THREADS=4 python "$study/mix_analysis.py" evaluate
 python "$study/mix_outputs.py" report
 ```
 
-For training reproduction, use the study's pre-freeze code at `cc442b8`. The earlier training archive supplies the original banks and Laya warm-up. The new worker archive unpacks under `runs/gateway-handoff`. Fit the numeric priors on the original warm-up, then apply them to the training and development sets. The experiment fit the historical recipe separately, followed by the three expanded recipes. The worker-state script reads the stored first 256 token IDs.
+For training reproduction, use the parent of the commit that added `results/diversity/freeze.json`. The earlier worker archive supplies the original banks. Reproduce the Laya warm-up or use its saved adapters. The new worker archive unpacks under `runs/gateway-handoff`. Fit the numeric priors on the original warm-up, then apply them to the training and development sets. The experiment fit the two historical recipes on the original pool and the three expanded recipes on the larger pool. The worker-state script reads the stored first 256 token IDs.
 
 ```sh
 python "$study/mix_features.py" entry train dev mixtrain mixdev
 python "$study/mix_features.py" late train dev mixtrain mixdev
 python "$study/mix_native.py" --fit train dev mixtrain mixdev
-python "$study/mix_train.py" fit --recipes historical
+python "$study/mix_train.py" fit --recipes historical historical_enriched
 python "$study/mix_train.py" fit --recipes expanded enriched corrected
 python "$study/mix_train.py" score --splits dev mixdev
 python "$study/mix_analysis.py" freeze

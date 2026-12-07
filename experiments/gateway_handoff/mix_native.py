@@ -8,7 +8,6 @@ from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.preprocessing import StandardScaler
 
 from data import CBIG, HERE, PREFIX, WORK
-from train import Bank
 
 RESULT = HERE / "results/diversity"
 OUT = WORK / "diversity"
@@ -74,6 +73,7 @@ def prior(params, kind, x, warm=None, values=None):
 
 
 def prepare(split, fit=False):
+    from train import Bank
     bank = Bank(split)
     arrays = inputs(bank, split)
     if fit:

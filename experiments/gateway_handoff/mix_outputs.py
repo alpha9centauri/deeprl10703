@@ -40,7 +40,7 @@ def training_profile():
                             small_accuracy=(cells[2]+cells[3])/cells.sum(), large_accuracy=(cells[1]+cells[3])/cells.sum()))
     write_csv("training-sources.csv", profile)
     sampled = []
-    for recipe in ("historical", "expanded", "enriched", "corrected"):
+    for recipe in ("historical", "historical_enriched", "expanded", "enriched", "corrected"):
         for stage in ("entry", "trajectory"):
             records = list(training[f"{recipe}_{stage}"].values())
             cells = np.mean([r["cells"] for r in records], axis=0) / records[0]["draws"]
@@ -106,7 +106,8 @@ def results_tables():
             operating.append(dict(cohort=label, policy=arm, n=data["n"], cost=data["budget"], accuracy=row["accuracy"],
                 low=row["ci95"][0], high=row["ci95"][1], early=row["early"], late=row["late"],
                 rescue=row.get("rescue",""), harm=row.get("harm",""), disagreement_auc=row.get("disagreement_auc",""),
-                fixed_cost=row.get("deployment_cost",""), fixed_accuracy=row.get("deployment_accuracy","")))
+                fixed_cost=row.get("deployment_cost",""), fixed_accuracy=row.get("deployment_accuracy",""),
+                raw_cost=row.get("raw_cost",""), raw_accuracy=row.get("raw_accuracy","")))
         for row in data["comparisons"]:
             contrasts.append(dict(cohort=label, first=row["first"], second=row["second"], difference=row["estimate"],
                                   low=row["ci95"][0], high=row["ci95"][1], holm_p=row.get("holm_p","")))
@@ -121,19 +122,19 @@ def figure(sampled):
     from matplotlib.ticker import MaxNLocator
     published = load(RESULT / "results-mixtest.json")
     rows = {r["recipe"]: r for r in sampled if r["stage"] == "entry"}
-    recipes = ["historical", "expanded", "enriched"]
+    recipes = ["historical", "historical_enriched", "expanded", "enriched"]
     with plt.rc_context({"font.family":"DejaVu Serif", "font.size":8, "axes.titlesize":9, "axes.titleweight":"bold",
                          "axes.spines.top":False, "axes.spines.right":False, "pdf.fonttype":42, "axes.linewidth":0.65}):
         fig, (left, right) = plt.subplots(1, 2, figsize=(7.5, 2.8), layout="constrained")
         left.set_title("(a) What did RL train on?", loc="left")
-        offset = np.zeros(3)
+        offset = np.zeros(len(recipes))
         for key, label, color in (("both_correct","Both correct","#b5c5d4"),("large_only","7B only","#2478a8"),
                                  ("small_only","1.5B only","#c9651b"),("both_wrong","Both wrong","#555e63")):
             values = np.array([rows[recipe][key]*100 for recipe in recipes])
-            left.barh(range(3), values, left=offset, height=0.54, color=color, label=label)
+            left.barh(range(len(recipes)), values, left=offset, height=0.54, color=color, label=label)
             offset += values
-        left.set(yticks=range(3), yticklabels=["Historical mix","Expanded","Enriched"], xlim=(0,100),
-                 ylim=(2.55,-0.6), xlabel="Share of entry training draws (%)")
+        left.set(yticks=range(4), yticklabels=["Historical","Historical, enriched","Expanded","Expanded, enriched"], xlim=(0,100),
+                 ylim=(3.55,-0.6), xlabel="Share of entry training draws (%)")
         left.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5,-0.21), frameon=False, fontsize=7)
         right.set_title("(b) Equal-cost Numina accuracy", loc="left")
         labels = ["Enriched − expanded", "Expanded − historical", "Trajectory − prompt state", "Combined − gateway"]
@@ -151,6 +152,23 @@ def figure(sampled):
         plt.close(fig)
 
 
+def paper_table():
+    data = load(RESULT / "results-mixtest.json")
+    systems = data["systems"]
+    lines = [r"\begin{table}[h]\centering\small",
+             r"\caption{Accuracy (\%) on 2,400 previously unused Numina problems. All entries use the same weighted output budget. Each row shares the supervised initializer and each RL recipe uses five seeds.}",
+             r"\begin{tabular}{lrrr}\toprule",
+             r"Policy initialization or RL sampling recipe & Gateway alone & Checkpoint alone & Combined\\\midrule"]
+    for key, label in (("prior","Supervised initializer"), ("historical","Historical MATH/GSM8K mix"),
+                       ("historical_enriched","Historical, outcome-enriched"),
+                       ("expanded","Expanded source mix"), ("enriched","Outcome-enriched"),
+                       ("corrected","Enriched, importance-corrected")):
+        vals = [100*systems[f"{key}_{a}"]["accuracy"] for a in ("gateway","handoff","combined")]
+        lines.append(label + " & " + " & ".join(f"{v:.2f}" for v in vals) + r"\\")
+    lines.extend([r"\bottomrule\end{tabular}\end{table}", ""])
+    (RESULT / "study-table.tex").write_text("\n".join(lines))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("phase", choices=["box-audit", "archive", "report"])
@@ -162,3 +180,4 @@ if __name__ == "__main__":
     else:
         results_tables()
         figure(training_profile())
+        paper_table()
