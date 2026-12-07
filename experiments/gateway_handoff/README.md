@@ -8,6 +8,8 @@ The worker-informed follow-up uses a separate 3,494-question MATH population. It
 
 The training diagnosis replays both published policies and tests two changes on development. [Reward, routing decisions, and development pilots](DIAGNOSIS.md)
 
+The diverse-training study adds 5,000 RL questions and measures the small worker's hidden states and token surprisal while it generates. The primary Numina holdout compares gateway, handoff and combined routing at equal cost. [Study results](DIVERSE_RESULTS.md) · [Worker-state figure](results/diversity/worker-state-signals.pdf) · [Reproduce the study](#reproduce-the-diverse-rl-study)
+
 ## Reproduce the analysis
 
 Start in the repository root. The held-out archive contains the aligned worker outcomes, original native handoff outcomes and decision scores for every selected model. The archive uses the question order in `data/splits/math_test.jsonl`. The analysis uses NumPy and Matplotlib.
@@ -94,7 +96,7 @@ python "$study/mix_outputs.py" box-sensitivity
 python "$study/mix_outputs.py" report
 ```
 
-To reconstruct the released seed's decisions from the recorded question and first 256 token IDs, load the pinned public Qwen and Laya models in the GPU policy environment. The following archives include the worker generations, warm starting checkpoints for five seeds, and trained enriched actors for seed 6101.
+To reconstruct the released seed's decisions from the recorded question and first 256 token IDs, load the pinned public Qwen and Laya models in the GPU policy environment. The following archives include the worker generations, warm starting checkpoints for five seeds, and trained enriched actors for seed 6101. The `comparison-actors-6101.tar.gz` archive supplies that seed's historical, uniform-expanded and importance-corrected actors. The score archives contain predictions from all 60 fitted actors.
 
 ```sh
 for name in worker-outputs warm-adapters enriched-actors-6101; do
@@ -114,6 +116,18 @@ python "$study/mix_train.py" fit --recipes historical historical_enriched
 python "$study/mix_train.py" fit --recipes expanded enriched corrected
 python "$study/mix_train.py" score --splits dev mixdev
 python "$study/mix_analysis.py" freeze
+```
+
+Commit the generated freeze and development scores in the reproduction checkout. The evaluator checks the committed freeze, actor weights, supervised reference weights, and question manifest. Extract the original MATH, GSM8K transfer, and new worker-output archives into the same run directory. Then score the four evaluation populations.
+
+```sh
+python "$study/mix_features.py" entry mixtest reserve test transfer
+python "$study/mix_features.py" late mixtest reserve test transfer
+python "$study/mix_native.py" mixtest reserve test transfer
+python "$study/mix_train.py" score --splits mixtest reserve test transfer
+OPENBLAS_NUM_THREADS=4 python "$study/mix_analysis.py" evaluate
+OPENBLAS_NUM_THREADS=4 python "$study/mix_probes.py" evaluate
+python "$study/mix_outputs.py" report
 ```
 
 ## Compile the paper

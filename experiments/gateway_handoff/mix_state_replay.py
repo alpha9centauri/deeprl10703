@@ -4,13 +4,14 @@ import torch
 from torch.nn import functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from data import PREFIX, load, questions, save
+from data import DIVERSE_SPLITS, PREFIX, WORK, load, questions, save
 from laya_policy import state_text
 from mix_features import ENDS, small_records
 from mix_native import RESULT, WIDTH, prior, project
 from mix_train import StateResidual, asset, digest
 from prompt_baseline import INSTRUCTION, MODEL, REVISION
 from train import checkpoint
+from verify import verify_prefixes
 from worker_aware import SCALE, model_for
 
 
@@ -52,6 +53,14 @@ def main():
     seed, split = 6101, "mixtest"
     if digest(checkpoint(seed, "warm", 0)) != freeze["warm_actors"][str(seed)]:
         raise ValueError("The audit requires the frozen Laya reference")
+    tokenizer = AutoTokenizer.from_pretrained(MODEL, revision=REVISION, local_files_only=True)
+    prefix_checks = {}
+    for part in DIVERSE_SPLITS:
+        paths = sorted((WORK / "raw/small").glob(f"*_{part}/*.json.gz"))
+        total, eligible = verify_prefixes(paths, tokenizer)
+        if total != len(questions(part)):
+            raise ValueError(f"Incomplete small-worker outputs for {part}")
+        prefix_checks[part] = dict(completions=total, checked_prefixes=eligible)
     with np.load(RESULT / "native-priors.npz") as f:
         params = dict(f)
     source = questions(split)
@@ -91,7 +100,7 @@ def main():
     def decisions(z):
         return np.where(z["entry"] > early_cut, 1, np.where(eligible & (z["trajectory"] > late_cut), 2, 0))
     actual, cached = decisions(rebuilt), decisions(saved)
-    save(RESULT / "state-replay.json", dict(n=len(rows), seed=seed, agreement=int((actual==cached).sum()),
+    save(RESULT / "state-replay.json", dict(n=len(rows), seed=seed, agreement=int((actual==cached).sum()), prefix_checks=prefix_checks,
          absolute_logit_errors=errors, ids=[r["id"] for r in rows], runtime_routes=actual.tolist(),
          cached_routes=cached.tolist(), routes=["small", "large_at_entry", "large_at_checkpoint"]))
     print(f"Independent state reconstruction agreed on {int((actual==cached).sum())}/{len(rows)} routes")

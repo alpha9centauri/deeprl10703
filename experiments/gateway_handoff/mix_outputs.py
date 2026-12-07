@@ -140,16 +140,19 @@ def collect_artifacts():
     for s, path in zip(DIVERSE_SPLITS, banks):
         np.testing.assert_array_equal([r["id"] for r in load(path)], [r["id"] for r in questions(s)])
     freeze = load(RESULT / "freeze.json")
-    models = [WORK / "diversity/actors/6101" / f"enriched-{k}.pt" for k in ("entry", "prompt", "last", "trajectory")]
-    for model in models:
-        kind = model.stem.removeprefix("enriched-")
-        if digest(model) != freeze["actors"][f"enriched_{kind}"]["6101"]:
-            raise ValueError(f"Released weights differ from the freeze for {kind}")
+    enriched, controls = [], []
+    for name, hashes in freeze["actors"].items():
+        recipe, kind = name.rsplit("_", 1)
+        model = WORK / "diversity/actors/6101" / f"{recipe}-{kind}.pt"
+        if digest(model) != hashes["6101"]:
+            raise ValueError(f"Released weights differ from the freeze for {name}")
+        (enriched if recipe == "enriched" else controls).append(model)
     archives = {
         "worker-outputs.tar.gz": raw + banks,
         "worker-states.tar.gz": [WORK / "diversity" / f"design-{s}.npz" for s in ("train", "dev", "test", "transfer", *DIVERSE_SPLITS)],
         "warm-adapters.tar.gz": [WORK / "checkpoints" / str(seed) / "warm-0.pt" for seed in freeze["seeds"]],
-        "enriched-actors-6101.tar.gz": models,
+        "enriched-actors-6101.tar.gz": enriched,
+        "comparison-actors-6101.tar.gz": controls,
     }
     for name, files in archives.items():
         pack(RESULT / name, files)
@@ -263,7 +266,7 @@ def figure(sampled):
     with plt.rc_context({"font.family":"DejaVu Serif", "font.size":8, "axes.titlesize":9, "axes.titleweight":"bold",
                          "axes.spines.top":False, "axes.spines.right":False, "pdf.fonttype":42, "axes.linewidth":0.65}):
         fig, (left, right) = plt.subplots(1, 2, figsize=(7.5, 2.8), layout="constrained")
-        left.set_title("(a) What did RL train on?", loc="left")
+        left.set_title("(a) Composition of RL training draws", loc="left")
         offset = np.zeros(len(recipes))
         for key, label, color in (("both_correct","Both correct","#b5c5d4"),("large_only","7B only","#2478a8"),
                                  ("small_only","1.5B only","#c9651b"),("both_wrong","Both wrong","#555e63")):
@@ -288,7 +291,7 @@ def figure(sampled):
         fig.savefig(RESULT / "diverse-routing.png", dpi=220, bbox_inches="tight")
         plt.close(fig)
         diagnostics = load(RESULT / "probes-mixtest.json")
-        views = [("confidence","Token surprisal"), ("hidden","Hidden states"), ("trajectory","Both")]
+        views = [("confidence","Token surprisal"), ("hidden","Hidden states"), ("trajectory","States + surprisal")]
         fig, (left, right) = plt.subplots(1, 2, figsize=(7.4, 2.6), layout="constrained")
         left.set_title("(a) Predicting worker correctness", loc="left")
         for worker, color, shift, label in (("small","#2478a8",-0.12,"1.5B"),("large","#c9651b",0.12,"7B")):

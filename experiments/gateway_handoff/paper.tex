@@ -4,20 +4,20 @@
 \usepackage{graphicx,microtype,booktabs,amsmath,amssymb,hyperref}
 \usepackage[preprint]{icml2026}
 \renewcommand{\today}{December 7, 2026}
-\icmltitlerunning{Learning When to Delegate on MATH}
+\icmltitlerunning{Learning When to Delegate on Math Problems}
 \input{results/measurements.tex}
 \begin{document}
 \raggedbottom
-\twocolumn[\icmltitle{Learning When to Delegate on MATH}
+\twocolumn[\icmltitle{Learning When to Delegate on Math Problems}
 \begin{icmlauthorlist}\icmlauthor{10-703 Project Team}{cmu}\end{icmlauthorlist}
 \icmlaffiliation{cmu}{Carnegie Mellon University, Pittsburgh, PA, USA}
 \icmlcorrespondingauthor{Project team}{\href{https://github.com/alpha9centauri/deeprl10703}{project repository}}
 \icmlkeywords{model routing, reinforcement learning, optimal stopping, inference cost}
 \vskip 0.3in]
 \printAffiliationsAndNotice{}
-\hypersetup{pdftitle={Learning When to Delegate on MATH},pdfauthor={10-703 Project Team}}
+\hypersetup{pdftitle={Learning When to Delegate on Math Problems},pdfauthor={10-703 Project Team}}
 \begin{abstract}
-At a fixed inference budget, when should a system delegate a math question to a larger language model? We fine-tune a 421M-parameter Laya decision Transformer on paired rewards from frozen 1.5B and 7B workers. On 4,500 MATH test questions, routing at entry gives \gwacc\% versus \rndacc\% for random routing. A second decision after 256 tokens gives \coacc\% when combined with the gateway and \hoacc\% alone. On 3,494 separate MATH questions, initializing the RL policy from the small worker's prompt representation yields 67.39\% versus 65.22\% for matched random routing. Adding the checkpoint changes accuracy by $-0.02$ percentage points. The supervised worker probe alone reaches 67.66\%, leaving the incremental contribution of RL unresolved.
+At a fixed inference budget, when should a system delegate a math question to a larger language model? We fine-tune a 421M-parameter Laya decision Transformer on paired rewards from frozen 1.5B and 7B workers. On 4,500 MATH test questions, routing at entry gives \gwacc\% versus \rndacc\% for random routing. A second decision after 256 tokens gives \coacc\% when combined with the gateway and \hoacc\% alone. On 3,494 separate MATH questions, a gateway initialized from the small worker's prompt representation yields 67.39\%, versus 65.22\% for random routing and 67.66\% for the supervised initializer. On 2,400 new NuminaMath questions, RL trained on a more diverse outcome mixture yields 47.82\% at entry and 48.27\% with a checkpoint, versus 46.06\% for random routing. The supervised two-stage system scores 48.38\%. Worker-state trajectories improve discrimination between the two workers' exclusive successes. The incremental equal-cost accuracy gains from RL and reconsideration remain uncertain.
 \end{abstract}
 \begin{figure*}[t]
 \centering\includegraphics[width=0.96\textwidth]{results/gateway-handoff.pdf}
@@ -66,7 +66,7 @@ We fit the prompt probe on the 2,000 MATH warm-up questions and keep it frozen. 
 
 \input{results/worker-interpretation.tex}
 
-Appendix~\ref{sec:diagnosis} follows the reward and the early and late routing decisions. It also reports exploratory development pilots.
+Appendix~\ref{sec:diagnosis} examines the training reward and reports development pilots. Appendix~\ref{sec:diversity} tests worker-state observations and RL sampling on a separate NuminaMath population.
 
 \section{Scope}
 The primary analysis replays actual worker completions on a known project benchmark. It quantifies training-seed and question variation conditional on this worker bank. A fresh batch or a different GPU can change a greedy completion. The token metric omits prefill, routing FLOPs, queueing and latency. The native system also changes the small worker's generation weights and can emit a handoff marker at variable times. Its archived outcomes support a system comparison. The masked-input controls isolate access to prefix text within the matched Laya setup.
@@ -95,4 +95,33 @@ On the disjoint follow-up, the worker-informed gateway scored 67.39\%, versus 67
 \paragraph{Development pilots.} A budget-constrained gateway used the original five seeds and batches. Every ten updates it fit an intercept to the training budget and estimated its marginal price. Raw development accuracy recovered to 73.11\% at 1,870.2 units. At equal cost the gain over fixed-price training was $+0.01$ pp $[-0.89, 0.91]$. Fitting the original combined model's late cutoff on reachable cases raised the late switch rate from 4.95\% to 15.43\%. The matched accuracy difference was $-0.31$ pp $[-1.17, 0.37]$.
 
 Separate checkpoint policies learned from all eligible MATH warm-up and RL cases (1,838 and 456). Both saw the prompt and that generation reached token 256. One also saw the small worker's mean hidden state and token surprisal near the checkpoint. At identical early decisions, adding these features changed matched accuracy by $+0.94$ pp $[-0.05, 2.07]$. The resulting combined policy scored 73.56\% versus 73.34\% for the gateway alone, a paired difference of $+0.22$ pp $[-1.02, 1.55]$. The two development folds exchanged calibration and evaluation roles. These exploratory intervals condition on the fitted heads and cutoffs.
+\clearpage
+\section{Worker-State Routing on a Diverse Problem Set}
+\label{sec:diversity}
+
+\paragraph{Paired rewards.} The two workers disagreed on 169 of the 1,000 original RL questions. We collected 5,000 additional numerical problems from five sources in \href{https://huggingface.co/datasets/project-numina/NuminaMath-1.5/tree/1b05109f9e5c1ad06c0663519502416c30b300f8}{NuminaMath-1.5}. Among these, only 7B solved 1,014 and only 1.5B solved 144. The expanded sampler drew 25\% MATH, 50\% Numina and 25\% GSM8K. Within each domain, let $P$ be uniform over questions and $U$ uniform over observed correctness pairs $(y_s,y_b)$, then uniform within a pair. We compared $P$, the enriched sampler $Q=(P+U)/2$, and the same draws weighted by $P(x)/Q(x)$. Enrichment increased entry draws with a worker disagreement from 19.90\% to 35.12\%.
+
+\paragraph{Observations and RL.} Both policies use Laya and the small worker's prompt representation. After 256 tokens, Laya also reads the prefix. The trajectory policy adds the mean final-layer state and the mean and standard deviation of token surprisal over 32-token windows ending at 64, 128 and 256. The controls retain the prompt state alone or add only the last window. We learn each worker feature projection on the original supervised MATH warm-up. The entry and trajectory actors update 1.185M and 1.188M parameters. Each uses 192 updates of 16 examples, a KL coefficient of 0.02 and a fixed training price $\lambda=0.1436$ per 2,210.64 output units. For a checkpoint the reward advantage of restarting is $(y_b-y_s)-\lambda(5T_b+256-T_s)/2{,}210.64$. The entry advantage omits the 256-token charge. We optimize the exact two-action expected return separately at each decision time.
+
+\paragraph{Evaluation.} We registered four primary comparisons on 2,400 new Numina questions. Their source proportions reflect the eligible numeric-answer population. The registered composition sends the top 20\% of development questions directly to 7B and calibrates late thresholds among the remaining eligible questions. The early decisions are identical across checkpoint representations. We froze sixty actors across five seeds, their warm reference weights, the supervised probes, and the development thresholds before scoring new evaluation outcomes. Each population uses 56.5\% of its direct 7B weighted output cost. Intervals resample both questions and seeds, with 5,000 paired replicates.
+
+\input{results/diversity/study-table.tex}
+
+\paragraph{Routing accuracy.} At 2,216.7 weighted output tokens, the enriched combined policy gained $2.21$ pp $[1.29,3.11]$ over random and differed from its supervised initializer by $-0.11$ pp $[-0.99,0.78]$. Compared with the gateway alone, late restarts recovered a net 5.61 answers per 100 questions, while moving budget away from entry gave up 5.17. The combined advantage was $0.44$ pp $[-0.41,1.31]$. All four registered intervals crossed zero (Figure~\ref{fig:diverse}). Importance correction gave the highest combined point estimate at 48.54\%, a difference of $0.09$ pp $[-0.28,0.46]$ from uniform sampling on the same expanded pool.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=0.94\linewidth]{results/diversity/diverse-routing.pdf}
+\caption{Training draws and registered policy comparisons. Panel (a) shows how enrichment changes the frequency of each paired reward. Panel (b) reports accuracy differences at equal cost on the new Numina holdout. Points average five seeds and bars show paired 95\% percentile intervals. The smallest Holm-adjusted $p$ among the four contrasts was 0.520.}
+\label{fig:diverse}
+\end{figure}
+
+\paragraph{Information in the worker state.} Of 2,301 eligible Numina attempts, exactly one worker succeeded on 579. Ranking them by predicted 7B correctness minus predicted 1.5B correctness gave AUC 0.527 for the prompt-state probe, 0.562 with token surprisal, 0.591 with hidden states and 0.605 with both. The trajectory improved AUC by 0.078 $[0.005,0.148]$, with a paired bootstrap stratified by winning worker. Adding the trajectory to the enriched checkpoint increased equal-cost combined accuracy by $0.31$ pp $[-0.43,1.06]$. A strict final-box scoring sensitivity changed each registered effect by less than 0.07 pp.
+
+\paragraph{Transfer and outcome frequency.} At their respective budgets the enriched combined policy scored 69.86\% on 477 unused MATH problems, 66.16\% on the historical 4,500 MATH problems and 90.78\% on 3,473 GSM8K problems. Uniform sampling on the expanded pool gave 71.31\%, 66.64\% and 91.77\%. For GSM8K, enrichment changed accuracy by $-0.99$ pp $[-1.48,-0.51]$. On Numina development, the uncalibrated gateway chose 7B with mean probability 33.2\% under uniform sampling, 9.7\% under enrichment and 34.1\% on the same enriched draws with importance correction.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=0.94\linewidth]{results/diversity/worker-state-signals.pdf}
+\caption{Worker-state diagnostics on NuminaMath. Left, reduction in Brier score relative to a probe fit using only prompt state. Each augmented probe uses the same MATH warm-up cases. Right, differences between trained checkpoint policies at identical early decisions and matched total cost. Intervals resample eligible questions for the probes and paired questions and seeds for routing.}
+\label{fig:workerstate}
+\end{figure}
 \end{document}

@@ -3,7 +3,9 @@
 Can a small model start a maths solution and hand it off to a bigger model to
 finish, saving compute without losing accuracy?
 
-The latest study trains Laya to route at entry, hand off after 256 tokens, or combine both decisions. All three scored close to equal-cost random routing on the original 4,500-question MATH test. On 3,494 separate MATH questions, an RL gateway initialized from the small worker's prompt representation gained 2.16 accuracy points over random. The supervised worker probe alone gained 2.43 points. [Results and figures](experiments/gateway_handoff/RESULTS.md) · [Poster figure](experiments/gateway_handoff/results/poster-summary.pdf) · [Research note (PDF)](experiments/gateway_handoff/paper.pdf) · [Code and data](experiments/gateway_handoff/README.md)
+The gateway studies train Laya to route at entry, hand off after 256 tokens, or combine both decisions. The original policies scored close to equal-cost random routing on 4,500 MATH questions. On 3,494 separate MATH questions, a gateway initialized from the small worker's prompt representation gained 2.16 accuracy points over random. The supervised worker probe alone gained 2.43 points. [MATH results and figures](experiments/gateway_handoff/RESULTS.md) · [Poster figure](experiments/gateway_handoff/results/poster-summary.pdf)
+
+The worker-state study adds paired outputs for 5,000 diverse RL training questions. On 2,400 new Numina questions, the enriched RL gateway scored 47.82%, handoff alone 47.93%, and the combined policy 48.27%. Random routing scored 46.06% and the supervised combined initializer 48.38% at the same cost. [Worker-state results](experiments/gateway_handoff/DIVERSE_RESULTS.md) · [Poster figure](experiments/gateway_handoff/results/diversity/diverse-routing.pdf) · [Research note (PDF)](experiments/gateway_handoff/paper.pdf) · [Code and data](experiments/gateway_handoff/README.md)
 
 The small model is [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct),
 the big one [`Qwen/Qwen2.5-7B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct),

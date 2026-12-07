@@ -8,12 +8,9 @@ from prompt_baseline import MODEL, REVISION
 RESULT = HERE / "results"
 
 
-def verify():
-    tok = AutoTokenizer.from_pretrained(MODEL, revision=REVISION, local_files_only=True)
+def verify_prefixes(sources, tok):
     total, eligible = 0, 0
-    for source in sorted((WORK/"raw/small").glob("*/*.json.gz")):
-        if not source.parent.name.endswith(("_train","_dev","_test")):
-            continue
+    for source in sources:
         for row in load(source)["rows"]:
             total += 1
             if row["tokens"] <= PREFIX:
@@ -25,6 +22,14 @@ def verify():
             decoded = tok.decode(ids, skip_special_tokens=True, clean_up_tokenization_spaces=False).rstrip("\ufffd")
             if len(ids) != PREFIX or decoded != row["prefix"] or not row["text"].startswith(decoded):
                 raise ValueError(f"Invalid emitted prefix for {row['id']}")
+    return total, eligible
+
+
+def verify():
+    tok = AutoTokenizer.from_pretrained(MODEL, revision=REVISION, local_files_only=True)
+    sources = [p for p in sorted((WORK / "raw/small").glob("*/*.json.gz"))
+               if p.parent.name.endswith(("_train", "_dev", "_test"))]
+    total, eligible = verify_prefixes(sources, tok)
     estimates, freeze = load(RESULT/"estimates.json"), load(RESULT/"freeze.json")
     with np.load(RESULT/"predictions.npz", allow_pickle=False) as array:
         y_s, y_b, t_s, t_b = array["outcomes"].T
