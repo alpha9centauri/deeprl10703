@@ -1,0 +1,523 @@
+{
+  "seed": 6101,
+  "population": "numina",
+  "draw_seed": 75117,
+  "n": 64,
+  "agreement": 64,
+  "mean_entry_absolute_error": 0.036476720473729074,
+  "mean_checkpoint_absolute_error": 0.026735887676477433,
+  "cases": [
+    {
+      "id": "numina15-0-005289",
+      "eligible": true,
+      "cached": "large_at_checkpoint",
+      "rebuilt": "large_at_checkpoint",
+      "entry_absolute_error": 0.07553589344024658,
+      "checkpoint_absolute_error": 0.036389708518981934
+    },
+    {
+      "id": "numina15-1-054123",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.05030560493469238,
+      "checkpoint_absolute_error": 0.010950684547424316
+    },
+    {
+      "id": "numina15-0-053496",
+      "eligible": true,
+      "cached": "large_at_checkpoint",
+      "rebuilt": "large_at_checkpoint",
+      "entry_absolute_error": 0.005677849054336548,
+      "checkpoint_absolute_error": 0.06789278984069824
+    },
+    {
+      "id": "numina15-0-073254",
+      "eligible": true,
+      "cached": "large_at_checkpoint",
+      "rebuilt": "large_at_checkpoint",
+      "entry_absolute_error": 0.004769951105117798,
+      "checkpoint_absolute_error": 0.0071111321449279785
+    },
+    {
+      "id": "numina15-1-196770",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.1651289016008377,
+      "checkpoint_absolute_error": 0.070709228515625
+    },
+    {
+      "id": "numina15-1-220226",
+      "eligible": true,
+      "cached": "large_at_checkpoint",
+      "rebuilt": "large_at_checkpoint",
+      "entry_absolute_error": 0.008909985423088074,
+      "checkpoint_absolute_error": 0.018085956573486328
+    },
+    {
+      "id": "numina15-1-116924",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.01951301097869873,
+      "checkpoint_absolute_error": 0.020567983388900757
+    },
+    {
+      "id": "numina15-1-248587",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.029040098190307617,
+      "checkpoint_absolute_error": 0.09099918603897095
+    },
+    {
+      "id": "numina15-1-027044",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.02592003345489502,
+      "checkpoint_absolute_error": 0.023135662078857422
+    },
+    {
+      "id": "numina15-1-011351",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.000916600227355957,
+      "checkpoint_absolute_error": 0.017308712005615234
+    },
+    {
+      "id": "numina15-0-265953",
+      "eligible": true,
+      "cached": "large_at_entry",
+      "rebuilt": "large_at_entry",
+      "entry_absolute_error": 0.009069323539733887,
+      "checkpoint_absolute_error": 0.027108848094940186
+    },
+    {
+      "id": "numina15-1-165850",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.01208806037902832,
+      "checkpoint_absolute_error": 0.025764018297195435
+    },
+    {
+      "id": "numina15-1-044816",
+      "eligible": true,
+      "cached": "large_at_checkpoint",
+      "rebuilt": "large_at_checkpoint",
+      "entry_absolute_error": 0.004965543746948242,
+      "checkpoint_absolute_error": 0.08336634933948517
+    },
+    {
+      "id": "numina15-2-114860",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.001911759376525879,
+      "checkpoint_absolute_error": 0.01294255256652832
+    },
+    {
+      "id": "numina15-1-189122",
+      "eligible": true,
+      "cached": "large_at_checkpoint",
+      "rebuilt": "large_at_checkpoint",
+      "entry_absolute_error": 0.025189518928527832,
+      "checkpoint_absolute_error": 0.01930379867553711
+    },
+    {
+      "id": "numina15-1-168222",
+      "eligible": false,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.037169843912124634,
+      "checkpoint_absolute_error": null
+    },
+    {
+      "id": "numina15-1-050708",
+      "eligible": true,
+      "cached": "large_at_checkpoint",
+      "rebuilt": "large_at_checkpoint",
+      "entry_absolute_error": 0.014217138290405273,
+      "checkpoint_absolute_error": 0.01438450813293457
+    },
+    {
+      "id": "numina15-1-227920",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.030508041381835938,
+      "checkpoint_absolute_error": 0.012102842330932617
+    },
+    {
+      "id": "numina15-1-041691",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.06381617486476898,
+      "checkpoint_absolute_error": 0.044641315937042236
+    },
+    {
+      "id": "numina15-0-072288",
+      "eligible": false,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.0014954805374145508,
+      "checkpoint_absolute_error": null
+    },
+    {
+      "id": "numina15-1-157154",
+      "eligible": true,
+      "cached": "large_at_entry",
+      "rebuilt": "large_at_entry",
+      "entry_absolute_error": 0.027620553970336914,
+      "checkpoint_absolute_error": 4.231929779052734e-06
+    },
+    {
+      "id": "numina15-0-074984",
+      "eligible": true,
+      "cached": "large_at_entry",
+      "rebuilt": "large_at_entry",
+      "entry_absolute_error": 0.01059865951538086,
+      "checkpoint_absolute_error": 0.015855073928833008
+    },
+    {
+      "id": "numina15-1-243929",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.03676009178161621,
+      "checkpoint_absolute_error": 0.01231086254119873
+    },
+    {
+      "id": "numina15-1-006633",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.12368664145469666,
+      "checkpoint_absolute_error": 0.01932835578918457
+    },
+    {
+      "id": "numina15-1-172476",
+      "eligible": true,
+      "cached": "large_at_checkpoint",
+      "rebuilt": "large_at_checkpoint",
+      "entry_absolute_error": 0.05969524383544922,
+      "checkpoint_absolute_error": 0.030292510986328125
+    },
+    {
+      "id": "numina15-1-197392",
+      "eligible": true,
+      "cached": "large_at_entry",
+      "rebuilt": "large_at_entry",
+      "entry_absolute_error": 0.04124826192855835,
+      "checkpoint_absolute_error": 0.014496326446533203
+    },
+    {
+      "id": "numina15-1-132850",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.004403591156005859,
+      "checkpoint_absolute_error": 0.015816092491149902
+    },
+    {
+      "id": "numina15-0-088725",
+      "eligible": true,
+      "cached": "large_at_entry",
+      "rebuilt": "large_at_entry",
+      "entry_absolute_error": 0.044513702392578125,
+      "checkpoint_absolute_error": 0.009272098541259766
+    },
+    {
+      "id": "numina15-0-173136",
+      "eligible": true,
+      "cached": "large_at_checkpoint",
+      "rebuilt": "large_at_checkpoint",
+      "entry_absolute_error": 0.14919055998325348,
+      "checkpoint_absolute_error": 0.12150335311889648
+    },
+    {
+      "id": "numina15-0-200590",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.08329808712005615,
+      "checkpoint_absolute_error": 0.04802560806274414
+    },
+    {
+      "id": "numina15-0-178669",
+      "eligible": true,
+      "cached": "large_at_checkpoint",
+      "rebuilt": "large_at_checkpoint",
+      "entry_absolute_error": 0.05933760106563568,
+      "checkpoint_absolute_error": 0.0061626434326171875
+    },
+    {
+      "id": "numina15-0-294400",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.0226249098777771,
+      "checkpoint_absolute_error": 0.03421753644943237
+    },
+    {
+      "id": "numina15-0-200147",
+      "eligible": true,
+      "cached": "large_at_entry",
+      "rebuilt": "large_at_entry",
+      "entry_absolute_error": 0.00031375885009765625,
+      "checkpoint_absolute_error": 0.011777520179748535
+    },
+    {
+      "id": "numina15-1-054584",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.0177994966506958,
+      "checkpoint_absolute_error": 0.00797581672668457
+    },
+    {
+      "id": "numina15-1-079547",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.026092052459716797,
+      "checkpoint_absolute_error": 0.005666851997375488
+    },
+    {
+      "id": "numina15-1-161037",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.034247398376464844,
+      "checkpoint_absolute_error": 0.010824322700500488
+    },
+    {
+      "id": "numina15-0-290926",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.016196131706237793,
+      "checkpoint_absolute_error": 0.03505045175552368
+    },
+    {
+      "id": "numina15-1-181036",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.0011333823204040527,
+      "checkpoint_absolute_error": 0.010400772094726562
+    },
+    {
+      "id": "numina15-1-202232",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.014266014099121094,
+      "checkpoint_absolute_error": 0.01947915554046631
+    },
+    {
+      "id": "numina15-0-165553",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.011598639190196991,
+      "checkpoint_absolute_error": 0.0030879974365234375
+    },
+    {
+      "id": "numina15-1-054448",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.008490562438964844,
+      "checkpoint_absolute_error": 0.019208788871765137
+    },
+    {
+      "id": "numina15-1-192941",
+      "eligible": true,
+      "cached": "large_at_checkpoint",
+      "rebuilt": "large_at_checkpoint",
+      "entry_absolute_error": 0.03996169567108154,
+      "checkpoint_absolute_error": 0.029195070266723633
+    },
+    {
+      "id": "numina15-0-091176",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.08923846483230591,
+      "checkpoint_absolute_error": 0.028961658477783203
+    },
+    {
+      "id": "numina15-0-157933",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.09663516283035278,
+      "checkpoint_absolute_error": 0.0008555054664611816
+    },
+    {
+      "id": "numina15-0-289589",
+      "eligible": false,
+      "cached": "large_at_entry",
+      "rebuilt": "large_at_entry",
+      "entry_absolute_error": 0.04240548610687256,
+      "checkpoint_absolute_error": null
+    },
+    {
+      "id": "numina15-1-243107",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.004500269889831543,
+      "checkpoint_absolute_error": 0.023853302001953125
+    },
+    {
+      "id": "numina15-1-140245",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.021929264068603516,
+      "checkpoint_absolute_error": 0.01557689905166626
+    },
+    {
+      "id": "numina15-1-182068",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.07022690773010254,
+      "checkpoint_absolute_error": 0.04123377799987793
+    },
+    {
+      "id": "numina15-0-220392",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.041028596460819244,
+      "checkpoint_absolute_error": 0.0007283687591552734
+    },
+    {
+      "id": "numina15-1-018085",
+      "eligible": true,
+      "cached": "large_at_entry",
+      "rebuilt": "large_at_entry",
+      "entry_absolute_error": 0.01888573169708252,
+      "checkpoint_absolute_error": 0.02433955669403076
+    },
+    {
+      "id": "numina15-2-125226",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.01941525936126709,
+      "checkpoint_absolute_error": 0.006861090660095215
+    },
+    {
+      "id": "numina15-0-114182",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.040224552154541016,
+      "checkpoint_absolute_error": 0.04476684331893921
+    },
+    {
+      "id": "numina15-1-185322",
+      "eligible": true,
+      "cached": "large_at_checkpoint",
+      "rebuilt": "large_at_checkpoint",
+      "entry_absolute_error": 0.053118109703063965,
+      "checkpoint_absolute_error": 0.0008840560913085938
+    },
+    {
+      "id": "numina15-1-093416",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.009781360626220703,
+      "checkpoint_absolute_error": 0.015767335891723633
+    },
+    {
+      "id": "numina15-1-130792",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.017916202545166016,
+      "checkpoint_absolute_error": 0.05532759428024292
+    },
+    {
+      "id": "numina15-0-268199",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.018327713012695312,
+      "checkpoint_absolute_error": 0.02312636375427246
+    },
+    {
+      "id": "numina15-1-200100",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.05295109748840332,
+      "checkpoint_absolute_error": 0.0157163143157959
+    },
+    {
+      "id": "numina15-1-062063",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.02895597368478775,
+      "checkpoint_absolute_error": 0.04286336898803711
+    },
+    {
+      "id": "numina15-1-068730",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.07231205701828003,
+      "checkpoint_absolute_error": 0.026057958602905273
+    },
+    {
+      "id": "numina15-1-044952",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.01460278034210205,
+      "checkpoint_absolute_error": 0.037310004234313965
+    },
+    {
+      "id": "numina15-0-005470",
+      "eligible": true,
+      "cached": "large_at_checkpoint",
+      "rebuilt": "large_at_checkpoint",
+      "entry_absolute_error": 0.14865708351135254,
+      "checkpoint_absolute_error": 0.03814899921417236
+    },
+    {
+      "id": "numina15-0-112539",
+      "eligible": false,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.00300675630569458,
+      "checkpoint_absolute_error": null
+    },
+    {
+      "id": "numina15-0-165271",
+      "eligible": true,
+      "cached": "large_at_checkpoint",
+      "rebuilt": "large_at_checkpoint",
+      "entry_absolute_error": 0.035162001848220825,
+      "checkpoint_absolute_error": 0.04906243085861206
+    },
+    {
+      "id": "numina15-1-077830",
+      "eligible": true,
+      "cached": "small",
+      "rebuilt": "small",
+      "entry_absolute_error": 0.016003429889678955,
+      "checkpoint_absolute_error": 0.029995113611221313
+    }
+  ]
+}

@@ -11,10 +11,11 @@ The new [gateway baseline for experiment (2)](#gateway-baseline-experiment-2)
 adds a separate controller and a 3B middle worker. The historical results below
 remain the original two-worker measurements.
 
-The final gateway saved 30.40% of weighted output cost and lost 4.60 accuracy points relative to direct 7B. The project comparison examines which questions benefited from 7B and how the result compares with hard budgets, prefix transfer, optimal stopping and trained handoffs. [Research note (PDF)](experiments/gateway_final/comparison/paper.pdf) · [Figures, estimates and data](experiments/gateway_final/comparison/README.md)
+The earlier 3B/7B gateway saved 30.40% of weighted output cost and lost 4.60 accuracy points relative to direct 7B. The project comparison examines which questions benefited from 7B and how the result compares with hard budgets, prefix transfer, optimal stopping and trained handoffs. [Research note (PDF)](experiments/gateway_final/comparison/paper.pdf) · [Figures, estimates and data](experiments/gateway_final/comparison/README.md)
 
-Everything in this repo is measurement and analysis. No GPU is needed to rebuild
-any table or plot here: every generation is saved under `results/`.
+The RL-trained 1.5B/7B gateway scored 66.91% on the project's 4,500 MATH questions against 64.56% for random routing at the same output cost. On the 3,473-question GSM8K split, adding a checkpoint raised accuracy from 91.07% to 92.04%. [Selected worker-state routing results, figure and trained models](experiments/worker_state_router/README.md)
+
+The tables and plots can be rebuilt on CPU from the saved worker outcomes and routing scores.
 
 ## The cost rule
 
