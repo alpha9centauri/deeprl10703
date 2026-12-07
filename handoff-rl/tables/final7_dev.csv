@@ -1,0 +1,5 @@
+dataset,lambda,seed,steps,ckpt,handoff_rate_pct,accuracy,mean_cost,n,is_ratio_mean,is_ratio_mean_min,is_ratio_mean_max,is_ratio_min,is_ratio_max,train_handoffs_step0_of64,train_steps_with_zero_handoffs
+math,0.1,50204,25,25,0.0,60.1,562.1,1000,0.8878,0.7717,0.9994,0.0,2.992,11,24
+gsm8k,0.1,50204,25,25,0.0,86.4,234.1,1000,0.8878,0.7717,0.9994,0.0,2.992,11,24
+math,1.0,50204,25,25,0.0,60.3,551.5,1000,0.9061,0.7791,1.102,0.0,2.983,11,24
+gsm8k,1.0,50204,25,25,0.0,87.4,272.3,1000,0.9061,0.7791,1.102,0.0,2.983,11,24
