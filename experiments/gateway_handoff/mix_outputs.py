@@ -158,6 +158,47 @@ def collect_artifacts():
          archives={p:digest(RESULT / p) for p in archives}))
 
 
+def oracle_point(y0, c0, y1, c1, budget):
+    """Optimize a two-action mixture when correctness and lengths are known."""
+    first = (c0 < c1) | ((c0 == c1) & (y0 >= y1))
+    initial_accuracy = np.where(first, y0, y1)
+    remaining = (budget - np.minimum(c0, c1).mean()) * len(y0)
+    if remaining < 0:
+        raise ValueError("The cheapest oracle actions exceed the budget")
+    # Each upgrade buys one correct answer. Take the least expensive upgrades first.
+    upgrades = np.sort(np.abs(c1-c0)[initial_accuracy < np.maximum(y0, y1)])
+    before = np.cumsum(upgrades, dtype=float) - upgrades
+    fractions = np.clip((remaining - before) / upgrades, 0, 1)
+    cost_at_max = np.where(y0 == y1, np.minimum(c0, c1), np.where(y0 > y1, c0, c1))
+    return np.array([(initial_accuracy.sum()+fractions.sum())/len(y0), np.maximum(y0,y1).mean(), cost_at_max.mean()])
+
+
+def oracle_table():
+    from data import PREFIX
+    freeze = load(RESULT / "freeze.json")
+    rows = []
+    for split, label in COHORTS.items():
+        result = load(RESULT / f"results-{split}.json")
+        with np.load(RESULT / f"scores-{split}.npz") as d:
+            ys, yb, ts, tb = d["outcomes"].astype(float).T
+            entry = d["enriched_entry"]
+        cost_b = 5*tb
+        budget = result["budget"]
+        unrestricted = oracle_point(ys, ts, yb, cost_b, budget)
+        calibration = freeze["calibration"]["mixdev" if split == "mixtest" else "dev"]["enriched_combined"]
+        reachable = []
+        for z, config in zip(entry, calibration, strict=True):
+            early = z > config["cut"][0][0]
+            can_restart = ~early & (ts > PREFIX)
+            y0, c0 = np.where(early, yb, ys), np.where(early, cost_b, ts)
+            reachable.append(oracle_point(y0, c0, np.where(can_restart, yb, y0),
+                                          np.where(can_restart, cost_b + PREFIX, c0), budget))
+        for name, point in (("entry", unrestricted), ("checkpoint_given_frozen_entry", np.mean(reachable, axis=0))):
+            rows.append(dict(cohort=label, decision=name, budget=budget, oracle_accuracy=point[0],
+                             unconstrained_accuracy=point[1], minimum_cost_for_unconstrained_accuracy=point[2]))
+    write_csv("oracle-bounds.csv", rows)
+
+
 def results_tables():
     operating, contrasts, probes = [], [], []
     for part, label in COHORTS.items():
@@ -177,6 +218,8 @@ def results_tables():
                 probes.append(dict(cohort=label, view=view, worker=worker, brier=r["brier"], auc=r["auc"],
                                    brier_improvement=r["brier_improvement"], low=r["improvement_ci95"][0],
                                    high=r["improvement_ci95"][1], disagreement_gain_auc=record["disagreement_gain_auc"],
+                                   gain_auc_delta=record["gain_auc_improvement"], gain_auc_delta_low=record["gain_auc_improvement_ci95"][0],
+                                   gain_auc_delta_high=record["gain_auc_improvement_ci95"][1],
                                    cost_spearman=record["cost_spearman"]))
     write_csv("operating-points.csv", operating)
     write_csv("contrasts.csv", contrasts)
@@ -282,5 +325,6 @@ if __name__ == "__main__":
         collect_artifacts()
     else:
         results_tables()
+        oracle_table()
         figure(training_profile())
         paper_table()
