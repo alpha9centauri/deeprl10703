@@ -1,8 +1,9 @@
 """Summarize the prospectively registered worker-informed follow-up."""
+from collections import Counter
 import numpy as np
 
 from analyze import holm, interval, summarize_traces
-from archive import pack
+from archive import digest, pack
 from data import HERE, WORK, load, save
 from operating import at_budget, frontier, random_at
 
@@ -11,6 +12,7 @@ RESULT=HERE/"results"
 
 def main():
     freeze=load(RESULT/"worker-freeze.json")
+    original=load(RESULT/"freeze.json")
     with np.load(RESULT/"worker-predictions.npz",allow_pickle=False) as src:
         data=dict(src)
     values=data["outcomes"]
@@ -19,7 +21,9 @@ def main():
     blocks=[np.column_stack([ys,yb,ts,5*tb])]
     traces={}
     layout={}
-    for name,configs in freeze["arms"].items():
+    all_configs=dict(freeze["arms"])
+    all_configs.update({"plain_"+k:original["arms"][k]["configs"] for k in ("gateway","handoff","combined")})
+    for name,configs in all_configs.items():
         z=data["prior"][None] if name.startswith("prior_") else data[name]
         curves=[frontier(scores,values,np.asarray(cfg["thresholds"]),details=True) for scores,cfg in zip(z,configs,strict=True)]
         traces[name]=curves
@@ -28,7 +32,7 @@ def main():
         blocks.append(arr.transpose(2,0,1,3).reshape(n,-1))
         layout[name]=(len(configs),2,grid)
     target=5*np.mean(tb,dtype=float)*freeze["budget_fraction"]
-    systems,_=summarize_traces(traces,{"arms":{k:{"configs":v} for k,v in freeze["arms"].items()}},target,target)
+    systems,_=summarize_traces(traces,{"arms":{k:{"configs":v} for k,v in all_configs.items()}},target,target)
     matrix=np.ascontiguousarray(np.concatenate(blocks,axis=1),dtype=np.float32)
     b_total=freeze["bootstrap_draws"]
     rng=np.random.default_rng(freeze["bootstrap_seed"])
@@ -57,7 +61,8 @@ def main():
     point={k:dict(accuracy=float(v[0]),ci95=interval(v[1:])) for k,v in samples.items()}
     pairs=[("gateway","random"),("combined","gateway"),("combined","handoff"),
            ("gateway","prior_gateway"),("handoff","prior_handoff"),("combined","prior_combined"),
-           ("prior_gateway","random"),("combined","random"),("handoff","random")]
+           ("prior_gateway","random"),("combined","random"),("handoff","random"),
+           ("gateway","plain_gateway"),("handoff","plain_handoff"),("combined","plain_combined")]
     differences=[]
     for i,(a,b) in enumerate(pairs):
         diff=samples[a]-samples[b]
@@ -73,8 +78,15 @@ def main():
         if len(raw)!=2*int(np.ceil(n/128)):
             raise ValueError("Incomplete follow-up worker archive")
         pack(RESULT/"followup-outputs.tar.gz",[*raw,WORK/"banks/fresh.json.gz"])
+        save(RESULT/"worker-provenance.json",dict(
+            questions_sha256=digest(RESULT/"followup-questions.json.gz"),
+            outputs_sha256=digest(RESULT/"followup-outputs.tar.gz"), predictions_sha256=digest(RESULT/"worker-predictions.npz"),
+            fresh_bank_sha256=digest(WORK/"banks/fresh.json.gz"), dev_freeze_sha256=digest(RESULT/"worker-freeze.json"),
+            level_counts=dict(Counter(r["level"] for r in load(RESULT/"followup-questions.json.gz")))))
         weights=list((WORK/"worker-aware").glob("*/*.pt"))
         warm=[WORK/"checkpoints"/str(seed)/"warm-0.pt" for seed in freeze["seeds"]]
+        if not weights:
+            return
         if len(weights)!=15:
             raise ValueError("Missing worker-informed adapters")
         pack(WORK/"worker-aware-adapters.tar.gz",[*weights,*warm])

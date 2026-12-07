@@ -96,12 +96,13 @@ def score():
     if lock.read_bytes()!=subprocess.check_output(["git","show",f"HEAD:{lock.relative_to(ROOT)}"],cwd=ROOT):
         raise ValueError("Commit the follow-up freeze before evaluating")
     spec=load(lock)
+    original=load(RESULT/"freeze.json")
     bank,train=Bank("fresh"),Bank("train")
     fixed=prior(train,bank,"fresh")
     if set(bank.ids) & (set(train.ids)|set(Bank("test").ids)|set(Bank("dev").ids)):
         raise ValueError("Overlapping questions in the follow-up")
     data=dict(ids=bank.ids,outcomes=bank.values,prior=fixed)
-    all_scores={a:[] for a in ARMS}
+    all_scores={k:[] for a in ARMS for k in (a,"plain_"+a)}
     for i,seed in enumerate(SEEDS):
         model=model_for(seed)
         initial=bank.score(model,"combined")
@@ -111,6 +112,12 @@ def score():
                 raise ValueError("Follow-up checkpoint checksum differs")
             restore(model,path)
             all_scores[arm].append(fixed+SCALE*(bank.score(model,arm)-initial))
+            earlier=original["arms"][arm]
+            plain=checkpoint(seed,arm,earlier["step"])
+            if file_hash(plain)!=earlier["configs"][i]["checkpoint_sha256"]:
+                raise ValueError("Original policy differs from the primary freeze")
+            restore(model,plain)
+            all_scores["plain_"+arm].append(bank.score(model,arm))
             print(f"Worker-informed fresh MATH {arm} seed {seed}",flush=True)
         del model
         torch.cuda.empty_cache()
