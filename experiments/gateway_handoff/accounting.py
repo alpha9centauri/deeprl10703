@@ -13,8 +13,12 @@ from modal import Workspace
 from data import HERE, WORK, save
 
 
-def capture():
+def capture(app_ids=None, receipt_path=None, private_path=None):
     ledger = [json.loads(line) for line in (WORK/"reservations.jsonl").read_text().splitlines()]
+    if app_ids is not None:
+        ledger = [row for row in ledger if row["app_id"] in app_ids]
+        if {row["app_id"] for row in ledger} != set(app_ids) or not ledger:
+            raise ValueError("Requested apps must have recorded reservations")
     ids = {row["app_id"] for row in ledger}
     start = min(datetime.fromisoformat(row["at"]) for row in ledger).replace(minute=0, second=0, microsecond=0)
     now = datetime.now(timezone.utc)
@@ -41,11 +45,18 @@ def capture():
                    running_containers=sum(int(row["tasks"]) for row in selected),
                    workspace_billed_usd=str(cycle.billed_cost),
                    gpu_seconds={gpu:float(resources[gpu]*3600/rate) for gpu,rate in rates.items()})
-    save(HERE/"results"/"billing.json", receipt)
-    save(WORK/"billing-private.json", json.loads(json.dumps(dict(apps=apps, states=selected,
+    save(receipt_path or HERE/"results"/"billing.json", receipt)
+    save(private_path or WORK/"billing-private.json", json.loads(json.dumps(dict(apps=apps, states=selected,
          workspace_cycle=asdict(cycle), reservations=ledger), default=str)))
     print(receipt)
 
 
 if __name__ == "__main__":
-    capture()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--diversity-app", action="append", help="Record a receipt for this diversity-study app")
+    apps = parser.parse_args().diversity_app
+    if apps:
+        capture(apps, HERE / "results/diversity/billing.json", WORK / "diversity/billing-private.json")
+    else:
+        capture()

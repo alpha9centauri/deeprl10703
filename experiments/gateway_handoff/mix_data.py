@@ -10,7 +10,7 @@ import urllib.request
 import numpy as np
 import pyarrow.parquet as pq
 
-from data import HERE, ROOT, WORK, load, save
+from data import DIVERSE_SPLITS, HERE, ROOT, WORK, load, save
 
 REV = "1b05109f9e5c1ad06c0663519502416c30b300f8"
 HASHES = ("1e37cedcc5104c0d5a9afbf8b26328a59d7005cd37c2bd08352419f5f0e03214",
@@ -19,7 +19,6 @@ HASHES = ("1e37cedcc5104c0d5a9afbf8b26328a59d7005cd37c2bd08352419f5f0e03214",
 SOURCES = ("amc_aime", "aops_forum", "cn_contest", "cn_k12", "olympiads")
 TRAIN_COUNTS = dict(zip(SOURCES, (550, 1100, 1100, 1100, 1150), strict=True))
 RESULT = HERE / "results" / "diversity"
-SPLITS = ("mixtrain", "mixdev", "mixtest", "reserve")
 TOKEN = re.compile(r"\\[a-z]+|[a-z]+|\d+|[^\w\s]", re.I)
 
 
@@ -106,7 +105,7 @@ def main():
     for row in known:
         if row["id"] not in reserve_ids:
             seen.add(row["question"], reject_similar=False)
-    result = {k: [] for k in SPLITS}
+    result = {k: [] for k in DIVERSE_SPLITS}
     for row in reserve:
         if seen.add(row["question"]):
             result["reserve"].append(dict(row, source="week5_reserve"))

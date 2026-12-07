@@ -19,7 +19,8 @@ STEPS = (25, 50, 75, 100)
 
 class Bank:
     def __init__(self, split):
-        self.rows = load(WORK / "banks" / f"{split}.json.gz")
+        splits = (split,) if isinstance(split, str) else split
+        self.rows = [r for part in splits for r in load(WORK / "banks" / f"{part}.json.gz")]
         self.ids = np.array([r["id"] for r in self.rows])
         self.eligible = np.array([r["ts"] > PREFIX for r in self.rows])
         self.values = np.array([[r[k] for k in ("ys", "yb", "ts", "tb")] for r in self.rows], dtype=np.float32)

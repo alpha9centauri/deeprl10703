@@ -1,0 +1,158 @@
+"""Publish worker outcomes, sampling diagnostics, research tables and figures."""
+import argparse
+import csv
+import sys
+
+import numpy as np
+
+from archive import digest, pack
+from data import DIVERSE_SPLITS, ROOT, WORK, load, questions, save
+from mix_native import RESULT
+
+COHORTS = {"mixtest": "Numina", "reserve": "MATH reserve", "test": "Historical MATH", "transfer": "Historical GSM8K"}
+CELLS = ("both_wrong", "large_only", "small_only", "both_correct")
+
+
+def write_csv(filename, rows):
+    with (RESULT / filename).open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=rows[0])
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def training_profile():
+    training = load(RESULT / "training.json.gz")
+    pool = [r for s in ("train", "mixtrain") for r in load(WORK / "banks" / f"{s}.json.gz") if r["role"] != "warm"]
+    labels = {r["id"]: 2*r["ys"] + r["yb"] for r in pool}
+    manifest = {r["id"]: r["source"] for r in questions("mixtrain")}
+    source = np.array([manifest.get(r["id"], r["dataset"]) for r in pool])
+    profile = []
+    for group in sorted(set(source)):
+        mask = source == group
+        cells = np.bincount([labels[r["id"]] for r, use in zip(pool, mask) if use], minlength=4)
+        profile.append(dict(source=group, n=int(mask.sum()), **dict(zip(CELLS, cells.tolist())),
+                            small_accuracy=(cells[2]+cells[3])/cells.sum(), large_accuracy=(cells[1]+cells[3])/cells.sum()))
+    write_csv("training-sources.csv", profile)
+    sampled = []
+    for recipe in ("historical", "expanded", "enriched", "corrected"):
+        for stage in ("entry", "trajectory"):
+            records = list(training[f"{recipe}_{stage}"].values())
+            cells = np.mean([r["cells"] for r in records], axis=0) / records[0]["draws"]
+            unique = np.mean([np.bincount([labels[q] for q in set(r["ids"])], minlength=4) for r in records], axis=0)
+            sampled.append(dict(recipe=recipe, stage=stage, draws=records[0]["draws"],
+                distinct=np.mean([r["distinct"] for r in records]), **dict(zip(CELLS, cells)),
+                **{"unique_"+key: n for key, n in zip(CELLS, unique)}, disagreement=cells[1]+cells[2],
+                small_accuracy=cells[2]+cells[3], large_accuracy=cells[1]+cells[3],
+                weight_ess=np.mean([r["weight_ess"] for r in records])))
+    write_csv("sampling.csv", sampled)
+    return sampled
+
+
+def strict_box_audit():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from score import score_one
+    from trunc_agreement import boxed
+    bank = load(WORK / "banks/mixtrain.json.gz")
+    gold = {r["id"]: r["gold"] for r in questions("mixtrain")}
+    rng = np.random.default_rng(75118)
+    cells = np.array([2*r["ys"] + r["yb"] for r in bank])
+    ix = np.concatenate([rng.choice(np.flatnonzero(cells == k), min(100, np.sum(cells == k)), replace=False) for k in range(4)])
+    chosen = {bank[i]["id"] for i in ix}
+    strict, missing = {}, {}
+    for worker in ("small", "large"):
+        strict[worker], missing[worker] = {}, {}
+        for path in sorted((WORK / "raw" / worker / "numina_mixtrain").glob("*.json.gz")):
+            for row in load(path)["rows"]:
+                qid = row["id"]
+                if qid in chosen:
+                    box = boxed(row["text"])
+                    strict[worker][qid] = int(bool(box) and score_one(gold[qid], "\\boxed{" + box + "}")[0])
+                    missing[worker][qid] = not bool(box)
+        if set(strict[worker]) != chosen:
+            raise ValueError("Missing sensitivity-audit outputs")
+    report = {}
+    for k, name in enumerate(CELLS):
+        ids = [bank[i]["id"] for i in ix if cells[i] == k]
+        alt = np.bincount([2*strict["small"][q]+strict["large"][q] for q in ids], minlength=4)
+        report[name] = dict(n=len(ids), strict_cells=alt.tolist(),
+            missing_final_box={w:sum(missing[w][q] for q in ids) for w in missing})
+    save(RESULT / "box-audit.json", report)
+
+
+def collect_artifacts():
+    raw = sorted(p for s in DIVERSE_SPLITS for p in (WORK / "raw").glob(f"*/*_{s}/*.json.gz"))
+    banks = [WORK / "banks" / f"{s}.json.gz" for s in DIVERSE_SPLITS]
+    for s, path in zip(DIVERSE_SPLITS, banks):
+        np.testing.assert_array_equal([r["id"] for r in load(path)], [r["id"] for r in questions(s)])
+    pack(RESULT / "worker-outputs.tar.gz", raw + banks)
+    models = [WORK / "diversity/actors/6101" / f"enriched-{k}.pt" for k in ("entry", "prompt", "last", "trajectory")]
+    pack(RESULT / "enriched-actors-6101.tar.gz", models)
+    save(RESULT / "provenance.json", dict(raw={str(p.relative_to(WORK)):digest(p) for p in raw},
+         banks={p.name:digest(p) for p in banks}, freeze_sha256=digest(RESULT / "freeze.json"),
+         archives={p:digest(RESULT / p) for p in ("worker-outputs.tar.gz","enriched-actors-6101.tar.gz")}))
+
+
+def results_tables():
+    operating, contrasts = [], []
+    for part, label in COHORTS.items():
+        data = load(RESULT / f"results-{part}.json")
+        for arm, row in data["systems"].items():
+            operating.append(dict(cohort=label, policy=arm, n=data["n"], cost=data["budget"], accuracy=row["accuracy"],
+                low=row["ci95"][0], high=row["ci95"][1], early=row["early"], late=row["late"],
+                rescue=row.get("rescue",""), harm=row.get("harm",""), disagreement_auc=row.get("disagreement_auc",""),
+                fixed_cost=row.get("deployment_cost",""), fixed_accuracy=row.get("deployment_accuracy","")))
+        for row in data["comparisons"]:
+            contrasts.append(dict(cohort=label, first=row["first"], second=row["second"], difference=row["estimate"],
+                                  low=row["ci95"][0], high=row["ci95"][1], holm_p=row.get("holm_p","")))
+    write_csv("operating-points.csv", operating)
+    write_csv("contrasts.csv", contrasts)
+
+
+def figure(sampled):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.ticker import MaxNLocator
+    published = load(RESULT / "results-mixtest.json")
+    rows = {r["recipe"]: r for r in sampled if r["stage"] == "entry"}
+    recipes = ["historical", "expanded", "enriched"]
+    with plt.rc_context({"font.family":"DejaVu Serif", "font.size":8, "axes.titlesize":9, "axes.titleweight":"bold",
+                         "axes.spines.top":False, "axes.spines.right":False, "pdf.fonttype":42, "axes.linewidth":0.65}):
+        fig, (left, right) = plt.subplots(1, 2, figsize=(7.5, 2.8), layout="constrained")
+        left.set_title("(a) What did RL train on?", loc="left")
+        offset = np.zeros(3)
+        for key, label, color in (("both_correct","Both correct","#b5c5d4"),("large_only","7B only","#2478a8"),
+                                 ("small_only","1.5B only","#c9651b"),("both_wrong","Both wrong","#555e63")):
+            values = np.array([rows[recipe][key]*100 for recipe in recipes])
+            left.barh(range(3), values, left=offset, height=0.54, color=color, label=label)
+            offset += values
+        left.set(yticks=range(3), yticklabels=["Historical mix","Expanded","Enriched"], xlim=(0,100),
+                 ylim=(2.55,-0.6), xlabel="Share of entry training draws (%)")
+        left.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.5,-0.21), frameon=False, fontsize=7)
+        right.set_title("(b) Equal-cost Numina accuracy", loc="left")
+        labels = ["Enriched − expanded", "Expanded − historical", "Trajectory − prompt state", "Combined − gateway"]
+        right.axvline(0, color="#555555", ls="--", lw=0.75)
+        for i, row in enumerate(published["comparisons"][:4]):
+            lo, hi = 100*np.array(row["ci95"])
+            right.plot([lo,hi],[i,i],color="#315977",lw=1.3)
+            right.scatter(100*row["estimate"],i,s=23,color="#086c91",zorder=3)
+        right.set(yticks=range(4), yticklabels=labels, ylim=(3.6,-0.65),
+                  xlabel="Accuracy difference (pp), paired 95% interval")
+        right.xaxis.set_major_locator(MaxNLocator(nbins=5))
+        right.grid(axis="x", lw=0.4, alpha=0.35)
+        fig.savefig(RESULT / "diverse-routing.pdf", metadata={"CreationDate":None}, bbox_inches="tight")
+        fig.savefig(RESULT / "diverse-routing.png", dpi=220, bbox_inches="tight")
+        plt.close(fig)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("phase", choices=["box-audit", "archive", "report"])
+    phase = ap.parse_args().phase
+    if phase == "box-audit":
+        strict_box_audit()
+    elif phase == "archive":
+        collect_artifacts()
+    else:
+        results_tables()
+        figure(training_profile())
