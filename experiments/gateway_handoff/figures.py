@@ -83,17 +83,19 @@ def render(result):
     save_figure(fig, "gateway-controls")
     followup_path = RESULT/"worker-estimates.json"
     if followup_path.exists():
-        fig,axes=plt.subplots(1,2,figsize=(7.1,2.5))
-        fig.subplots_adjust(wspace=0.95,bottom=0.23)
-        axes[0].set_title("(a) Original MATH test",loc="left")
+        fig,axes=plt.subplots(1,2,figsize=(7.1,2.8))
+        fig.subplots_adjust(wspace=0.95,bottom=0.31,top=0.80)
+        axes[0].set_title("(a) Laya alone\nOriginal MATH test ($n=4{,}500$)",loc="left")
         paired(axes[0],result,[("gateway","random","Gateway − random"),("handoff","random","Handoff − random"),
                              ("combined","random","Combined − random"),("a1","random","Worker probe − random")])
-        axes[1].set_title("(b) Disjoint MATH follow-up",loc="left")
+        axes[1].set_title("(b) Worker-informed Laya\nDisjoint MATH sample ($n=3{,}494$)",loc="left")
         paired(axes[1],load(followup_path),[("gateway","random","Gateway − random"),("handoff","random","Handoff − random"),
                                            ("combined","random","Combined − random"),("gateway","prior_gateway","Gateway − its prior")])
         bounds=[ax.get_xlim() for ax in axes]
         for ax in axes:
             ax.set_xlim(min(x[0] for x in bounds),max(x[1] for x in bounds))
+        fig.text(0.5,0.025,"Paired 95% intervals at 56.5% of direct 7B weighted output cost.",
+                 ha="center",fontsize=7.5)
         save_figure(fig,"poster-summary")
 
 

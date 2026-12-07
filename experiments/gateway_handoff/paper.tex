@@ -17,7 +17,7 @@
 \printAffiliationsAndNotice{}
 \hypersetup{pdftitle={Learning When to Delegate on MATH},pdfauthor={10-703 Project Team}}
 \begin{abstract}
-At a fixed inference budget, when should a system delegate a math question to a larger language model? We fine-tune a 421M-parameter Laya decision Transformer on paired rewards from frozen 1.5B and 7B workers. It can act at entry, after 256 tokens of the smaller model's attempt, or at both times. On 4,500 MATH test questions, routing at entry gives \gwacc\% accuracy versus \rndacc\% for random routing at the same cost. The combined policy gives \coacc\%, and handoff alone gives \hoacc\%. A supervised probe of the small worker's prompt representation outperforms the gateway by 1.33 percentage points, motivating a separate worker-informed follow-up.
+At a fixed inference budget, when should a system delegate a math question to a larger language model? We fine-tune a 421M-parameter Laya decision Transformer on paired rewards from frozen 1.5B and 7B workers. On 4,500 MATH test questions, routing at entry gives \gwacc\% versus \rndacc\% for random routing. A second decision after 256 tokens gives \coacc\% when combined with the gateway and \hoacc\% alone. On 3,494 separate MATH questions, initializing the RL policy from the small worker's prompt representation yields 67.39\% versus 65.22\% for matched random routing. Adding the checkpoint changes accuracy by $-0.02$ percentage points. The supervised worker probe alone reaches 67.66\%, leaving the incremental contribution of RL unresolved.
 \end{abstract}
 \begin{figure*}[t]
 \centering\includegraphics[width=0.96\textwidth]{results/gateway-handoff.pdf}
@@ -58,6 +58,13 @@ Policy & Acc. (\%) & Acc. (\%) & Cost\\\midrule
 \end{table}
 \section{Results}
 \input{results/interpretation.tex}
+
+\section{Worker-Informed Validation}
+After the original analysis, we registered a follow-up on 3,494 different MATH questions from the competition training corpus. We excluded every question text in the project's original train, development, test and MATH-500 sets. We fixed the new question list before generating either worker's outcomes. This population contains 35.5\% level-5 questions, versus 26.4\% in the original test. Each comparison uses workers evaluated on the same questions.
+
+We fit the prompt probe on the 2,000 MATH warm-up questions and keep it frozen. Let $g(x)$ be its standardized predicted 7B advantage, clipped to $[-4,4]$ and shifted by $-0.3$. If $h_\theta$ is the Laya logit at a decision and $h_0$ its supervised initialization, the policy logit is $g(x)+0.25(h_\theta-h_0)$. This policy starts exactly at the worker probe. We train the same three decision timings with the original RL objective and five seeds. We fix step 100, calibrate on the original MATH development set, and commit all thresholds before scoring the disjoint population. The prior requires a 1.5B prompt prefill. The residual also requires reference and updated Laya scores. The weighted output metric excludes this work.
+
+\input{results/worker-interpretation.tex}
 
 \section{Scope}
 The primary analysis replays actual worker completions on a known project benchmark. It quantifies training-seed and question variation conditional on this worker bank. A fresh batch or a different GPU can change a greedy completion. The token metric omits prefill, routing FLOPs, queueing and latency. The native system also changes the small worker's generation weights and can emit a handoff marker at variable times. Its archived outcomes support a system comparison. The masked-input controls isolate access to prefix text within the matched Laya setup.

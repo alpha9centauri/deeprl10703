@@ -3,7 +3,7 @@
 Can a small model start a maths solution and hand it off to a bigger model to
 finish, saving compute without losing accuracy?
 
-The latest study asks when to make that decision. We train Laya to route at entry, hand off after 256 tokens, or combine both decisions. All three use the same 1.5B and 7B workers on 4,500 held-out MATH questions. [Results and figures](experiments/gateway_handoff/RESULTS.md) · [Research note (PDF)](experiments/gateway_handoff/paper.pdf) · [Code and data](experiments/gateway_handoff/README.md)
+The latest study trains Laya to route at entry, hand off after 256 tokens, or combine both decisions. All three scored close to equal-cost random routing on the original 4,500-question MATH test. On 3,494 separate MATH questions, an RL gateway initialized from the small worker's prompt representation gained 2.16 accuracy points over random. The supervised worker probe alone gained 2.43 points. [Results and figures](experiments/gateway_handoff/RESULTS.md) · [Poster figure](experiments/gateway_handoff/results/poster-summary.pdf) · [Research note (PDF)](experiments/gateway_handoff/paper.pdf) · [Code and data](experiments/gateway_handoff/README.md)
 
 The small model is [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct),
 the big one [`Qwen/Qwen2.5-7B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct),

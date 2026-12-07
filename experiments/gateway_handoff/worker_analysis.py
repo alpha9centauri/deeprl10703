@@ -59,6 +59,12 @@ def main():
             samples.setdefault(k,[]).append(v)
     samples={k:np.concatenate(v) for k,v in samples.items()}
     point={k:dict(accuracy=float(v[0]),ci95=interval(v[1:])) for k,v in samples.items()}
+    for name,system in systems.items():
+        m=system["matched"]
+        if abs(m["cost"]-target)>1e-7 or abs(m["accuracy"]-point[name]["accuracy"])>1e-5:
+            raise ValueError(f"Cost and accuracy replay disagree for {name}")
+        if abs(np.mean(ys,dtype=float)+m["rescue"]-m["harm"]-m["accuracy"])>1e-8:
+            raise ValueError(f"Rescues and harmful transfers do not recover accuracy for {name}")
     pairs=[("gateway","random"),("combined","gateway"),("combined","handoff"),
            ("gateway","prior_gateway"),("handoff","prior_handoff"),("combined","prior_combined"),
            ("prior_gateway","random"),("combined","random"),("handoff","random"),
