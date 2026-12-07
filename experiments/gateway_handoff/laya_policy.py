@@ -218,7 +218,7 @@ def cache_raw(split, stage, policy):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--splits", nargs="+", choices=["train", "dev", "test"], required=True)
+    ap.add_argument("--splits", nargs="+", choices=["train", "dev", "test", "transfer"], required=True)
     ap.add_argument("--stages", nargs="+", choices=[*SCHEMA, "masked"], default=[*SCHEMA, "masked"])
     args = ap.parse_args()
     policy = Policy()

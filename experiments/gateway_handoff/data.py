@@ -41,8 +41,10 @@ def archived(relpath):
 
 def questions(split):
     rows = []
-    for ds in (("math", "gsm8k") if split == "train" else ("math",)):
-        path = ROOT / "data/splits" / f"{ds}_{split}.jsonl"
+    datasets = ("math", "gsm8k") if split == "train" else (("gsm8k",) if split == "transfer" else ("math",))
+    for ds in datasets:
+        source_split = "test" if split == "transfer" else split
+        path = ROOT / "data/splits" / f"{ds}_{source_split}.jsonl"
         candidates = [json.loads(line) for line in path.read_text().splitlines()]
         if split == "dev":
             idx = sorted(np.random.default_rng(40203).choice(len(candidates), 1000, replace=False))
@@ -91,9 +93,10 @@ def make_bank(split):
     source = questions(split)
     records = {}
     for worker in ("small", "large"):
-        if worker == "large" and split == "test":
+        if worker == "large" and split in ("test","transfer"):
+            ds = "gsm8k" if split == "transfer" else "math"
             rows = [dict(id=r["id"], correct=r["correct"], tokens=r["gen_tokens"])
-                    for r in archived("results/scored/sr-refbig-math.jsonl")]
+                    for r in archived(f"results/scored/sr-refbig-{ds}.jsonl")]
         else:
             files = sorted((WORK / "scored" / worker).glob(f"*_{split}/*.json.gz"))
             rows = [r for path in files for r in load(path)["rows"]]
@@ -116,7 +119,7 @@ def make_bank(split):
 
 if __name__ == "__main__":
     parse = argparse.ArgumentParser(description=__doc__)
-    parse.add_argument("split", choices=["train", "dev", "test"])
+    parse.add_argument("split", choices=["train", "dev", "test", "transfer"])
     parse.add_argument("--score-only", action="store_true")
     args = parse.parse_args()
     score_available(args.split)

@@ -75,11 +75,12 @@ def large(batches):
     yield from generate("large", batches)
 
 
-def tasks(worker, batch_size, selected):
+def tasks(worker, batch_size, selected, transfer=False):
     import numpy as np
 
     batches = []
-    for dataset, split in (("math", "train"), ("gsm8k", "train"), ("math", "dev"), ("math", "test")):
+    splits = (("gsm8k","test"),) if transfer else (("math", "train"), ("gsm8k", "train"), ("math", "dev"), ("math", "test"))
+    for dataset, split in splits:
         if (selected and split not in selected) or (worker == "large" and split == "test"):
             continue
         with (ROOT / "data/splits" / f"{dataset}_{split}.jsonl").open() as handle:
@@ -90,7 +91,8 @@ def tasks(worker, batch_size, selected):
         for start in range(0, len(rows), batch_size):
             subset = [(r["id"], r["question"]) for r in rows[start:start + batch_size]]
             fingerprint = hashlib.sha256(json.dumps(subset, ensure_ascii=False).encode()).hexdigest()[:12]
-            key = f"{worker}/{dataset}_{split}/{start:05d}-{fingerprint}"
+            target = "transfer" if transfer else split
+            key = f"{worker}/{dataset}_{target}/{start:05d}-{fingerprint}"
             if not (BANK / "raw" / (key + ".json.gz")).exists():
                 batches.append((key, subset))
     return batches
@@ -117,11 +119,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--workers", nargs="+", choices=tuple(MODELS), default=list(MODELS))
     ap.add_argument("--splits", nargs="+", choices=["train", "dev", "test"])
+    ap.add_argument("--gsm8k-transfer", action="store_true", help="Collect the archived GSM8K test split for transfer")
     ap.add_argument("--shards", type=int, choices=[1, 2], default=2)
     ap.add_argument("--batch", type=int, default=128)
     ap.add_argument("--credit-balance", type=float, required=True, help="Confirmed remaining credits in USD")
     args = ap.parse_args()
-    queue = {worker: tasks(worker, args.batch, args.splits) for worker in dict.fromkeys(args.workers)}
+    queue = {worker: tasks(worker, args.batch, args.splits, args.gsm8k_transfer)
+             for worker in dict.fromkeys(args.workers)}
     jobs = [(worker, batches[i::args.shards]) for worker, batches in queue.items()
             for i in range(args.shards) if batches[i::args.shards]]
     if not jobs:

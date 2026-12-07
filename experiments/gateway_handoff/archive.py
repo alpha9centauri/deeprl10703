@@ -27,9 +27,9 @@ def pack(target, paths):
 
 def archive():
     frozen = load(RESULT / "freeze.json")
-    raw = sorted((WORK / "raw").glob("*/*/*.json.gz"))
-    banks = sorted((WORK / "banks").glob("*.json.gz"))
-    if len(raw) != 132 or len(banks) != 3:
+    raw = sorted(p for p in (WORK / "raw").glob("*/*/*.json.gz") if not p.parent.name.endswith("_transfer"))
+    banks = [WORK / "banks" / f"{split}.json.gz" for split in ("train", "dev", "test")]
+    if len(raw) != 132 or not all(p.is_file() for p in banks):
         raise ValueError("Missing one or more worker shards or outcome banks")
     pack(RESULT / "worker-outputs.tar.gz", raw + banks)
     training = [load(WORK / "training" / f"{s}.json") for s in frozen["seeds"]]
