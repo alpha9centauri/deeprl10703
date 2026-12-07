@@ -81,6 +81,20 @@ def render(result):
     right.set_xlabel("Share of all test questions (%)")
     right.legend(loc="lower left", frameon=False, ncol=2, columnspacing=0.9, handlelength=1.1)
     save_figure(fig, "gateway-controls")
+    followup_path = RESULT/"worker-estimates.json"
+    if followup_path.exists():
+        fig,axes=plt.subplots(1,2,figsize=(7.1,2.5))
+        fig.subplots_adjust(wspace=0.95,bottom=0.23)
+        axes[0].set_title("(a) Original MATH test",loc="left")
+        paired(axes[0],result,[("gateway","random","Gateway − random"),("handoff","random","Handoff − random"),
+                             ("combined","random","Combined − random"),("a1","random","Worker probe − random")])
+        axes[1].set_title("(b) Disjoint MATH follow-up",loc="left")
+        paired(axes[1],load(followup_path),[("gateway","random","Gateway − random"),("handoff","random","Handoff − random"),
+                                           ("combined","random","Combined − random"),("gateway","prior_gateway","Gateway − its prior")])
+        bounds=[ax.get_xlim() for ax in axes]
+        for ax in axes:
+            ax.set_xlim(min(x[0] for x in bounds),max(x[1] for x in bounds))
+        save_figure(fig,"poster-summary")
 
 
 def save_figure(fig, name):

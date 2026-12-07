@@ -1,0 +1,70 @@
+\documentclass{article}
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,microtype,booktabs,amsmath,amssymb,hyperref}
+\usepackage[preprint]{icml2026}
+\renewcommand{\today}{December 7, 2026}
+\icmltitlerunning{Learning When to Delegate on MATH}
+\input{results/measurements.tex}
+\begin{document}
+\raggedbottom
+\twocolumn[\icmltitle{Learning When to Delegate on MATH}
+\begin{icmlauthorlist}\icmlauthor{10-703 Project Team}{cmu}\end{icmlauthorlist}
+\icmlaffiliation{cmu}{Carnegie Mellon University, Pittsburgh, PA, USA}
+\icmlcorrespondingauthor{Project team}{\href{https://github.com/alpha9centauri/deeprl10703}{project repository}}
+\icmlkeywords{model routing, reinforcement learning, optimal stopping, inference cost}
+\vskip 0.3in]
+\printAffiliationsAndNotice{}
+\hypersetup{pdftitle={Learning When to Delegate on MATH},pdfauthor={10-703 Project Team}}
+\begin{abstract}
+At a fixed inference budget, when should a system delegate a math question to a larger language model? We fine-tune a 421M-parameter Laya decision Transformer on paired rewards from frozen 1.5B and 7B workers. It can act at entry, after 256 tokens of the smaller model's attempt, or at both times. On 4,500 MATH test questions, routing at entry gives \gwacc\% accuracy versus \rndacc\% for random routing at the same cost. The combined policy gives \coacc\%, and handoff alone gives \hoacc\%. A supervised probe of the small worker's prompt representation outperforms the gateway by 1.33 percentage points, motivating a separate worker-informed follow-up.
+\end{abstract}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.96\textwidth]{results/gateway-handoff.pdf}
+\caption{MATH test accuracy and weighted output cost. (a) Each curve averages five independently trained policies at the frozen development thresholds. The dashed line mixes the direct worker endpoints at random. Colored markers show accuracy at 56.5\% of direct 7B cost. The star is the archived native handoff checkpoint at its own cost. (b) Differences at the primary budget with two-sided paired 95\% percentile intervals. Sampling units are questions and training seeds.}
+\label{fig:main}
+\end{figure*}
+\section{A Gateway and a Second Decision}
+Learned routers can select a weak or strong model using preference supervision \citep{ong}. Model cascades can also invoke another model after seeing an earlier response \citep{chen}. Here, verifiable math answers let us measure the reward of both worker choices and the price of reading a partial attempt.
+
+The earlier gateway combined a 3B worker and a 7B worker with a question-only ridge model. Its held-out advantage over a random mixture at equal cost was $+0.06$ percentage points (pp), with a 95\% interval of $[-1.14,1.43]$. The project's native 1.5B handoff system used a different comparison. It beat random delegation at the same frequency by 2.25 pp in one checkpoint. Routing at equal frequency can spend different amounts when answer lengths vary. We therefore compare policies that share workers, questions and a mean cost target. The three main policies differ only in when they may call the larger worker. [\href{https://github.com/alpha9centauri/deeprl10703/blob/8299fbe/experiments/gateway_final/comparison/README.md}{Prior project comparisons}]
+
+Let $s$ and $b$ denote the frozen Qwen2.5-1.5B-Instruct and 7B-Instruct workers. Their direct outcomes are correctness $y_j\in\{0,1\}$ and generated length $T_j$. The entry action sees only the question $x$. With probability $p$, it sends $x$ directly to $b$. Otherwise $s$ starts. If $s$ is still generating after $k=256$ tokens, a second decision can inspect $(x,z_{1:k})$ and delegate with probability $q$. The large worker restarts from $x$. If the small worker finishes by $k$, its answer is final. Set $q=0$ for gateway alone or $p=0$ for handoff alone. The combined model learns both policies with shared weights and separate action instructions.
+
+\section{Post-training}
+We use the English classic \href{https://huggingface.co/convaiinnovations/laya/tree/ed6524f5ce8961e6b8dbd25004fa9b8ac8e80ec5}{Laya checkpoint} and its native two-option decision head. We train its option scorer and rank-eight adapters on the query, key and value projection of the final four encoder blocks. This updates 1,183,745 parameters, 0.28\% of the augmented model. The lower 24 blocks are frozen. Overlapping windows retain the full question and visible prefix. We average the two-option logit differences across windows.
+
+Supervised warm-up teaches the action interface. Its positive target is a 7B rescue, $y_s=0,\ y_b=1$. We weight positives by three. A seeded 90/10 split of 2,000 MATH and 2,000 GSM8K questions leaves 3,600 warm-up examples. The disjoint RL pool contains 500 more questions from each dataset. Each of five seeds makes 100 AdamW updates of eight questions, drawing 600 MATH and 200 GSM8K examples with replacement. All policies for a seed receive the same draws. Let $C_0=2{,}210.64$, $\lambda=0.3$, $r_s=y_s-\lambda T_s/C_0$ and $r_b=y_b-\lambda 5T_b/C_0$. The exact expected return is
+\begin{align*}
+J(x)={}&p\,r_b +(1-p)\left[r_s + e q\left(r_b-r_s-\lambda k/C_0\right)\right],\\
+e={}&\mathbf{1}\{T_s>k\}.
+\end{align*}
+We subtract a Bernoulli KL penalty relative to the warm policy with coefficient 0.02 at each visited decision. Both worker outcomes are recorded for every training question. Summing over the two actions therefore gives the policy gradient without action-sampling noise. Continued, reward-weighted SFT uses the same draws. A second gateway samples eight actions per question, centers within-group returns and takes one policy-gradient update per draw. This tests a sampled estimator derived from GRPO \citep{shao}.
+
+\section{Evaluation}
+We use the historical handoff splits, boxed-answer prompt, greedy decoding, 4,096-token context, 2,048-token output cap per worker, and original math-verify scoring. We regenerate the worker bank on A10 and L40S GPUs with vLLM 0.19.1, except for the archived direct 7B test reference. Each small prefix and its terminal outcome come from the same generation. We charge $T_s$ for a small completion, $5T_b$ for direct delegation, and $256+5T_b$ for a late restart.
+
+A 1,000-question MATH development set selects one checkpoint per policy family from updates 25, 50, 75 and 100. It also determines the operating thresholds. The primary estimand is accuracy at $B=0.565\,\mathbb{E}[5T_b]$. Each test point mixes two adjacent frozen thresholds using cost alone. We also report deployment at a single threshold chosen on development. A paired bootstrap draws 4,500 questions and five training seeds with replacement, recomputes the cost target, and preserves pairing across policies. We use 5,000 draws and Holm adjustment for the three primary comparisons.
+
+\begin{table}[t]
+\caption{Operating points on the common MATH test bank. Fixed thresholds are selected on development. All matched accuracies use the same test cost of \budget{} weighted tokens per question.}
+\label{tab:ops}\centering\small
+\begin{tabular}{lrrr}\toprule
+& Matched & \multicolumn{2}{c}{Fixed threshold}\\
+\cmidrule(lr){3-4}
+Policy & Acc. (\%) & Acc. (\%) & Cost\\\midrule
+\systemrows
+\bottomrule\end{tabular}
+\end{table}
+\section{Results}
+\input{results/interpretation.tex}
+
+\section{Scope}
+The primary analysis replays actual worker completions on a known project benchmark. It quantifies training-seed and question variation conditional on this worker bank. A fresh batch or a different GPU can change a greedy completion. The token metric omits prefill, routing FLOPs, queueing and latency. The native system also changes the small worker's generation weights and can emit a handoff marker at variable times. Its archived outcomes support a system comparison. The masked-input controls isolate access to prefix text within the matched Laya setup.
+
+\begin{thebibliography}{3}
+\bibitem[Chen et~al.(2023)]{chen} Chen, L., Zaharia, M., and Zou, J. \href{https://arxiv.org/abs/2305.05176}{FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance}. arXiv:2305.05176, 2023.
+\bibitem[Ong et~al.(2024)]{ong} Ong, I., Almahairi, A., Wu, V., Chiang, W.-L., Wu, T., Gonzalez, J.~E., Kadous, M.~W., and Stoica, I. \href{https://arxiv.org/abs/2406.18665}{RouteLLM: Learning to Route LLMs with Preference Data}. arXiv:2406.18665, 2024.
+\bibitem[Shao et~al.(2024)]{shao} Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang, H., Zhang, M., Li, Y.~K., Wu, Y., and Guo, D. \href{https://arxiv.org/abs/2402.03300}{DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models}. arXiv:2402.03300, 2024.
+\end{thebibliography}
+\end{document}

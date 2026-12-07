@@ -3,6 +3,8 @@
 Can a small model start a maths solution and hand it off to a bigger model to
 finish, saving compute without losing accuracy?
 
+The latest study asks when to make that decision. We train Laya to route at entry, hand off after 256 tokens, or combine both decisions. All three use the same 1.5B and 7B workers on 4,500 held-out MATH questions. [Results and figures](experiments/gateway_handoff/RESULTS.md) · [Research note (PDF)](experiments/gateway_handoff/paper.pdf) · [Code and data](experiments/gateway_handoff/README.md)
+
 The small model is [`Qwen/Qwen2.5-1.5B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct),
 the big one [`Qwen/Qwen2.5-7B-Instruct`](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct),
 measured on GSM8K test (1319 questions) and MATH-500 (500 questions).
@@ -11,7 +13,7 @@ The new [gateway baseline for experiment (2)](#gateway-baseline-experiment-2)
 adds a separate controller and a 3B middle worker. The historical results below
 remain the original two-worker measurements.
 
-The final gateway saved 30.40% of weighted output cost and lost 4.60 accuracy points relative to direct 7B. The project comparison examines which questions benefited from 7B and how the result compares with hard budgets, prefix transfer, optimal stopping and trained handoffs. [Research note (PDF)](experiments/gateway_final/comparison/paper.pdf) · [Figures, estimates and data](experiments/gateway_final/comparison/README.md)
+The earlier ridge gateway saved 30.40% of weighted output cost and lost 4.60 accuracy points relative to direct 7B. The project comparison examines which questions benefited from 7B and how the result compares with hard budgets, prefix transfer, optimal stopping and trained handoffs. [Research note (PDF)](experiments/gateway_final/comparison/paper.pdf) · [Figures, estimates and data](experiments/gateway_final/comparison/README.md)
 
 Everything in this repo is measurement and analysis. No GPU is needed to rebuild
 any table or plot here: every generation is saved under `results/`.

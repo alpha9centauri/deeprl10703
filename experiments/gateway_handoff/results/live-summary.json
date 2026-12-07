@@ -1,0 +1,1 @@
+{"n":64,"sampling_seed":70106,"training_seed":6101,"paths":{"small":39,"entry":9,"late":16},"accuracy":0.703125,"cost":1698.9375,"replay_accuracy":0.71875,"replay_cost":1757.40625,"same_path":61,"same_correctness":63}

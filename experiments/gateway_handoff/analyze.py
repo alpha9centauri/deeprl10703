@@ -10,9 +10,10 @@ from operating import at_budget, bracket, frontier, interpolate, random_at
 RESULT = HERE / "results"
 PRIMARY = (("gateway", "random"), ("combined", "gateway"), ("combined", "handoff"))
 SECONDARY = (("gateway", "sft"), ("gateway", "warm"), ("gateway", "grpo"),
-             ("gateway", "ridge"), ("gateway", "a1"), ("handoff", "eligible_random"),
+             ("gateway", "ridge"), ("gateway", "a1"), ("a1", "random"), ("ridge", "random"),
+             ("handoff", "eligible_random"),
              ("handoff", "handoff_masked"), ("combined", "combined_masked"),
-             ("combined", "random"), ("native", "native_budget_random"),
+             ("combined", "random"), ("handoff", "random"), ("native", "native_budget_random"),
              ("native", "native_original_random"), ("native", "native_same_rate"),
              ("hybrid75", "native_random75"), ("hybrid75", "gateway75"),
              ("hybrid75", "random75"), ("combined", "timing_random"))
@@ -40,7 +41,7 @@ def oracle(ys, yb, cs, cb, target):
     used = cumulative[whole-1] if whole else 0.
     partial = min(1., (remaining-used)/extra[whole]) if whole < len(extra) else 0.
     used += partial*extra[whole] if whole < len(extra) else 0.
-    return dict(accuracy=float((y.sum()+whole+partial)/len(y)), cost=float(average(cheapest)+used/len(y)))
+    return dict(accuracy=float((y.sum(dtype=float)+whole+partial)/len(y)), cost=float(average(cheapest)+used/len(y)))
 
 
 def holm(pvalues):
@@ -216,7 +217,7 @@ def analyze():
                   accuracies=accuracies, comparisons=comparisons)
     save(RESULT/"estimates.json", result)
     with (RESULT/"comparisons.csv").open("w", newline="") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["first","second","difference_pp","ci95_low_pp","ci95_high_pp","bootstrap_p","holm_p","primary"])
         for r in comparisons:
             writer.writerow([r["first"],r["second"],100*r["difference"],*[100*x for x in r["ci95"]],

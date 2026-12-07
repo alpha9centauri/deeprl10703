@@ -30,7 +30,7 @@ def tables():
                 "entry_pct","late_pct","rescue_pct","harm_pct","controller_calls_per_question",
                 "deployed_accuracy_pct","deployed_cost_units"]
     with (RESULT/"operating-points.csv").open("w", newline="") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow(headings)
         for name, arm in res["systems"].items():
             m, d = arm["matched"], arm["deployed"]
