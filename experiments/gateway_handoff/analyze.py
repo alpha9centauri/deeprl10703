@@ -4,6 +4,7 @@ import csv
 import numpy as np
 
 from data import HERE, PREFIX, load, save
+from environment import outcomes
 from operating import at_budget, bracket, frontier, interpolate, random_at
 
 RESULT = HERE / "results"
@@ -84,6 +85,29 @@ def summarize_traces(traces, freeze, target, larger):
                            deployed=agg(deploy), deployed_by_seed=deploy, frontier_by_seed=curves)
         points[arm] = np.array([r["accuracy"] for r in items])
     return output, points
+
+
+def trained_operating_points(data):
+    ys, yb, ts, tb = data["outcomes"].T
+    cs, cb = average(ts), 5*average(tb)
+    result = {}
+    for name in ("gateway", "handoff", "combined", "sft", "grpo", "warm"):
+        modes = {}
+        for mode in ("sampled", "argmax"):
+            rows = []
+            for logits in data[name]:
+                p, q = (1/(1+np.exp(-logits.astype(float))) if mode=="sampled" else (logits>0).astype(float)).T
+                if name == "handoff":
+                    p = np.zeros_like(p)
+                if name not in ("handoff", "combined"):
+                    q = np.zeros_like(q)
+                correct, cost, late = outcomes(p, q, ts>PREFIX, ys, yb, ts, tb)
+                rows.append([average(correct), average(cost), average(p), average(late)])
+            acc, cost, early, late = np.mean(rows, axis=0)
+            blind = random_at(average(ys), average(yb), cs, cb, cost) if cs<=cost<=cb else None
+            modes[mode] = dict(accuracy=acc, cost=cost, early=early, late=late, random_accuracy=blind)
+        result[name] = modes
+    return result
 
 
 def resample(traces, data, freeze):
@@ -188,6 +212,7 @@ def analyze():
                    old_small=dict(accuracy=float(average(old_y)), cost=float(average(old_t)),
                                   agreement=float(average(old_y==ys)), exact_length=float(average(old_t==ts))))
     result = dict(n=len(ys), target=target, secondary_target=larger, workers=workers, systems=systems,
+                  trained_operating_points=trained_operating_points(data),
                   accuracies=accuracies, comparisons=comparisons)
     save(RESULT/"estimates.json", result)
     with (RESULT/"comparisons.csv").open("w", newline="") as f:
