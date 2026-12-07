@@ -1,0 +1,9 @@
+# Checkpoint information and calibration
+
+Added during worker generation, before fitting the policies or scoring them on test. The three primary comparisons in the original protocol retain their original definitions.
+
+- Train two additional policies with identical initialization, question draws, optimizer, worker rewards and decision times. At the checkpoint they see the question and the fact that the small worker is still running at token 256. Withhold the generated text throughout training, development and evaluation. Compare each full policy to its masked counterpart. These are secondary comparisons.
+- Calibrate the intercepts on a grid of 21 nominal delegation rates from zero to one. For combined policies consider three entry-versus-checkpoint allocations, with exponents 0.25, 0.50 and 0.75. Choose the checkpoint and allocation that maximize mean five-seed development accuracy at the primary budget. Share the checkpoint index and allocation across seeds and fit the thresholds separately for each trained seed.
+- Evaluate the registered composition of the entry-only gateway and historical native handoff at 75% of direct 7B output cost. Its smallest possible cost is that of the historical native handoff, already close to 56.5%. Include a randomly mixed native-handoff/direct-7B control at the same 75% budget.
+- Compare the combined policy to a question-independent entry and checkpoint policy with the same entry delegation rate and total cost. Each eligible case that reaches the checkpoint gets the same probability of late escalation.
+- Refit E1's A1 supervised gateway on the common MATH training outcomes. Use the frozen 1.5B worker's last prompt-token state, 32 principal components and separate logistic correctness models. Rank questions by the estimated 7B accuracy gain. E1's mean-length penalty is constant across questions at a fixed cost multiplier.
