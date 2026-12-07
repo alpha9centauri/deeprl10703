@@ -75,16 +75,22 @@ def large(batches):
     yield from generate("large", batches)
 
 
-def tasks(worker, batch_size, selected, transfer=False):
+def tasks(worker, batch_size, selected, transfer=False, fresh=False):
     import numpy as np
 
     batches = []
     splits = (("gsm8k","test"),) if transfer else (("math", "train"), ("gsm8k", "train"), ("math", "dev"), ("math", "test"))
+    if fresh:
+        splits = (("math","fresh"),)
     for dataset, split in splits:
         if (selected and split not in selected) or (worker == "large" and split == "test"):
             continue
-        with (ROOT / "data/splits" / f"{dataset}_{split}.jsonl").open() as handle:
-            rows = [json.loads(line) for line in handle]
+        if fresh:
+            from data import questions
+            rows = questions("fresh")
+        else:
+            with (ROOT / "data/splits" / f"{dataset}_{split}.jsonl").open() as handle:
+                rows = [json.loads(line) for line in handle]
         if split == "dev":
             indices = sorted(np.random.default_rng(40203).choice(len(rows), 1000, replace=False))
             rows = [rows[i] for i in indices]
@@ -120,11 +126,14 @@ def main():
     ap.add_argument("--workers", nargs="+", choices=tuple(MODELS), default=list(MODELS))
     ap.add_argument("--splits", nargs="+", choices=["train", "dev", "test"])
     ap.add_argument("--gsm8k-transfer", action="store_true", help="Collect the archived GSM8K test split for transfer")
+    ap.add_argument("--fresh-math", action="store_true", help="Collect the disjoint MATH follow-up")
     ap.add_argument("--shards", type=int, choices=[1, 2], default=2)
     ap.add_argument("--batch", type=int, default=128)
     ap.add_argument("--credit-balance", type=float, required=True, help="Confirmed remaining credits in USD")
     args = ap.parse_args()
-    queue = {worker: tasks(worker, args.batch, args.splits, args.gsm8k_transfer)
+    if args.gsm8k_transfer and args.fresh_math:
+        ap.error("Select one evaluation population per collection")
+    queue = {worker: tasks(worker, args.batch, args.splits, args.gsm8k_transfer, args.fresh_math)
              for worker in dict.fromkeys(args.workers)}
     jobs = [(worker, batches[i::args.shards]) for worker, batches in queue.items()
             for i in range(args.shards) if batches[i::args.shards]]

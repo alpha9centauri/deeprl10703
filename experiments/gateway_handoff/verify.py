@@ -12,7 +12,7 @@ def verify():
     tok = AutoTokenizer.from_pretrained(MODEL, revision=REVISION, local_files_only=True)
     total, eligible = 0, 0
     for source in sorted((WORK/"raw/small").glob("*/*.json.gz")):
-        if source.parent.name.endswith("_transfer"):
+        if not source.parent.name.endswith(("_train","_dev","_test")):
             continue
         for row in load(source)["rows"]:
             total += 1

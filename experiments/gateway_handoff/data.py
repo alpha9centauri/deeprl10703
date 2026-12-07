@@ -40,6 +40,8 @@ def archived(relpath):
 
 
 def questions(split):
+    if split == "fresh":
+        return load(HERE/"results/followup-questions.json.gz")
     rows = []
     datasets = ("math", "gsm8k") if split == "train" else (("gsm8k",) if split == "transfer" else ("math",))
     for ds in datasets:
@@ -119,7 +121,7 @@ def make_bank(split):
 
 if __name__ == "__main__":
     parse = argparse.ArgumentParser(description=__doc__)
-    parse.add_argument("split", choices=["train", "dev", "test", "transfer"])
+    parse.add_argument("split", choices=["train", "dev", "test", "transfer", "fresh"])
     parse.add_argument("--score-only", action="store_true")
     args = parse.parse_args()
     score_available(args.split)
