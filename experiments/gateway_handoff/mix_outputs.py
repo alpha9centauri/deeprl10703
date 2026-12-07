@@ -54,20 +54,15 @@ def training_profile():
     return sampled
 
 
-def strict_box_audit():
+def strict_answers(split, chosen):
     sys.path.insert(0, str(ROOT / "scripts"))
     from score import score_one
     from trunc_agreement import boxed
-    bank = load(WORK / "banks/mixtrain.json.gz")
-    gold = {r["id"]: r["gold"] for r in questions("mixtrain")}
-    rng = np.random.default_rng(75118)
-    cells = np.array([2*r["ys"] + r["yb"] for r in bank])
-    ix = np.concatenate([rng.choice(np.flatnonzero(cells == k), min(100, np.sum(cells == k)), replace=False) for k in range(4)])
-    chosen = {bank[i]["id"] for i in ix}
+    gold = {r["id"]: r["gold"] for r in questions(split)}
     strict, missing = {}, {}
     for worker in ("small", "large"):
         strict[worker], missing[worker] = {}, {}
-        for path in sorted((WORK / "raw" / worker / "numina_mixtrain").glob("*.json.gz")):
+        for path in sorted((WORK / "raw" / worker / f"numina_{split}").glob("*.json.gz")):
             for row in load(path)["rows"]:
                 qid = row["id"]
                 if qid in chosen:
@@ -76,6 +71,15 @@ def strict_box_audit():
                     missing[worker][qid] = not bool(box)
         if set(strict[worker]) != chosen:
             raise ValueError("Missing sensitivity-audit outputs")
+    return strict, missing
+
+
+def strict_box_audit():
+    bank = load(WORK / "banks/mixtrain.json.gz")
+    rng = np.random.default_rng(75118)
+    cells = np.array([2*r["ys"] + r["yb"] for r in bank])
+    ix = np.concatenate([rng.choice(np.flatnonzero(cells == k), min(100, np.sum(cells == k)), replace=False) for k in range(4)])
+    strict, missing = strict_answers("mixtrain", {bank[i]["id"] for i in ix})
     report = {}
     for k, name in enumerate(CELLS):
         ids = [bank[i]["id"] for i in ix if cells[i] == k]
@@ -83,6 +87,51 @@ def strict_box_audit():
         report[name] = dict(n=len(ids), strict_cells=alt.tolist(),
             missing_final_box={w:sum(missing[w][q] for q in ids) for w in missing})
     save(RESULT / "box-audit.json", report)
+
+
+def heldout_box_sensitivity():
+    from mix_analysis import PRIMARY, SYSTEMS, scores
+    from operating import at_budget, frontier, random_at
+    split = "mixtest"
+    with np.load(RESULT / f"scores-{split}.npz") as src:
+        data = dict(src)
+    ids, values = data["ids"], data["outcomes"].astype(float)
+    archive = RESULT / "strict-box-answers.npz"
+    if not archive.exists():
+        strict, missing = strict_answers(split, set(ids))
+        store_npz(archive, ids=ids, **{w: np.array([strict[w][i] for i in ids], dtype=np.int8) for w in strict},
+                  **{"missing_" + w: np.array([missing[w][i] for i in ids]) for w in missing})
+    with np.load(archive) as alt:
+        np.testing.assert_array_equal(alt["ids"], ids)
+        labels = np.column_stack([alt["small"], alt["large"]])
+    evaluated = load(RESULT / f"results-{split}.json")
+    calibration = load(RESULT / "freeze.json")["calibration"]["mixdev"]
+    target = evaluated["budget"]
+    v = np.column_stack([labels, values[:, 2:]])
+    acc = {}
+    for name in SYSTEMS:
+        points = []
+        for i, cfg in enumerate(calibration[name]):
+            z = scores(data, name, i)
+            curve = frontier(z, values, np.array(cfg["cut"]), details=True)
+            delegated = curve["early"] + curve["late"]
+            cost = curve["cost"].mean(0)
+            a = at_budget(curve["accuracy"].mean(0), cost, target)
+            np.testing.assert_allclose(a, evaluated["systems"][name]["seed_accuracy"][i], atol=1e-8)
+            accuracy = v[:, :1] + delegated * (v[:, 1:2] - v[:, :1])
+            points.append(at_budget(accuracy.mean(0), cost, target))
+        acc[name] = float(np.mean(points))
+    small, large, small_cost, large_tokens = v.mean(0)
+    acc["random"] = float(random_at(small, large, small_cost, 5*large_tokens, target))
+    contrasts = [*PRIMARY, ("enriched_combined", "prior_combined"), ("enriched_combined", "enriched_handoff"),
+                 ("enriched_gateway", "random")]
+    original_cells = (2*values[:,0] + values[:,1]).astype(int)
+    alt_cells = 2*labels[:,0] + labels[:,1]
+    counts = np.bincount(4*original_cells + alt_cells, minlength=16).reshape(4,4)
+    save(RESULT / "scoring-sensitivity.json", dict(n=len(v), budget=target, small=small, large=large,
+         original_to_strict_cells=counts.tolist(), accuracies=acc, contrasts=[
+             dict(first=a, second=b, original=evaluated["systems"][a]["accuracy"] - evaluated["systems"][b]["accuracy"],
+                  strict=acc[a]-acc[b]) for a,b in contrasts], labels_sha256=digest(archive)))
 
 
 def collect_artifacts():
@@ -223,10 +272,12 @@ def paper_table():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("phase", choices=["box-audit", "archive", "report"])
+    ap.add_argument("phase", choices=["box-audit", "box-sensitivity", "archive", "report"])
     phase = ap.parse_args().phase
     if phase == "box-audit":
         strict_box_audit()
+    elif phase == "box-sensitivity":
+        heldout_box_sensitivity()
     elif phase == "archive":
         collect_artifacts()
     else:

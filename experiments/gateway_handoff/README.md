@@ -90,6 +90,7 @@ mkdir -p "$bank"
 tar -xzf "$study/results/diversity/worker-states.tar.gz" -C "$bank"
 OPENBLAS_NUM_THREADS=4 python "$study/mix_analysis.py" evaluate
 OPENBLAS_NUM_THREADS=4 python "$study/mix_probes.py" evaluate
+python "$study/mix_outputs.py" box-sensitivity
 python "$study/mix_outputs.py" report
 ```
 
