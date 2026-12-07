@@ -81,15 +81,28 @@ To reproduce the diagnostic tables from committed scores, run `training_audit.py
 
 The diverse-RL study compares the historical handoff sampling mix, an expanded pool, enrichment of all four paired correctness outcomes, and importance correction. It also compares three representations at token 256. [Study design](DIVERSITY_PROTOCOL.md)
 
-The scripts below use the policy environment and the repository root as the working directory. The released score archives support evaluation without generating worker answers or loading a GPU. The four bootstrap evaluations read the committed freeze.
+Run these commands in the policy environment from the repository root. The released scores and projected worker states support all four bootstrap evaluations and correctness probes on CPU.
 
 ```sh
 study=experiments/gateway_handoff
+bank=runs/gateway-handoff
+mkdir -p "$bank"
+tar -xzf "$study/results/diversity/worker-states.tar.gz" -C "$bank"
 OPENBLAS_NUM_THREADS=4 python "$study/mix_analysis.py" evaluate
+OPENBLAS_NUM_THREADS=4 python "$study/mix_probes.py" evaluate
 python "$study/mix_outputs.py" report
 ```
 
-For training reproduction, use the parent of the commit that added `results/diversity/freeze.json`. The earlier worker archive supplies the original banks. Reproduce the Laya warm-up or use its saved adapters. The new worker archive unpacks under `runs/gateway-handoff`. Fit the numeric priors on the original warm-up, then apply them to the training and development sets. The experiment fit the two historical recipes on the original pool and the three expanded recipes on the larger pool. The worker-state script reads the stored first 256 token IDs.
+To reconstruct the released seed's decisions from the recorded question and first 256 token IDs, load the pinned public Qwen and Laya models in the GPU policy environment. The following archives include the worker generations, warm starting checkpoints for five seeds, and trained enriched actors for seed 6101.
+
+```sh
+for name in worker-outputs warm-adapters enriched-actors-6101; do
+  tar -xzf "$study/results/diversity/$name.tar.gz" -C "$bank"
+done
+python "$study/mix_state_replay.py"
+```
+
+For a new training run, use a separate checkout at the parent of the commit that added `results/diversity/freeze.json`. Extract the original and diverse worker-output archives and the five warm adapters into `runs/gateway-handoff` there. The experiment fit the two historical recipes on the original pool and the three expanded recipes on the larger pool. The feature extractor reads each small worker's recorded token IDs.
 
 ```sh
 python "$study/mix_features.py" entry train dev mixtrain mixdev

@@ -90,12 +90,23 @@ def collect_artifacts():
     banks = [WORK / "banks" / f"{s}.json.gz" for s in DIVERSE_SPLITS]
     for s, path in zip(DIVERSE_SPLITS, banks):
         np.testing.assert_array_equal([r["id"] for r in load(path)], [r["id"] for r in questions(s)])
-    pack(RESULT / "worker-outputs.tar.gz", raw + banks)
+    freeze = load(RESULT / "freeze.json")
     models = [WORK / "diversity/actors/6101" / f"enriched-{k}.pt" for k in ("entry", "prompt", "last", "trajectory")]
-    pack(RESULT / "enriched-actors-6101.tar.gz", models)
+    for model in models:
+        kind = model.stem.removeprefix("enriched-")
+        if digest(model) != freeze["actors"][f"enriched_{kind}"]["6101"]:
+            raise ValueError(f"Released weights differ from the freeze for {kind}")
+    archives = {
+        "worker-outputs.tar.gz": raw + banks,
+        "worker-states.tar.gz": [WORK / "diversity" / f"design-{s}.npz" for s in ("train", "dev", "test", "transfer", *DIVERSE_SPLITS)],
+        "warm-adapters.tar.gz": [WORK / "checkpoints" / str(seed) / "warm-0.pt" for seed in freeze["seeds"]],
+        "enriched-actors-6101.tar.gz": models,
+    }
+    for name, files in archives.items():
+        pack(RESULT / name, files)
     save(RESULT / "provenance.json", dict(raw={str(p.relative_to(WORK)):digest(p) for p in raw},
          banks={p.name:digest(p) for p in banks}, freeze_sha256=digest(RESULT / "freeze.json"),
-         archives={p:digest(RESULT / p) for p in ("worker-outputs.tar.gz","enriched-actors-6101.tar.gz")}))
+         archives={p:digest(RESULT / p) for p in archives}))
 
 
 def results_tables():
