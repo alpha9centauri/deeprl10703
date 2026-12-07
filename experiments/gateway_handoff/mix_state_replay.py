@@ -10,6 +10,7 @@ from mix_features import ENDS, small_records
 from mix_native import RESULT, WIDTH, prior, project
 from mix_train import StateResidual, asset, digest
 from prompt_baseline import INSTRUCTION, MODEL, REVISION
+from train import checkpoint
 from worker_aware import SCALE, model_for
 
 
@@ -49,6 +50,8 @@ def state_inputs(rows, params):
 def main():
     freeze = load(RESULT / "freeze.json")
     seed, split = 6101, "mixtest"
+    if digest(checkpoint(seed, "warm", 0)) != freeze["warm_actors"][str(seed)]:
+        raise ValueError("The audit requires the frozen Laya reference")
     with np.load(RESULT / "native-priors.npz") as f:
         params = dict(f)
     source = questions(split)

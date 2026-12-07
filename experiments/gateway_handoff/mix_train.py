@@ -11,7 +11,7 @@ from torch import nn
 
 from data import CBIG, PREFIX, ROOT, load, save
 from mix_native import OUT, PRICE, RESULT, WIDTH, store_npz
-from train import Bank, SEEDS, bernoulli_kl
+from train import Bank, SEEDS, bernoulli_kl, checkpoint
 from worker_aware import SCALE, model_for
 
 RECIPES = ("historical", "historical_enriched", "expanded", "enriched", "corrected")
@@ -165,6 +165,8 @@ def score(split):
     output = dict(ids=bank.ids, outcomes=bank.values, **{"prior_" + k: data[k] for k in WIDTH})
     all_scores = {f"{r}_{k}": [] for r, k in ACTORS}
     for seed in SEEDS:
+        if heldout and digest(checkpoint(seed, "warm", 0)) != lock["warm_actors"][str(seed)]:
+            raise ValueError(f"The Laya reference differs from its frozen weights for seed {seed}")
         model = model_for(seed)
         baseline = {stage(k)[0]: warm_scores(split, bank, model, seed, k) for k in ("entry", "trajectory")}
         for recipe, kind in ACTORS:
