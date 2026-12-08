@@ -43,9 +43,9 @@ def hook():
     s = pd.read_csv(mf.FULL / "e1_summary.csv")
     t = s[(s.split == "test") & (s["lambda"] == mf.LAM)].set_index("policy")
     big = t.loc["7B alone", "mean_cost"]
-    rows = [("Small LLM alone", "1.5B alone", BLUE), ("Large LLM alone", "7B alone", GRAY),
+    rows = [("Small model alone", "1.5B alone", BLUE), ("Large model alone", "7B alone", GRAY),
             ("Perfect allocation", "oracle", RED)]
-    labels = [f"{name}\n{100 * t.loc[key, 'mean_cost'] / big:.0f}% of large-LLM cost" for name, key, _ in rows]
+    labels = [f"{name}\n{100 * t.loc[key, 'mean_cost'] / big:.0f}% of large-model cost" for name, key, _ in rows]
     fig, ax = plt.subplots(figsize=(9.0, 4.2), layout="constrained")
     y = np.arange(len(rows))[::-1]
     for yi, (label, key, color) in zip(y, rows):
@@ -87,12 +87,65 @@ def rq1_signal():
     mf.save(fig, "rq1_signal")
 
 
+def rq3_ladder():
+    """The poster's ladder, taller and with shorter labels, the best policy picked out against the oracle."""
+    e1 = mf.load("e1_exploratory.json")["paired_test_reward"]
+    probe, partner = mf.load("probe_tests.json"), mf.load("partner_tests.json")
+    s = pd.read_csv(mf.FULL / "e1_summary.csv")
+    test = s[(s.split == "test") & (s["lambda"] == mf.LAM)].set_index("policy").reward
+    never = test["1.5B alone"]
+    grpo = 100 * (np.array(mf.load("wave1_tests.json")["E2"]["e2-v3-l0.3"]["test_reward"]["runs"]) - never)
+    half = 4.303 * grpo.std(ddof=1) / np.sqrt(3)
+    est = lambda d: (d["diff_x100"], d["lo_x100"], d["hi_x100"])
+    rows = [("Question classifier", *est(e1["A1_minus_small_alone"]), BLUE),
+            ("Confidence policy", *est(e1["S3_minus_small_alone"]), RED),
+            ("GRPO", grpo.mean(), grpo.mean() - half, grpo.mean() + half, BLUE),
+            ("Hidden-state probe", *(probe["outcome1_hidden_minus_never"][k] for k in ("mean", "lo", "hi")), BLUE),
+            ("Both models' probes", *(partner["P1_cascade_minus_never"][k] for k in ("mean", "lo", "hi")), BLUE),
+            ("Perfect allocation", 100 * (test["oracle"] - never), None, None, GRAY)]
+    fig, ax = plt.subplots(figsize=(8.2, 5.4), layout="constrained")
+    y = np.arange(len(rows))[::-1]
+    for yi, (label, m, lo, hi, color) in zip(y, rows):
+        ax.barh(yi, m, height=0.6, color=color, zorder=2)
+        if lo is not None:
+            ax.errorbar(m, yi, xerr=[[m - lo], [hi - m]], fmt="none", ecolor=INK, elinewidth=2.2, capsize=6, zorder=3)
+        edge = max(0, m, hi if hi is not None else m)
+        ax.text(edge + 0.4, yi, f"{m:+.1f}".replace("-", "−"), va="center", fontsize=MIN, fontweight="bold")
+    ax.axvline(0, color=SOFT, linewidth=2)
+    ax.set_yticks(y, [r[0] for r in rows])
+    ax.tick_params(axis="y", length=0, labelcolor=INK, labelsize=26)
+    ax.set_xlabel("reward points over\nnever asking")
+    ax.set_xlim(-2.6, 21)
+    ax.grid(axis="y", visible=False)
+    mf.save(fig, "rq3_ladder")
+
+
+def rq3_partners():
+    """Each partner's accuracy gain over random handoff at equal cost; failure similarity under its name."""
+    p = pd.read_csv(mf.FULL / "partners_pairings.csv")
+    p = p[(p["lambda"] == mf.LAM) & p.pairing.str.startswith("self+")].sort_values("accuracy_minus_blind_mix_equal_cost")
+    names = {"self+7B": "Qwen 7B", "self+deepseek": "DeepSeek-Math 7B", "self+code": "Code-writing 7B"}
+    fig, ax = plt.subplots(figsize=(7.6, 5.0), layout="constrained")
+    y = np.arange(len(p))
+    ax.barh(y, p.accuracy_minus_blind_mix_equal_cost, height=0.55, zorder=2,
+            color=[RED if k == "self+code" else GRAY for k in p.pairing])
+    for yi, v in zip(y, p.accuracy_minus_blind_mix_equal_cost):
+        ax.text(v + 0.15, yi, f"+{v:.1f}", va="center", fontsize=28, fontweight="bold", color=INK)
+    ax.set_yticks(y, [f"{names[k]}\nfailure similarity {phi:.2f}" for k, phi in zip(p.pairing, p.phi_with_self)])
+    ax.tick_params(axis="y", length=0, labelcolor=INK, labelsize=24)
+    ax.axvline(0, color=SOFT, linewidth=2)
+    ax.set_xlim(0, 6)
+    ax.set_xlabel("accuracy points over random handoff")
+    ax.grid(axis="y", visible=False)
+    mf.save(fig, "rq3_partners")
+
+
 if __name__ == "__main__":
     mf.OUT.mkdir(exist_ok=True)
     # The poster's functions read their widths at call time; narrower widths make the same
     # 24 to 26 pt text larger relative to a slide.
     for f, w_rq, w_sub in ((mf.allocation, None, None), (mf.formula, None, None), (mf.rq2_seeds, 8.0, None),
-                           (mf.rq3_ladder, None, 9.0), (mf.rq3_shared, None, 8.4), (mf.rq3_partners, None, 8.4),
+                           (rq3_ladder, None, None), (mf.rq3_shared, None, 8.4), (rq3_partners, None, None),
                            (hook, None, None), (rq1_signal, None, None)):
         if w_rq:
             mf.W_RQ = w_rq

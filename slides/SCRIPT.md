@@ -97,3 +97,15 @@ Cut in this order, each saves about 4 seconds:
 | 1.1 of 16.8 | `e1_exploratory.json` (S3 minus never asking), `e1_summary.csv` (oracle) |
 | AUROC 0.84 and 0.65 | `PROBE_RESULTS.md` |
 | Code wins counting, loses algebra; a quarter; three times | `PARTNERS_RESULTS.md`: subject table, 25% share, +4.8 vs. +1.6 at equal cost |
+
+## Rubric check
+
+| Criterion | Where the video covers it |
+|---|---|
+| Problem, motivation, contributions | Slide 2 states the problem and what perfect allocation would buy; slide 3 frames the three questions; slide 9 restates one finding per question |
+| Motivation → method → results → impact | Slides 2, 3, 4 to 8, 9, in that order; each headline is the slide's one claim |
+| Delivery and timing | About 178 s at 150 words a minute; three speakers; the cut list above recovers 12 s |
+| Visual quality | One claim, one chart or stat per slide; body text 19 pt or larger; only source notes and slide 9's last line are smaller |
+| Background and related work | Slide 3: routing, offloading, learning to defer |
+| Technical depth | Reward (slide 3), exact MDP and GRPO variants (6), the importance-sampling bug (5), probes (7) |
+| Points the poster missed | Carpenter's final worker-state router (4), the equal-cost and rigor details (3, 9), the partner examples (8) |
