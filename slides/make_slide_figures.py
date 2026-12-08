@@ -4,10 +4,8 @@
 
 Reuses the poster's figure code and style (poster/make_figures.py) for the figures the two
 share, and adds the two the poster does not have: the oracle hook and Carpenter's
-worker-informed router. Numbers come from result files, none typed by hand.
+RL decision-model router. Numbers come from result files, none typed by hand.
 """
-import csv
-import json
 import textwrap
 import sys
 from pathlib import Path
@@ -61,27 +59,22 @@ def hook():
 
 
 def rq1_signal():
-    """Each router minus random routing at equal cost, grouped by what the router reads."""
-    old = json.loads((mf.INPUTS / "carpenter_comparison_results.json").read_text())["gateway"]["blind"]
-    with open(INPUTS / "carpenter_gateway_rl_comparisons.csv") as f:
-        rl = next(r for r in csv.DictReader(f) if r["first"] == "gateway" and r["second"] == "random")
-    state = pd.read_csv(INPUTS / "carpenter_worker_state_contrasts.csv")
-    state = state[(state.population == "math") & (state["first"] == "rl_gateway") & (state.second == "random")].iloc[0]
-    rows = [("Question text:\nlinear router", 100 * old["paired_gap"], *(100 * v for v in old["ci95"]), BLUE),
-            ("Question text:\nRL router", float(rl["difference_pp"]), float(rl["ci95_low_pp"]),
-             float(rl["ci95_high_pp"]), BLUE),
-            ("Small model's state:\nRL router", 100 * state.difference, 100 * state.ci_low, 100 * state.ci_high, RED)]
-    fig, ax = plt.subplots(figsize=(9.0, 4.0), layout="constrained")
-    y = np.array([2.2, 1.1, -0.1])
-    for yi, (label, m, lo, hi, color) in zip(y, rows):
+    """Carpenter's RL decision-model router on MATH test: each decision point minus random routing at equal cost."""
+    c = pd.read_csv(INPUTS / "carpenter_worker_state_contrasts.csv")
+    c = c[(c.population == "math") & (c.second == "random")].set_index("first")
+    rows = [("Before answering", "rl_gateway", RED), ("At token 256", "rl_handoff", BLUE), ("Both", "rl_combined", BLUE)]
+    fig, ax = plt.subplots(figsize=(8.4, 4.0), layout="constrained")
+    y = np.array([2.2, 1.1, 0.0])
+    for yi, (label, key, color) in zip(y, rows):
+        m, lo, hi = (100 * c.loc[key, k] for k in ("difference", "ci_low", "ci_high"))
         mf.ci_dot(ax, m, yi, lo, hi, color)
-        ax.text(hi + 0.15, yi, f"{m:+.2f}".replace("-", "−"), va="center", fontsize=MIN, fontweight="bold")
+        ax.text(hi + 0.12, yi, f"{m:+.2f}", va="center", fontsize=MIN, fontweight="bold")
     ax.set_yticks(y, [r[0] for r in rows])
-    ax.tick_params(axis="y", length=0, labelcolor=INK, labelsize=MIN)
+    ax.tick_params(axis="y", length=0, labelcolor=INK, labelsize=26)
     ax.axvline(0, color=SOFT, linewidth=2)
-    ax.set_xlim(-1.6, 4.6)
-    ax.set_xticks([-1, 0, 1, 2, 3, 4])
-    ax.set_ylim(-0.7, 2.8)
+    ax.set_xlim(-0.3, 4.0)
+    ax.set_xticks([0, 1, 2, 3])
+    ax.set_ylim(-0.6, 2.8)
     ax.set_xlabel("points over random routing")
     ax.grid(axis="y", visible=False)
     mf.save(fig, "rq1_signal")

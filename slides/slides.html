@@ -95,7 +95,7 @@ li::before { content: ""; position: absolute; left: 0.05in; top: 0.16in; width: 
     <div class="col" style="flex:1.1">
       <ul>
         <li><b>Task:</b> MATH, 2,500 train · 1,500 dev · 4,500 test.</li>
-        <li><b>Models:</b> Qwen2.5-1.5B (3B in RQ1) and 7B.</li>
+        <li><b>Models:</b> Qwen2.5-1.5B (small) and 7B (large).</li>
         <li><b>Reward:</b> a 7B token costs five small ones; λ sets the price.</li>
       </ul>
       <img class="formula" src="figures/formula.svg" alt="R = 1[correct] minus lambda times (T small + 5 T partner) over C bar">
@@ -114,7 +114,7 @@ li::before { content: ""; position: absolute; left: 0.05in; top: 0.16in; width: 
     </div>
   </div>
   <div class="path">
-    <div><b>RQ1</b>Route from the question</div>
+    <div><b>RQ1</b>Train a router with RL</div>
     <div><b>RQ2</b>Learn to hand off with RL</div>
     <div><b>RQ3</b>Why it is hard, and what helps</div>
   </div>
@@ -123,7 +123,7 @@ li::before { content: ""; position: absolute; left: 0.05in; top: 0.16in; width: 
 <!-- 4. RQ1 -->
 <section class="slide">
   <div class="tag">RQ1 · Learning to route</div>
-  <h1>Question text ties random routing; the small model's state beats it</h1>
+  <h1>A router that reads the small model's state beats random; RL adds little</h1>
   <div class="body">
     <div class="col" style="flex:0 0 3.5in">
       <div class="stat"><div class="n">+2.35</div><div class="l">points over random; ahead on all four held-out sets</div></div>
@@ -131,7 +131,7 @@ li::before { content: ""; position: absolute; left: 0.05in; top: 0.16in; width: 
     </div>
     <div class="col fig" style="flex:1">
       <img src="figures/rq1_signal.svg" alt="Router minus random routing at equal cost, by what the router reads">
-      <div class="note">Equal cost; 95% intervals. Linear router: 3B/7B, 1,400 test questions. RL routers: 1.5B/7B, 4,500 test questions, 5 seeds; the state router is exploratory.</div>
+      <div class="note">The router reads the question and the 1.5B's hidden state. MATH test, 4,500 questions, equal cost, 5 seeds, 95% intervals; exploratory.</div>
     </div>
   </div>
 </section>
