@@ -47,17 +47,20 @@ li::before { content: ""; position: absolute; left: 0.05in; top: 0.16in; width: 
 .ask { font-size: 34pt; font-weight: 700; line-height: 1.18; text-wrap: balance; }
 .ask + p { color: var(--soft); margin-top: 0.25in; }
 /* approach */
-.path { display: flex; gap: 0.2in; margin-top: 0.3in; }
+.path { display: flex; gap: 0.2in; margin-top: 0.22in; }
 .path div { flex: 1; border-top: 0.06in solid var(--red); padding-top: 0.1in; font-size: 19pt; line-height: 1.25; }
 .path b { color: var(--red); display: block; font-size: 19pt; }
 .formula { margin: 0.1in 0 0.04in -0.05in; width: 92%; }
+.tight li { margin-bottom: 0.07in; }
+.nw { white-space: nowrap; }
+.cite { color: var(--soft); }
 /* conclusion */
-.three { display: flex; gap: 0.3in; margin-top: 0.45in; }
+.three { display: flex; gap: 0.3in; margin-top: 0.32in; }
 .three .card { flex: 1; margin: 0; }
 .three .card { padding: 0.26in 0.3in; }
-.three .card p { font-size: 21pt; }
-.big { font-size: 28pt; font-weight: 700; line-height: 1.22; color: var(--red); margin-top: 0.45in; text-wrap: balance; }
-.fine { font-size: 17pt; line-height: 1.35; color: var(--soft); margin-top: auto; }
+.three .card p { font-size: 20pt; }
+.big { font-size: 28pt; font-weight: 700; line-height: 1.22; color: var(--red); margin-top: 0.32in; text-wrap: balance; }
+.fine { font-size: 15pt; line-height: 1.35; color: var(--soft); margin-top: auto; }
 </style>
 </head>
 <body>
@@ -65,7 +68,7 @@ li::before { content: ""; position: absolute; left: 0.05in; top: 0.16in; width: 
 <!-- 1. Title -->
 <section class="slide title">
   <h1>Who Should Answer?</h1>
-  <div class="sub">Learning to Allocate Compute Between LLMs</div>
+  <div class="sub">Learning When LLMs Should Ask for Help</div>
   <div class="who">Connor Carpenter · Cady He · Varun Chandra</div>
   <div class="aff">10-703 Deep Reinforcement Learning · Carnegie Mellon University</div>
   <div class="fig"><img src="figures/allocation.svg" alt="A question goes to a decision: a small LLM or a large LLM"></div>
@@ -74,15 +77,15 @@ li::before { content: ""; position: absolute; left: 0.05in; top: 0.16in; width: 
 <!-- 2. Motivation -->
 <section class="slide">
   <div class="tag">Motivation</div>
-  <h1>Perfect allocation would beat the large model at 39% of its cost</h1>
+  <h1>Choosing the right model could improve accuracy at just 39% of the cost</h1>
   <div class="body">
     <div class="col fig" style="flex:1.45">
-      <img src="figures/hook.svg" alt="Accuracy: small 55.7% at 20% cost, large 75.7%, perfect allocation 78.4% at 39% cost">
-      <div class="note">MATH test, 4,500 questions; Qwen2.5-1.5B and 7B. Perfect allocation knows in hindsight which model is right.</div>
+      <img src="figures/hook.svg" alt="Accuracy: small model 55.7% at 20% of large-model cost, large model 75.7%, oracle 78.4% at 39%">
+      <div class="note">Qwen2.5-1.5B and 7B on 4,500 MATH test questions. The oracle selects the best model with hindsight.</div>
     </div>
     <div class="col" style="flex:1">
       <div class="ask">Can a model learn when to ask for help?</div>
-      <p>Call the large model only when the small one would fail and the large one would not.</p>
+      <p>Use the larger model only when its additional capabilities are needed.</p>
     </div>
   </div>
 </section>
@@ -90,48 +93,48 @@ li::before { content: ""; position: absolute; left: 0.05in; top: 0.16in; width: 
 <!-- 3. Approach -->
 <section class="slide">
   <div class="tag">Approach</div>
-  <h1>Can the decision be learned? If not, why not?</h1>
-  <div class="body" style="align-items:stretch">
+  <h1>Can models learn when to ask for help, and what makes this difficult?</h1>
+  <div class="body" style="align-items:stretch; margin-top:0.25in">
     <div class="col" style="flex:1.1">
-      <ul>
-        <li><b>Task:</b> MATH, 2,500 train · 1,500 dev · 4,500 test.</li>
-        <li><b>Models:</b> Qwen2.5-1.5B (small) and 7B (large).</li>
-        <li><b>Reward:</b> a 7B token costs five small ones; λ sets the price.</li>
+      <ul class="tight">
+        <li><b>Dataset:</b> MATH (2,500 train, 1,500 validation, 4,500 test).</li>
+        <li><b>Models:</b> Qwen2.5-1.5B and 7B.</li>
+        <li><b>Reward:</b> correctness minus a weighted token cost; λ controls the penalty.</li>
       </ul>
       <img class="formula" src="figures/formula.svg" alt="R = 1[correct] minus lambda times (T small + 5 T partner) over C bar">
-      <ul style="margin-top:0.12in">
-        <li><b>Baseline:</b> random allocation at the same rate or cost.</li>
+      <ul class="tight" style="margin-top:0.06in">
+        <li><b>Baseline:</b> random selection at the same handoff rate or cost.</li>
       </ul>
     </div>
     <div class="col" style="flex:1">
-      <div class="card" style="flex:1">
+      <div class="card" style="flex:1; padding-bottom:0.14in">
         <h3>Related work</h3>
-        <p><b>Routing:</b> FrugalGPT, RouteLLM, AutoMix.</p>
-        <p><b>Offloading:</b> SplitReason, RelayLLM.</p>
-        <p><b>Learning to defer:</b> the choice depends on both models.</p>
-        <p style="margin-top:0.14in">They report cost curves. We ask whether the decision itself is learnable, and why not.</p>
+        <p><b>Model routing:</b> pick a model first <span class="cite">(FrugalGPT, RouteLLM, AutoMix)</span>.</p>
+        <p><b>Reasoning offloading:</b> switch models mid-solution <span class="cite">(SplitReason, RelayLLM)</span>.</p>
+        <p><b>Learning to defer:</b> delegate based on both models.</p>
+        <p style="margin-top:0.1in"><b>Our focus:</b> when delegation can be learned, and why it fails.</p>
       </div>
     </div>
   </div>
   <div class="path">
-    <div><b>RQ1</b>Train a router with RL</div>
-    <div><b>RQ2</b>Learn to hand off with RL</div>
-    <div><b>RQ3</b>Why it is hard, and what helps</div>
+    <div><b>RQ1 · Routing</b>Can a router pick the model?</div>
+    <div><b>RQ2 · Handoff</b>Can the 1.5B learn to ask?</div>
+    <div><b>RQ3 · Limits</b>Why is it hard, and what helps?</div>
   </div>
 </section>
 
 <!-- 4. RQ1 -->
 <section class="slide">
   <div class="tag">RQ1 · Learning to route</div>
-  <h1>A router that reads the small model's state beats random; RL adds little</h1>
+  <h1>Internal model information improves routing, but RL adds little</h1>
   <div class="body">
     <div class="col" style="flex:0 0 3.5in">
-      <div class="stat"><div class="n">+2.35</div><div class="l">points over random; ahead on all four held-out sets</div></div>
-      <div class="stat"><div class="n blue">+0.14</div><div class="l">from RL over the same router trained without RL</div></div>
+      <div class="stat"><div class="n">+2.35</div><div class="l">accuracy points over random routing at the same cost</div></div>
+      <div class="stat"><div class="n blue">+0.14</div><div class="l">additional accuracy points from RL over supervised training</div></div>
     </div>
     <div class="col fig" style="flex:1">
-      <img src="figures/rq1_signal.svg" alt="Router minus random routing at equal cost, by what the router reads">
-      <div class="note">The router reads the question and the 1.5B's hidden state. MATH test, 4,500 questions, equal cost, 5 seeds, 95% intervals; exploratory.</div>
+      <img src="figures/rq1_signal.svg" alt="Router accuracy gain over random routing at equal cost, by when it routes">
+      <div class="note">The router uses the question and the 1.5B model's hidden state. Evaluated on 4,500 MATH questions at equal cost, across 5 seeds (95% CI; exploratory).</div>
     </div>
   </div>
 </section>
@@ -139,18 +142,19 @@ li::before { content: ""; position: absolute; left: 0.05in; top: 0.16in; width: 
 <!-- 5. RQ2 -->
 <section class="slide">
   <div class="tag">RQ2 · Learning to hand off</div>
-  <h1>RL's handoff gain did not replicate, and a correct gradient removes it</h1>
+  <h1>RL gains were inconsistent, and handoffs disappeared after fixing a training bug</h1>
   <div class="body">
     <div class="col fig" style="flex:1.3">
-      <img src="figures/rq2_seeds.svg" alt="Original run and three reseeds against random handoff">
-      <div class="note">The 1.5B writes a handoff token; supervised warm-up, then GRPO. MATH test, before the fix; 95% intervals.</div>
+      <img src="figures/rq2_seeds.svg" alt="Original run and three repeat runs against same-rate random handoff">
+      <div class="note">The 1.5B learns to emit a handoff marker: supervised fine-tuning, then GRPO (λ = 0.1). MATH test, before the bug fix; 95% CI.</div>
     </div>
     <div class="col" style="flex:1">
       <div class="card red">
-        <h3>A training bug</h3>
-        <p>Sampling log-probabilities were logged as 0, so each answer was weighted by its own probability: 10<sup>−39</sup> for a long answer, 0.13 for a handoff.</p>
+        <h3>An unintended training bias</h3>
+        <p>Missing sampling log-probabilities caused GRPO to heavily downweight complete solutions relative to short handoff responses.</p>
+        <p style="margin-top:0.12in"><b>10<sup>−39</sup></b>: weight of a long answer<br><b>0.13</b>: weight of a handoff</p>
       </div>
-      <div class="stat" style="margin-top:0.35in"><div class="n">0%</div><div class="l">handoffs after the fix; dev accuracy 60.1 and 60.3, below the 1.5B alone (63.4)</div></div>
+      <div class="stat" style="margin-top:0.35in"><div class="n">0%</div><div class="l">handoff rate after fixing the bug. Accuracy also fell below the original small model.</div></div>
     </div>
   </div>
 </section>
@@ -158,17 +162,17 @@ li::before { content: ""; position: absolute; left: 0.05in; top: 0.16in; width: 
 <!-- 6. RQ3-A -->
 <section class="slide">
   <div class="tag">RQ3 · Is it the training method?</div>
-  <h1>Better training does not close the gap: the best policy finds 1.1 of 16.8 points</h1>
+  <h1>Different training methods capture little of the potential benefit of handoffs</h1>
   <div class="body">
     <div class="col fig" style="flex:1.3">
-      <img src="figures/rq3_ladder.svg" alt="Reward improvement over never asking, by policy">
-      <div class="note">Exact rewards on MATH test, λ = 0.3; 95% intervals.</div>
+      <img src="figures/rq3_ladder.svg" alt="Reward gain over using only the small model, by policy">
+      <div class="note">Reward gain over the 1.5B alone on 4,500 MATH test questions (λ = 0.3, 95% CI).</div>
     </div>
     <div class="col" style="flex:1">
       <ul>
-        <li><b>Exact MDP:</b> cached answers score any policy without running a model.</li>
-        <li><b>24 GRPO runs</b>, 3 credit-assignment schemes, plus a learned budget: all learn to never ask.</li>
-        <li><b>Likely cause:</b> on questions it usually solves, a handoff scores below its own answers.</li>
+        <li><b>Controlled environment:</b> precomputed answers let us score every routing decision exactly.</li>
+        <li><b>Persistent training failure:</b> in all 24 fixed-penalty GRPO runs, the model stopped handing off.</li>
+        <li><b>Possible explanation:</b> handing off costs more and is often unnecessary, so the model learns to answer alone.</li>
       </ul>
     </div>
   </div>
@@ -177,16 +181,16 @@ li::before { content: ""; position: absolute; left: 0.05in; top: 0.16in; width: 
 <!-- 7. RQ3-B -->
 <section class="slide">
   <div class="tag">RQ3 · Why is it hard?</div>
-  <h1>Models know a question is hard, not whether the partner can solve it</h1>
+  <h1>Predicting your own failure is easier than predicting whether another model can help</h1>
   <div class="body">
-    <div class="col" style="flex:0 0 3.6in">
-      <div class="stat"><div class="n">0.84</div><div class="l">AUROC: the small model predicting its own failure</div></div>
-      <div class="stat"><div class="n blue">0.65</div><div class="l">AUROC: predicting a rescue (small wrong, large right)</div></div>
+    <div class="col" style="flex:0 0 3.4in">
+      <div class="stat"><div class="n">0.84</div><div class="l">AUROC for predicting the small model's own failure</div></div>
+      <div class="stat"><div class="n blue">0.65</div><div class="l">AUROC for predicting a successful rescue by the large model</div></div>
     </div>
     <div class="col fig" style="flex:1">
-      <img src="figures/rq3_shared.svg" style="width:72%" alt="Small-model failures by difficulty fifth, split into rescues and shared failures">
-      <div class="note">Linear probes on hidden states, MATH test. Fifths by the small model's probe before it answers.</div>
-      <div class="take" style="margin-top:0.25in">On the hardest questions, the large model usually fails too.</div>
+      <img src="figures/rq3_shared.svg" style="width:70%" alt="Small-model failures by predicted difficulty group, split into useful handoffs and shared failures">
+      <div class="note">Linear classifiers trained on model hidden states. MATH test questions are divided into five groups by predicted small-model failure probability before generation.</div>
+      <div class="take" style="margin-top:0.25in">Both models struggle with the same questions, which limits the value of handing off.</div>
     </div>
   </div>
 </section>
@@ -194,22 +198,22 @@ li::before { content: ""; position: absolute; left: 0.05in; top: 0.16in; width: 
 <!-- 8. RQ3-C -->
 <section class="slide">
   <div class="tag">RQ3 · What helps?</div>
-  <h1>A partner that fails differently makes handoff pay</h1>
+  <h1>Handoffs are more effective when models have complementary capabilities</h1>
   <div class="body">
     <div class="col fig" style="flex:1.2">
-      <img src="figures/rq3_partners.svg" alt="Accuracy gain over random handoff for each partner">
-      <div class="note">Same handoff policy for every partner, equal cost. Failure similarity: correlation of correctness with the 1.5B.</div>
+      <img src="figures/rq3_partners.svg" alt="Accuracy gain over equal-cost random handoff for each partner">
+      <div class="note">Same routing method for every partner, each compared with random handoff at equal cost. Lower failure correlation indicates more complementary capabilities.</div>
     </div>
     <div class="col" style="flex:1">
       <div class="card">
-        <h3>Counting: code wins</h3>
-        <p>How many increasing lists of five digits sum to 33?<br>Code: <b>2</b> <span class="ok">✓</span> &nbsp; Small model: 10,626 <span class="no">✗</span></p>
+        <h3>Counting: Python succeeds</h3>
+        <p>How many increasing lists of five digits sum to 33?<br>Python: <b>2</b> <span class="ok">✓</span> &nbsp; 1.5B: 10,626 <span class="no">✗</span></p>
       </div>
       <div class="card">
-        <h3>Algebra: small model wins</h3>
-        <p>Smallest x with |5x − 1| = |3x + 2|?<br>Small model: <b>−1/8</b> <span class="ok">✓</span> &nbsp; Code: error <span class="no">✗</span></p>
+        <h3>Algebra: 1.5B succeeds</h3>
+        <p>Smallest x satisfying <span class="nw">|5x − 1| = |3x + 2|?</span><br>1.5B: <b>−1/8</b> <span class="ok">✓</span> &nbsp; Python: error <span class="no">✗</span></p>
       </div>
-      <div class="take" style="margin-top:0.35in">Code captures 25% of the possible gain.</div>
+      <div class="take" style="margin-top:0.35in">Python captures 25% of the potential reward gain.</div>
     </div>
   </div>
 </section>
@@ -217,14 +221,14 @@ li::before { content: ""; position: absolute; left: 0.05in; top: 0.16in; width: 
 <!-- 9. Conclusion -->
 <section class="slide">
   <div class="tag">Conclusion &amp; impact</div>
-  <h1>Allocation depends on how complementary the models are, not only on training</h1>
+  <h1>Effective delegation depends on both the learning method and the choice of partner</h1>
   <div class="three">
-    <div class="card"><h3>RQ1</h3><p>Routers gain from the small model's state, not from RL.</p></div>
-    <div class="card"><h3>RQ2</h3><p>RL's handoff gain did not replicate; a correct gradient removes it.</p></div>
-    <div class="card"><h3>RQ3</h3><p>Models know difficulty, not rescues; a partner that fails differently helps.</p></div>
+    <div class="card"><h3>RQ1 · Routing</h3><p>Internal model information helps routing; RL adds little over supervised learning.</p></div>
+    <div class="card"><h3>RQ2 · Handoff</h3><p>GRPO does not learn reliable handoffs, even with a corrected implementation.</p></div>
+    <div class="card"><h3>RQ3 · Limits</h3><p>Useful handoffs are hard to predict; complementary partners help.</p></div>
   </div>
-  <div class="big">Small models need partners that solve different problems, not larger copies of themselves.</div>
-  <p class="fine"><b>Rigor:</b> preregistered; dev selects, test used once per phase; seeds, paired 95% intervals, Holm. <b>Limits:</b> MATH, greedy decoding, three partners, code execution not charged. <b>Next:</b> RL over several complementary partners.</p>
+  <div class="big">The best partner is not necessarily the largest model, but the one with complementary capabilities.</div>
+  <p class="fine"><b>Evaluation:</b> preregistered, held-out test, multiple seeds, significance tests.<br><b>Limitations:</b> mainly MATH, greedy decoding, three partners, output-token cost only.<br><b>Future work:</b> RL that chooses among several complementary partners.</p>
 </section>
 
 </body>
