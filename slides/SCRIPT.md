@@ -37,10 +37,10 @@ the decision itself can be learned, in three steps.
 
 **4. RQ1, learning to route (Connor)**
 
-First, routing. Our router saved 30% of the large model's compute, but at
-equal cost it was no better than random: plus 0.06 points. An RL-trained router did no better.
-What did help was reading the small model's internal state: a probe gained 2.4 points on
-new questions, and adding RL on top added nothing. The gain comes from the signal, not from RL.
+First, routing. Our router saved 30% of the large model's compute, but at equal cost it tied
+random routing, and RL did not help. Reading the small model's hidden state did: plus 2.35
+points, and ahead of random on all four held-out sets. Yet RL added only 0.14 over the same
+router trained without RL. The gain comes from the signal, not from RL.
 
 **5. RQ2, learning to hand off (Varun)**
 
@@ -90,7 +90,7 @@ Cut in this order, each saves about 4 seconds:
 |---|---|
 | 39% of its cost, beats the large model | `experiments/rl_cooperation/results/full/e1_summary.csv`, test, λ = 0.3: oracle 78.4% at 1,222 vs. 7B 75.7% at 3,144 |
 | 30%, +0.06 | `poster/inputs/carpenter_comparison_results.json` (`gateway.confirmed`, `gateway.blind`) |
-| RL router no better, probe +2.4, RL adds nothing | `slides/inputs/` (Carpenter, `feat/gateway-handoff-rl` at `07ee4f8`): −0.18, +2.43, and −0.27 for RL over the probe |
+| RL did not help on question text; state router +2.35, four of four held-out sets; RL adds 0.14 | `slides/inputs/carpenter_gateway_rl_comparisons.csv` (−0.18); `slides/inputs/carpenter_worker_state_contrasts.csv` (Carpenter, `main` at `0fb5686`): MATH gateway − random +2.35 [1.66, 3.04], all four populations above 0, gateway − supervised gateway +0.14 [−0.20, +0.48] |
 | +2.25, 1 of 3 reseeds | `poster/inputs/chandra_final6_seeds.csv` |
 | Bug, and post-fix collapse below the small model | Chandra, `handoff-rl-results` at `697ebf5`: `HANDOVER.md` section 5 and `tables/final7_dev.csv` (60.1, 60.3 vs. 63.4) |
 | 24 GRPO runs, all stop asking; budget runs | `experiments/rl_cooperation/results/full/DEEP_LOG.md`, `wave1_tests.json` |

@@ -122,16 +122,16 @@ tr.hi td { color: var(--red); font-weight: 700; }
 <!-- 4. RQ1 -->
 <section class="slide">
   <div class="tag">RQ1 · Learning to route</div>
-  <h1>Routing on question text ties random routing; reading the small model helps</h1>
+  <h1>Question text ties random routing; the small model's state beats it</h1>
   <div class="body">
     <div class="col" style="flex:0 0 3.6in">
-      <div class="stat"><div class="n blue">30%</div><div class="l">compute saved vs. always using the 7B</div></div>
-      <div class="stat"><div class="n blue">+0.06</div><div class="l">accuracy points vs. random routing at equal cost</div></div>
+      <div class="stat"><div class="n">+2.35</div><div class="l">points over random; also ahead on three other held-out sets</div></div>
+      <div class="stat"><div class="n blue">+0.14</div><div class="l">points from RL over the same router trained without RL (interval includes 0)</div></div>
       <div class="take">The gain comes from what the router sees, not from RL.</div>
     </div>
     <div class="col fig" style="flex:1">
       <img src="figures/rq1_signal.svg" alt="Router minus random routing at equal cost, by what the router reads">
-      <div class="note">Accuracy points at equal cost; bars are 95% intervals. Linear router: 3B/7B, 1,400 test questions. Others: 1.5B/7B; probe rows on 3,494 new MATH questions.</div>
+      <div class="note">Points over random routing at equal cost; 95% intervals. Linear router: 3B/7B, 1,400 test questions. RL routers: 1.5B/7B, 4,500 test questions, 5 seeds. The state router's training mix was picked from five, so it is exploratory.</div>
     </div>
   </div>
   <div class="foot"><span>Who Should Answer?</span><span>4</span></div>

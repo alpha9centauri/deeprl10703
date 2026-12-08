@@ -65,17 +65,14 @@ def rq1_signal():
     old = json.loads((mf.INPUTS / "carpenter_comparison_results.json").read_text())["gateway"]["blind"]
     with open(INPUTS / "carpenter_gateway_rl_comparisons.csv") as f:
         rl = next(r for r in csv.DictReader(f) if r["first"] == "gateway" and r["second"] == "random")
-    worker = {(c["first"], c["second"]): c
-              for c in json.loads((INPUTS / "carpenter_worker_estimates.json").read_text())["comparisons"]}
-    probe, probe_rl = worker["prior_gateway", "random"], worker["gateway", "random"]
+    state = pd.read_csv(INPUTS / "carpenter_worker_state_contrasts.csv")
+    state = state[(state.population == "math") & (state["first"] == "rl_gateway") & (state.second == "random")].iloc[0]
     rows = [("Question text:\nlinear router", 100 * old["paired_gap"], *(100 * v for v in old["ci95"]), BLUE),
-            ("Question text:\nRL-trained router", float(rl["difference_pp"]), float(rl["ci95_low_pp"]),
+            ("Question text:\nRL router", float(rl["difference_pp"]), float(rl["ci95_low_pp"]),
              float(rl["ci95_high_pp"]), BLUE),
-            ("Small model's state:\nprobe", 100 * probe["difference"], *(100 * v for v in probe["ci95"]), RED),
-            ("Small model's state:\nprobe + RL", 100 * probe_rl["difference"],
-             *(100 * v for v in probe_rl["ci95"]), RED)]
-    fig, ax = plt.subplots(figsize=(9.0, 4.6), layout="constrained")
-    y = np.array([3.3, 2.2, 1.0, -0.1])
+            ("Small model's state:\nRL router", 100 * state.difference, 100 * state.ci_low, 100 * state.ci_high, RED)]
+    fig, ax = plt.subplots(figsize=(9.0, 4.0), layout="constrained")
+    y = np.array([2.2, 1.1, -0.1])
     for yi, (label, m, lo, hi, color) in zip(y, rows):
         mf.ci_dot(ax, m, yi, lo, hi, color)
         ax.text(hi + 0.15, yi, f"{m:+.2f}".replace("-", "−"), va="center", fontsize=MIN, fontweight="bold")
@@ -84,7 +81,7 @@ def rq1_signal():
     ax.axvline(0, color=SOFT, linewidth=2)
     ax.set_xlim(-1.6, 4.6)
     ax.set_xticks([-1, 0, 1, 2, 3, 4])
-    ax.set_ylim(-0.7, 3.9)
+    ax.set_ylim(-0.7, 2.8)
     ax.set_xlabel("points over random routing")
     ax.grid(axis="y", visible=False)
     mf.save(fig, "rq1_signal")
