@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "temperature": 0.9,
+      "self_answers": 1217,
+      "clipped": 29,
+      "clip_rate_selfanswers": 0.0238,
+      "handoff_rate": 0.2394,
+      "mixed_group_rate": 0.75,
+      "never_handoff_groups": 0.25,
+      "always_handoff_groups": 0.0,
+      "mean_completion_tokens": 416.2
+    },
+    {
+      "temperature": 0.7,
+      "self_answers": 1255,
+      "clipped": 29,
+      "clip_rate_selfanswers": 0.0231,
+      "handoff_rate": 0.2156,
+      "mixed_group_rate": 0.63,
+      "never_handoff_groups": 0.36,
+      "always_handoff_groups": 0.01,
+      "mean_completion_tokens": 423.2
+    },
+    {
+      "temperature": 0.6,
+      "self_answers": 1290,
+      "clipped": 29,
+      "clip_rate_selfanswers": 0.0225,
+      "handoff_rate": 0.1938,
+      "mixed_group_rate": 0.6,
+      "never_handoff_groups": 0.395,
+      "always_handoff_groups": 0.005,
+      "mean_completion_tokens": 442.0
+    }
+  ],
+  "chosen_temperature": 0.9,
+  "reason": "highest temperature with clip <= 10% and mixed >= 50%",
+  "clip_max": 0.1,
+  "mixed_min": 0.5,
+  "seed": 50401,
+  "n_prompts": 200,
+  "num_generations": 8,
+  "max_completion_length": 2048
+}

@@ -1,0 +1,14 @@
+{
+  "lam": 1.0,
+  "c_big": 2210.64,
+  "steps": 25,
+  "loss_type": null,
+  "wall_seconds": 2411.777905702591,
+  "seconds_per_step": 96.47111622810364,
+  "peak_reserved_gib": 21.62109375,
+  "eps_start": 0.0,
+  "prompts_per_step": 8,
+  "num_generations": 8,
+  "math_frac": 0.75,
+  "seed": 50204
+}

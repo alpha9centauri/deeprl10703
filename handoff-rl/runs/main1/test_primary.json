@@ -1,0 +1,22 @@
+[
+  {
+    "comparison": "runA ckpt100 vs same-rate random (r=29.4%) (MATH TEST)",
+    "d_accuracy": 1.498,
+    "ci95": "[0.342, 2.622]",
+    "p_raw": 0.0092,
+    "p_holm": 0.0128,
+    "significant_holm_0.05": true,
+    "d_cost": 37.7,
+    "cost_ci95": "[-7.1, 83.2]"
+  },
+  {
+    "comparison": "runD ckpt25 vs same-rate random (r=27.6%) (MATH TEST)",
+    "d_accuracy": 1.514,
+    "ci95": "[0.388, 2.605]",
+    "p_raw": 0.0064,
+    "p_holm": 0.0128,
+    "significant_holm_0.05": true,
+    "d_cost": 118.8,
+    "cost_ci95": "[73.8, 165.3]"
+  }
+]

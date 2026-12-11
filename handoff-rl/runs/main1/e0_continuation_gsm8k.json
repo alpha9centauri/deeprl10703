@@ -1,0 +1,14 @@
+{
+  "n": 20,
+  "started_new_turn": 0,
+  "examples": [
+    {
+      "prefix": "Let me work through this step by step.\n\nStep 1:",
+      "continuation": " Calculate the total allowance Carol would receive without doing any extra chores.\nCarol gets a fixed $20 allowance each week. Over 10 weeks, this would be:\n\\[ 20 \\text{ dollars/week} \\times 10 \\text{ weeks} = 200 \\text{ dollars} \\]\n\nStep 2: Determine the total amount Carol earned from doing extra chores.\nCarol ended up with $425 at the end of 10 weeks. Subtracting the fixed allowance from this to"
+    },
+    {
+      "prefix": "Let me work through this step by step.\n\nStep 1:",
+      "continuation": " Determine Gunther's typing rate.\nGunther types 160 words in 3 minutes. To find out how many words he types per minute, we divide the number of words by the number of minutes:\n\\[ \\text{Words per minute} = \\frac{160 \\text{ words}}{3 \\text{ minutes}} = \\frac{160}{3} \\text{ words per minute} \\]\n\nStep 2: Calculate the total typing time in a working day.\nGunther works 480 minutes per day.\n\nStep 3: Calc"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "gsm8k": {
+    "n": 2000,
+    "kept": 1952,
+    "labels": {
+      "no_handoff": 1719,
+      "dropped": 48,
+      "handoff_mid": 186,
+      "handoff_immediate": 47
+    },
+    "mean_big_alone_cost": 1429.0,
+    "mean_big_alone_cost_kept_only": 1420.77
+  },
+  "math": {
+    "n": 2000,
+    "kept": 1736,
+    "labels": {
+      "no_handoff": 1253,
+      "handoff_immediate": 121,
+      "handoff_mid": 362,
+      "dropped": 264
+    },
+    "mean_big_alone_cost": 3197.2775,
+    "mean_big_alone_cost_kept_only": 2883.62
+  },
+  "C_big_overall": 2313.13875,
+  "C_big_note": "Mean big-alone cost over all 4,000 questions in the warm-up subset, 2,000 per dataset, including the 312 that no option solved -- those are disproportionately long, so excluding them would understate C_big. An earlier value of 2194.89 was wrong: on restart the skip path read a per-dataset summary file left behind by the 8-question smoke test. Those files are deleted and no longer written."
+}

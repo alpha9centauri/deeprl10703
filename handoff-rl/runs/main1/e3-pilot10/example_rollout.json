@@ -1,0 +1,13 @@
+{
+  "step": 0,
+  "question": "The sum of three consecutive one-digit, positive, odd integers is one-seventh of the product of the same three integers. What is the middle integer when the three integers are listed in ascending order?",
+  "small_text": "Let's denote the three consecutive one-digit, positive, odd integers as \\( x-2 \\), \\( x \\), and \\( x+2 \\). We need to find the middle integer \\( x \\) such that the sum of these integers is one-seventh of their product.\n\nFirst, we write the equation based on the given condition:\n\\[\n(x-2) + x + (x+2) = \\frac{1}{7} \\cdot (x-2) \\cdot x \\cdot (x+2)\n\\]\n\nSimplify the left-hand side:\n\\[\n(x-2) + x + (x+2) = 3x\n\\]\n\nSo the equation becomes:\n\\[\n3x = \\frac{1}{7} \\cdot (x-2) \\cdot x \\cdot (x+2)\n\\]\n\nMultiply both sides by 7 to clear the fraction:\n\\[\n21x = (x-2) \\cdot x \\cdot (x+2)\n\\]\n\nNext, expand the right-hand side:\n\\[\n",
+  "marker": "<HANDOFF>",
+  "big_continuation": "(x-2) \\cdot x \\cdot (x+2) = x(x^2 - 4) = x^3 - 4x\n\\]\n\nSo the equation is:\n\\[\n21x = x^3 - 4x\n\\]\n\nRearrange the equation to set it to zero:\n\\[\nx^3 - 4x - 21x = 0\n\\]\n\\[\nx^3 - 25x = 0\n\\]\n\nFactor out \\( x \\):\n\\[\nx(x^2 - 25) = 0\n\\]\n\nThis gives us three potential solutions:\n\\[\nx = 0, \\quad x^2 = 25 \\implies x = 5 \\text{ or } x = -5\n\\]\n\nSince \\( x \\) must be a one-digit, positive, odd integer, we discard \\( x = 0 \\) and \\( x = -5 \\). Thus, the only valid solution is:\n\\[\nx = 5\n\\]\n\nTherefore, the three consecutive one-digit, positive, odd integers are \\( 3 \\), \\( 5 \\), and \\( 7 \\). The middle integer is:\n\\[\n\\boxed{5}\n\\]",
+  "correct": true,
+  "small_tokens": 222,
+  "big_tokens": 261,
+  "cost": 1527.0,
+  "reward": 1.0,
+  "forced": false
+}

@@ -1,0 +1,23 @@
+{
+  "tag": "lam1.0-ckpt400",
+  "model_path": "/data_new/vchandr2/handoff-rl/runs/main1/final2-lam1.0/merged-ckpt-400",
+  "n_prompts": 320,
+  "num_generations": 8,
+  "temperature": 0.9,
+  "marginal_handoff_rate_pct": 22.85,
+  "mixed_group_pct": 74.06,
+  "all_handoff_pct": 0.0,
+  "no_handoff_pct": 25.94,
+  "counts_hist": {
+    "0": 83,
+    "1": 77,
+    "2": 64,
+    "3": 44,
+    "4": 25,
+    "5": 16,
+    "6": 9,
+    "7": 2,
+    "8": 0
+  },
+  "mixed_group_pct_if_iid": 87.45
+}

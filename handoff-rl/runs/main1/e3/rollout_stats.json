@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "step": 0,
+      "eps": 0.0,
+      "n": 32,
+      "handoffs": 5,
+      "forced": 0,
+      "mean_reward": 0.84375,
+      "mean_cost": 500.96875,
+      "acc": 0.84375
+    },
+    {
+      "step": 1,
+      "eps": 0.0,
+      "n": 32,
+      "handoffs": 7,
+      "forced": 0,
+      "mean_reward": 0.6875,
+      "mean_cost": 695.34375,
+      "acc": 0.6875
+    },
+    {
+      "step": 2,
+      "eps": 0.0,
+      "n": 32,
+      "handoffs": 5,
+      "forced": 0,
+      "mean_reward": 0.65625,
+      "mean_cost": 510.65625,
+      "acc": 0.65625
+    },
+    {
+      "step": 3,
+      "eps": 0.0,
+      "n": 32,
+      "handoffs": 6,
+      "forced": 0,
+      "mean_reward": 0.5625,
+      "mean_cost": 625.65625,
+      "acc": 0.5625
+    },
+    {
+      "step": 4,
+      "eps": 0.0,
+      "n": 32,
+      "handoffs": 11,
+      "forced": 0,
+      "mean_reward": 0.65625,
+      "mean_cost": 717.78125,
+      "acc": 0.65625
+    }
+  ]
+}

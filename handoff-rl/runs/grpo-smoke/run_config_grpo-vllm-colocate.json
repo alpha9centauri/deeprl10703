@@ -1,0 +1,13 @@
+{
+  "prompts_per_step": 4,
+  "num_generations": 8,
+  "generation_batch_size": 32,
+  "per_device_train_batch_size": 4,
+  "gradient_accumulation_steps": 8,
+  "max_steps": 10,
+  "use_vllm": true,
+  "wall_seconds": 134.4129283428192,
+  "seconds_per_step": 13.44129283428192,
+  "peak_allocated_gib": 15.645655632019043,
+  "peak_reserved_gib": 16.5234375
+}

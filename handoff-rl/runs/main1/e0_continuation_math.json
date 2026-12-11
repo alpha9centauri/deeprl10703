@@ -1,0 +1,14 @@
+{
+  "n": 20,
+  "started_new_turn": 0,
+  "examples": [
+    {
+      "prefix": "Let me work through this step by step.\n\nStep 1:",
+      "continuation": " Establish the relationships given in the problem.\n- 8 apples = 4 bananas\n- 2 bananas = 3 cucumbers\n\nStep 2: Find the relationship between apples and bananas.\nFrom the first relationship, we can deduce that:\n\\[ 1 \\text{ apple} = \\frac{4}{8} \\text{ bananas} = \\frac{1}{2} \\text{ banana} \\]\n\nStep 3: Find the relationship between bananas and cucumbers.\nFrom the second relationship, we can deduce that:"
+    },
+    {
+      "prefix": "Let me work through this step by step.\n\nStep 1:",
+      "continuation": " Recognize the pattern\nThe given expression is a sum of fractions where the numerator increases by 1 and the denominator is constant (5) for each term. The sequence is:\n\\[\n\\frac{1}{5} + \\frac{2}{5} + \\frac{3}{5} + \\dots + \\frac{9}{5} + \\frac{10}{5}\n\\]\n\nStep 2: Factor out the common denominator\nSince all the fractions have the same denominator (5), we can factor it out:\n\\[\n\\frac{1}{5} + \\frac{2}{5}"
+    }
+  ]
+}

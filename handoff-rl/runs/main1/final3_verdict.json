@@ -1,0 +1,39 @@
+{
+  "math_handoff_rates_pct": {
+    "A (lr 2e-4, b 0.04, cap 512) step100": 29.2,
+    "A (lr 2e-4, b 0.04, cap 512) step200": 17.6,
+    "B (lr 2e-4, b 0, cap 512) step100": 0.0,
+    "B (lr 2e-4, b 0, cap 512) step200": 0.0,
+    "C (lam 0.3, b 0, cap 2048) step25": 0.0,
+    "C (lam 0.3, b 0, cap 2048) step50": 0.0,
+    "C (lam 0.3, b 0, cap 2048) step100": 0.0,
+    "C (lam 0.3, b 0, cap 2048) step200": 0.0,
+    "D (lam 0.3, b 0.04, cap 2048) step25": 29.9,
+    "D (lam 0.3, b 0.04, cap 2048) step50": 13.7,
+    "D (lam 0.3, b 0.04, cap 2048) step75": 14.9,
+    "D (lam 0.3, b 0.04, cap 2048) step100": 14.8
+  },
+  "any_below_8pct": true,
+  "all_within_10_15pct": false,
+  "kl_bar_final2_max": 0.006,
+  "kl_clearly_above": true,
+  "interpretation_case_as_rule_fires": "1: update-size \u2014 the earlier null was mainly an update-size problem",
+  "excluded_below_1.5B_floor": {
+    "B (lr 2e-4, b 0, cap 512) step100": 0.0,
+    "B (lr 2e-4, b 0, cap 512) step200": 0.0,
+    "C (lam 0.3, b 0, cap 2048) step25": 60.2,
+    "C (lam 0.3, b 0, cap 2048) step50": 17.0,
+    "C (lam 0.3, b 0, cap 2048) step100": 0.0,
+    "C (lam 0.3, b 0, cap 2048) step200": 0.0
+  },
+  "interpretation_case_excluding_collapsed": "none of the three cases applies exactly; see the note",
+  "accuracy_floor_1.5B_alone": 63.4,
+  "checkpoints_below_floor": {
+    "B (lr 2e-4, b 0, cap 512) step100": 0.0,
+    "B (lr 2e-4, b 0, cap 512) step200": 0.0,
+    "C (lam 0.3, b 0, cap 2048) step25": 60.2,
+    "C (lam 0.3, b 0, cap 2048) step50": 17.0,
+    "C (lam 0.3, b 0, cap 2048) step100": 0.0,
+    "C (lam 0.3, b 0, cap 2048) step200": 0.0
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "tag": "rimmediate",
+  "model_path": "/data_new/vchandr2/handoff-rl/runs/main1/final1-rimmediate/merged",
+  "n_prompts": 320,
+  "num_generations": 8,
+  "temperature": 0.9,
+  "marginal_handoff_rate_pct": 21.84,
+  "mixed_group_pct": 72.19,
+  "all_handoff_pct": 0.0,
+  "no_handoff_pct": 27.81,
+  "counts_hist": {
+    "0": 89,
+    "1": 78,
+    "2": 64,
+    "3": 42,
+    "4": 22,
+    "5": 13,
+    "6": 10,
+    "7": 2,
+    "8": 0
+  },
+  "mixed_group_pct_if_iid": 86.07
+}

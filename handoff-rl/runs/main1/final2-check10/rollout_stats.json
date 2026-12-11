@@ -1,0 +1,124 @@
+{
+  "steps": [
+    {
+      "step": 0,
+      "eps": 0.1,
+      "n": 64,
+      "handoffs": 8,
+      "forced": 5,
+      "chosen": 3,
+      "mean_reward": 0.7683799996833496,
+      "acc": 0.796875,
+      "mean_cost": 629.921875,
+      "rescuable_share_of_handoffs": 0.0
+    },
+    {
+      "step": 1,
+      "eps": 0.099,
+      "n": 64,
+      "handoffs": 22,
+      "forced": 3,
+      "chosen": 19,
+      "mean_reward": 0.532680581189158,
+      "acc": 0.609375,
+      "mean_cost": 1695.4375,
+      "rescuable_share_of_handoffs": 0.0
+    },
+    {
+      "step": 2,
+      "eps": 0.098,
+      "n": 64,
+      "handoffs": 27,
+      "forced": 7,
+      "chosen": 20,
+      "mean_reward": 0.4973423985814063,
+      "acc": 0.578125,
+      "mean_cost": 1785.8125,
+      "rescuable_share_of_handoffs": 0.0
+    },
+    {
+      "step": 3,
+      "eps": 0.097,
+      "n": 64,
+      "handoffs": 30,
+      "forced": 6,
+      "chosen": 24,
+      "mean_reward": 0.5678978994770745,
+      "acc": 0.640625,
+      "mean_cost": 1607.734375,
+      "rescuable_share_of_handoffs": 0.0
+    },
+    {
+      "step": 4,
+      "eps": 0.096,
+      "n": 64,
+      "handoffs": 24,
+      "forced": 4,
+      "chosen": 20,
+      "mean_reward": 0.4160308213910904,
+      "acc": 0.484375,
+      "mean_cost": 1510.84375,
+      "rescuable_share_of_handoffs": 0.0
+    },
+    {
+      "step": 5,
+      "eps": 0.095,
+      "n": 64,
+      "handoffs": 18,
+      "forced": 5,
+      "chosen": 13,
+      "mean_reward": 0.8528799917670901,
+      "acc": 0.890625,
+      "mean_cost": 834.40625,
+      "rescuable_share_of_handoffs": 0.0
+    },
+    {
+      "step": 6,
+      "eps": 0.094,
+      "n": 64,
+      "handoffs": 22,
+      "forced": 6,
+      "chosen": 16,
+      "mean_reward": 0.6351017126262077,
+      "acc": 0.703125,
+      "mean_cost": 1503.75,
+      "rescuable_share_of_handoffs": 0.0
+    },
+    {
+      "step": 7,
+      "eps": 0.093,
+      "n": 64,
+      "handoffs": 36,
+      "forced": 5,
+      "chosen": 31,
+      "mean_reward": 0.6375115068486954,
+      "acc": 0.71875,
+      "mean_cost": 1795.890625,
+      "rescuable_share_of_handoffs": 0.0
+    },
+    {
+      "step": 8,
+      "eps": 0.09200000000000001,
+      "n": 64,
+      "handoffs": 19,
+      "forced": 1,
+      "chosen": 18,
+      "mean_reward": 0.8108129885463033,
+      "acc": 0.859375,
+      "mean_cost": 1073.53125,
+      "rescuable_share_of_handoffs": 0.0
+    },
+    {
+      "step": 9,
+      "eps": 0.09100000000000001,
+      "n": 64,
+      "handoffs": 18,
+      "forced": 5,
+      "chosen": 13,
+      "mean_reward": 0.660961729408678,
+      "acc": 0.703125,
+      "mean_cost": 932.078125,
+      "rescuable_share_of_handoffs": 0.0
+    }
+  ]
+}

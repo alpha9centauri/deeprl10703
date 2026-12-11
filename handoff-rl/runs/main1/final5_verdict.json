@@ -1,0 +1,20 @@
+{
+  "criterion": "handoff(lam=1.0) lower than handoff(lam=0.1) by >= 20.0 points on MATH DEV at BOTH ckpt-25 and ckpt-50",
+  "checkpoints": {
+    "ckpt-25": {
+      "lam0.1_handoff_pct": 0.0,
+      "lam1.0_handoff_pct": 11.3,
+      "gap_points": -11.3,
+      "passes": false
+    },
+    "ckpt-50": {
+      "status": "NOT EVALUABLE",
+      "lam0.1": 0.0,
+      "lam1.0": null
+    }
+  },
+  "result": "FAIL",
+  "notes": [
+    "lambda=1.0 was killed at step 29/50 (WRAPPER_EXIT=137, SIGKILL after repeated KL-diagnostic OOM backoffs), so ckpt-50 was never written. The verdict does not depend on it: the direction is already wrong at ckpt-25, and the criterion requires both checkpoints."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "step": 0,
+  "question": "Evaluate $\\sqrt{2 -\\!\\sqrt{2 - \\!\\sqrt{2 - \\!\\sqrt{2 - \\cdots}}}}$.",
+  "small_text": "",
+  "small_text_is_empty": true,
+  "marker": "<HANDOFF>",
+  "big_answer_lookup": "To evaluate the expression \\(\\sqrt{2 - \\sqrt{2 - \\sqrt{2 - \\sqrt{2 - \\cdots}}}}\\), let's denote the entire expression by \\(x\\). That is,\n\n\\[ x = \\sqrt{2 - \\sqrt{2 - \\sqrt{2 - \\sqrt{2 - \\cdots}}}}. \\]\n\nSince the expression inside the square root is the same as the original expression, we can substitute \\(x\\) for the entire nested radical. This gives us the equation:\n\n\\[ x = \\sqrt{2 - x}. \\]\n\nNext, we square both sides of the equation to eliminate the square root:\n\n\\[ x^2 = 2 - x. \\]\n\nRearranging the terms, we get a quadratic equation:\n\n\\[ x^2 + x - 2 = 0. \\]\n\nWe can solve this quadratic equation using the quadratic formula \\(x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\\), where \\(a = 1\\), \\(b = 1\\), and \\(c = -2\\). Plugging in these values, we get:\n\n\\[ x = \\frac{-1 \\pm \\sqrt{1^2 - 4 \\cdot 1 \\cdot (-2)}}{2 \\cdot 1} = \\frac{-1 \\pm \\sqrt{1 + 8}}{2} = \\frac{-1 \\pm \\sqrt{9}}{2} = \\frac{-1 \\pm 3}{2}.",
+  "big_correct": true,
+  "small_tokens": 4,
+  "big_tokens": 475,
+  "cost": 2379.0,
+  "reward": 0.8923841059602649,
+  "forced": false
+}

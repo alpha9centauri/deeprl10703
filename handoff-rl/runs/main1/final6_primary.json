@@ -1,0 +1,35 @@
+[
+  {
+    "set": "PRIMARY: 3 new seeds + original final4 run",
+    "n_runs": 4,
+    "mean_excess": 1.196,
+    "sd": 1.226,
+    "se": 0.613,
+    "ci95_lo": -0.754,
+    "ci95_hi": 3.147,
+    "excludes_zero": false,
+    "p": 0.14594,
+    "values": [
+      2.198,
+      -0.2,
+      0.535,
+      2.253
+    ]
+  },
+  {
+    "set": "3 new seeds only (free of the prompt-draw caveat)",
+    "n_runs": 3,
+    "mean_excess": 0.844,
+    "sd": 1.229,
+    "se": 0.709,
+    "ci95_lo": -2.208,
+    "ci95_hi": 3.896,
+    "excludes_zero": false,
+    "p": 0.35604,
+    "values": [
+      2.198,
+      -0.2,
+      0.535
+    ]
+  }
+]

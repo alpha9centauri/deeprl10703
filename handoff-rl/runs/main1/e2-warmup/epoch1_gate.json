@@ -1,0 +1,8 @@
+{
+  "label_handoff_share_pct": 19.540924192086983,
+  "gate_ratio": 0.5,
+  "required_pct": 9.770462096043492,
+  "holdout_handoff_rate_pct": 22.615803814713896,
+  "epoch1_seconds": 505.8985114097595,
+  "passed": true
+}

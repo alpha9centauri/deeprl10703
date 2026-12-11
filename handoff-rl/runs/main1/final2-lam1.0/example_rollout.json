@@ -1,0 +1,14 @@
+{
+  "step": 0,
+  "question": "A bear is hunting for her cubs and herself. She needs 210 pounds of meat in a week. Each cub needs 35 pounds a week and she has 4 cubs. She hunts rabbits, which are five pounds each. If she hunts daily, how many rabbits does she need to catch each day?",
+  "small_text": "",
+  "small_text_is_empty": true,
+  "marker": "<HANDOFF>",
+  "big_answer_lookup": "Let's break down the problem step by step to find out how many rabbits the bear needs to catch each day.\n\n1. **Calculate the total meat requirement for the week:**\n   - The mother bear needs 210 pounds of meat per week.\n   - Each cub needs 35 pounds of meat per week, and there are 4 cubs.\n   - Total meat requirement for the cubs: \\(35 \\text{ pounds/cub} \\times 4 \\text{ cubs} = 140 \\text{ pounds}\\).\n   - Total meat requirement for the mother and cubs: \\(210 \\text{ pounds} + 140 \\text{ pounds} = 350 \\text{ pounds}\\).\n\n2. **Determine the number of rabbits needed per week:**\n   - Each rabbit provides 5 pounds of meat.\n   - Total number of rabbits needed per week: \\(\\frac{350 \\text{ pounds}}{5 \\text{ pounds/rabbit}} = 70 \\text{ rabbits}\\).\n\n3. **Calculate the number of rabbits needed per day:**\n   - There are 7 days in a week.\n   - Number of rabbits needed per day: \\(\\frac{70 \\text{ rabbits}}",
+  "big_correct": true,
+  "small_tokens": 4,
+  "big_tokens": 305,
+  "cost": 1529.0,
+  "reward": 0.30834509463322834,
+  "forced": false
+}

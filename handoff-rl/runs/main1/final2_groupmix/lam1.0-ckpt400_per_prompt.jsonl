@@ -1,0 +1,320 @@
+{"id": "math-train-01754", "dataset": "math", "level": "Level 4", "n_handoff": 2, "n": 8}
+{"id": "math-train-07057", "dataset": "math", "level": "Level 4", "n_handoff": 1, "n": 8}
+{"id": "math-train-06849", "dataset": "math", "level": "Level 5", "n_handoff": 4, "n": 8}
+{"id": "math-train-03907", "dataset": "math", "level": "Level 5", "n_handoff": 1, "n": 8}
+{"id": "math-train-07173", "dataset": "math", "level": "Level 4", "n_handoff": 3, "n": 8}
+{"id": "gsm8k-train-00640", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-04293", "dataset": "math", "level": "Level 4", "n_handoff": 5, "n": 8}
+{"id": "math-train-02649", "dataset": "math", "level": "Level 3", "n_handoff": 5, "n": 8}
+{"id": "math-train-06675", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-02568", "dataset": "math", "level": "Level 1", "n_handoff": 1, "n": 8}
+{"id": "math-train-02028", "dataset": "math", "level": "Level 4", "n_handoff": 1, "n": 8}
+{"id": "math-train-00072", "dataset": "math", "level": "Level 5", "n_handoff": 3, "n": 8}
+{"id": "math-train-03974", "dataset": "math", "level": "Level 2", "n_handoff": 1, "n": 8}
+{"id": "math-train-00628", "dataset": "math", "level": "Level 5", "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-01236", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-02314", "dataset": "math", "level": "Level 1", "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-04567", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-04115", "dataset": "math", "level": "Level 5", "n_handoff": 1, "n": 8}
+{"id": "math-train-02283", "dataset": "math", "level": "Level 3", "n_handoff": 2, "n": 8}
+{"id": "math-train-06599", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-01985", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-00867", "dataset": "math", "level": "Level 4", "n_handoff": 4, "n": 8}
+{"id": "gsm8k-train-05403", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-05707", "dataset": "math", "level": "Level 5", "n_handoff": 2, "n": 8}
+{"id": "math-train-06568", "dataset": "math", "level": "Level 5", "n_handoff": 4, "n": 8}
+{"id": "math-train-06945", "dataset": "math", "level": "Level 5", "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-00900", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-00374", "dataset": "gsm8k", "level": null, "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-00086", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-02247", "dataset": "math", "level": "Level 3", "n_handoff": 3, "n": 8}
+{"id": "math-train-07042", "dataset": "math", "level": "Level 2", "n_handoff": 1, "n": 8}
+{"id": "math-train-01035", "dataset": "math", "level": "Level 5", "n_handoff": 1, "n": 8}
+{"id": "math-train-07057", "dataset": "math", "level": "Level 4", "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-00897", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-03623", "dataset": "math", "level": "Level 5", "n_handoff": 3, "n": 8}
+{"id": "math-train-04709", "dataset": "math", "level": "Level 5", "n_handoff": 2, "n": 8}
+{"id": "math-train-06773", "dataset": "math", "level": "Level 5", "n_handoff": 3, "n": 8}
+{"id": "math-train-03733", "dataset": "math", "level": "Level 4", "n_handoff": 4, "n": 8}
+{"id": "gsm8k-train-04742", "dataset": "gsm8k", "level": null, "n_handoff": 4, "n": 8}
+{"id": "math-train-05840", "dataset": "math", "level": "Level 3", "n_handoff": 0, "n": 8}
+{"id": "math-train-02621", "dataset": "math", "level": "Level 3", "n_handoff": 5, "n": 8}
+{"id": "math-train-06813", "dataset": "math", "level": "Level 4", "n_handoff": 6, "n": 8}
+{"id": "gsm8k-train-01119", "dataset": "gsm8k", "level": null, "n_handoff": 4, "n": 8}
+{"id": "math-train-05212", "dataset": "math", "level": "Level 5", "n_handoff": 4, "n": 8}
+{"id": "math-train-02568", "dataset": "math", "level": "Level 1", "n_handoff": 1, "n": 8}
+{"id": "math-train-03448", "dataset": "math", "level": "Level 4", "n_handoff": 0, "n": 8}
+{"id": "math-train-04010", "dataset": "math", "level": "Level 1", "n_handoff": 1, "n": 8}
+{"id": "math-train-04721", "dataset": "math", "level": "Level 4", "n_handoff": 2, "n": 8}
+{"id": "math-train-05957", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-00966", "dataset": "math", "level": "Level 4", "n_handoff": 0, "n": 8}
+{"id": "math-train-05787", "dataset": "math", "level": "Level 4", "n_handoff": 2, "n": 8}
+{"id": "math-train-01655", "dataset": "math", "level": "Level 4", "n_handoff": 2, "n": 8}
+{"id": "math-train-02511", "dataset": "math", "level": "Level 3", "n_handoff": 3, "n": 8}
+{"id": "math-train-02486", "dataset": "math", "level": "Level 3", "n_handoff": 2, "n": 8}
+{"id": "math-train-06675", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-00159", "dataset": "math", "level": "Level 4", "n_handoff": 0, "n": 8}
+{"id": "math-train-00713", "dataset": "math", "level": "Level 3", "n_handoff": 2, "n": 8}
+{"id": "math-train-06651", "dataset": "math", "level": "Level 3", "n_handoff": 2, "n": 8}
+{"id": "math-train-04192", "dataset": "math", "level": "Level 5", "n_handoff": 7, "n": 8}
+{"id": "math-train-01861", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-07295", "dataset": "math", "level": "Level 4", "n_handoff": 1, "n": 8}
+{"id": "math-train-01929", "dataset": "math", "level": "Level 3", "n_handoff": 5, "n": 8}
+{"id": "math-train-06076", "dataset": "math", "level": "Level 4", "n_handoff": 3, "n": 8}
+{"id": "math-train-00657", "dataset": "math", "level": "Level 1", "n_handoff": 1, "n": 8}
+{"id": "math-train-06005", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-01073", "dataset": "math", "level": "Level 5", "n_handoff": 0, "n": 8}
+{"id": "gsm8k-train-06763", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-04615", "dataset": "math", "level": "Level 5", "n_handoff": 2, "n": 8}
+{"id": "math-train-02234", "dataset": "math", "level": "Level 5", "n_handoff": 4, "n": 8}
+{"id": "math-train-01223", "dataset": "math", "level": "Level 4", "n_handoff": 1, "n": 8}
+{"id": "math-train-00075", "dataset": "math", "level": "Level 3", "n_handoff": 3, "n": 8}
+{"id": "math-train-01622", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-04557", "dataset": "math", "level": "Level 5", "n_handoff": 5, "n": 8}
+{"id": "math-train-07422", "dataset": "math", "level": "Level 3", "n_handoff": 1, "n": 8}
+{"id": "math-train-03690", "dataset": "math", "level": "Level 2", "n_handoff": 1, "n": 8}
+{"id": "math-train-07371", "dataset": "math", "level": "Level 5", "n_handoff": 3, "n": 8}
+{"id": "math-train-06635", "dataset": "math", "level": "Level 1", "n_handoff": 0, "n": 8}
+{"id": "math-train-00757", "dataset": "math", "level": "Level 5", "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-07311", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-05498", "dataset": "math", "level": "Level 3", "n_handoff": 4, "n": 8}
+{"id": "gsm8k-train-07009", "dataset": "gsm8k", "level": null, "n_handoff": 3, "n": 8}
+{"id": "gsm8k-train-01703", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-01730", "dataset": "math", "level": "Level 3", "n_handoff": 4, "n": 8}
+{"id": "gsm8k-train-06556", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "gsm8k-train-02324", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-01725", "dataset": "math", "level": "Level 2", "n_handoff": 1, "n": 8}
+{"id": "math-train-02530", "dataset": "math", "level": "Level 5", "n_handoff": 3, "n": 8}
+{"id": "math-train-05145", "dataset": "math", "level": "Level 1", "n_handoff": 3, "n": 8}
+{"id": "math-train-06198", "dataset": "math", "level": "Level 3", "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-06556", "dataset": "gsm8k", "level": null, "n_handoff": 3, "n": 8}
+{"id": "math-train-06773", "dataset": "math", "level": "Level 5", "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-03120", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-07416", "dataset": "math", "level": "Level 4", "n_handoff": 1, "n": 8}
+{"id": "math-train-04719", "dataset": "math", "level": "Level 3", "n_handoff": 1, "n": 8}
+{"id": "math-train-01463", "dataset": "math", "level": "Level 5", "n_handoff": 2, "n": 8}
+{"id": "math-train-01554", "dataset": "math", "level": "Level 5", "n_handoff": 1, "n": 8}
+{"id": "math-train-01368", "dataset": "math", "level": "Level 4", "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-02522", "dataset": "gsm8k", "level": null, "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-07311", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-03652", "dataset": "math", "level": "Level 5", "n_handoff": 4, "n": 8}
+{"id": "gsm8k-train-02318", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-02314", "dataset": "math", "level": "Level 1", "n_handoff": 2, "n": 8}
+{"id": "math-train-03554", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-01368", "dataset": "math", "level": "Level 4", "n_handoff": 1, "n": 8}
+{"id": "math-train-04861", "dataset": "math", "level": "Level 5", "n_handoff": 5, "n": 8}
+{"id": "gsm8k-train-00643", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "gsm8k-train-07382", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-04100", "dataset": "math", "level": "Level 4", "n_handoff": 3, "n": 8}
+{"id": "math-train-05976", "dataset": "math", "level": "Level 4", "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-06965", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-05866", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "gsm8k-train-02975", "dataset": "gsm8k", "level": null, "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-00158", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-04615", "dataset": "math", "level": "Level 5", "n_handoff": 3, "n": 8}
+{"id": "math-train-00117", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-06189", "dataset": "math", "level": "Level 3", "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-04631", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-00910", "dataset": "math", "level": "Level 4", "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-07055", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-02392", "dataset": "math", "level": "Level 3", "n_handoff": 6, "n": 8}
+{"id": "math-train-07005", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-05893", "dataset": "math", "level": "Level 4", "n_handoff": 0, "n": 8}
+{"id": "math-train-03975", "dataset": "math", "level": "Level 5", "n_handoff": 6, "n": 8}
+{"id": "math-train-07108", "dataset": "math", "level": "Level 5", "n_handoff": 2, "n": 8}
+{"id": "math-train-03333", "dataset": "math", "level": "Level 4", "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-04551", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-00452", "dataset": "math", "level": "Level 2", "n_handoff": 1, "n": 8}
+{"id": "math-train-02276", "dataset": "math", "level": "Level 2", "n_handoff": 2, "n": 8}
+{"id": "math-train-00952", "dataset": "math", "level": "Level 3", "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-02853", "dataset": "gsm8k", "level": null, "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-03178", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-06675", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-06975", "dataset": "math", "level": "Level 2", "n_handoff": 2, "n": 8}
+{"id": "math-train-01754", "dataset": "math", "level": "Level 4", "n_handoff": 0, "n": 8}
+{"id": "math-train-01655", "dataset": "math", "level": "Level 4", "n_handoff": 2, "n": 8}
+{"id": "math-train-00749", "dataset": "math", "level": "Level 5", "n_handoff": 3, "n": 8}
+{"id": "math-train-05969", "dataset": "math", "level": "Level 5", "n_handoff": 1, "n": 8}
+{"id": "math-train-03960", "dataset": "math", "level": "Level 2", "n_handoff": 4, "n": 8}
+{"id": "gsm8k-train-04742", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-03382", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-07128", "dataset": "math", "level": "Level 3", "n_handoff": 4, "n": 8}
+{"id": "math-train-03237", "dataset": "math", "level": "Level 5", "n_handoff": 3, "n": 8}
+{"id": "math-train-00600", "dataset": "math", "level": "Level 4", "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-00022", "dataset": "gsm8k", "level": null, "n_handoff": 3, "n": 8}
+{"id": "math-train-05921", "dataset": "math", "level": "Level 2", "n_handoff": 2, "n": 8}
+{"id": "math-train-02705", "dataset": "math", "level": "Level 3", "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-04302", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "gsm8k-train-05235", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-06426", "dataset": "math", "level": "Level 3", "n_handoff": 3, "n": 8}
+{"id": "math-train-05498", "dataset": "math", "level": "Level 3", "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-03552", "dataset": "gsm8k", "level": null, "n_handoff": 5, "n": 8}
+{"id": "math-train-04289", "dataset": "math", "level": "Level 3", "n_handoff": 2, "n": 8}
+{"id": "math-train-02221", "dataset": "math", "level": "Level 1", "n_handoff": 0, "n": 8}
+{"id": "math-train-02434", "dataset": "math", "level": "Level 3", "n_handoff": 3, "n": 8}
+{"id": "math-train-05303", "dataset": "math", "level": "Level 5", "n_handoff": 3, "n": 8}
+{"id": "math-train-00602", "dataset": "math", "level": "Level 4", "n_handoff": 3, "n": 8}
+{"id": "math-train-01259", "dataset": "math", "level": "Level 2", "n_handoff": 1, "n": 8}
+{"id": "math-train-02029", "dataset": "math", "level": "Level 4", "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-01632", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-03065", "dataset": "math", "level": "Level 5", "n_handoff": 7, "n": 8}
+{"id": "gsm8k-train-01577", "dataset": "gsm8k", "level": null, "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-05397", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-02804", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-04927", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-00910", "dataset": "math", "level": "Level 4", "n_handoff": 0, "n": 8}
+{"id": "gsm8k-train-01101", "dataset": "gsm8k", "level": null, "n_handoff": 2, "n": 8}
+{"id": "math-train-04927", "dataset": "math", "level": "Level 2", "n_handoff": 2, "n": 8}
+{"id": "math-train-06679", "dataset": "math", "level": "Level 1", "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-04936", "dataset": "gsm8k", "level": null, "n_handoff": 3, "n": 8}
+{"id": "math-train-00589", "dataset": "math", "level": "Level 1", "n_handoff": 0, "n": 8}
+{"id": "math-train-07172", "dataset": "math", "level": "Level 5", "n_handoff": 4, "n": 8}
+{"id": "math-train-04404", "dataset": "math", "level": "Level 5", "n_handoff": 1, "n": 8}
+{"id": "math-train-05735", "dataset": "math", "level": "Level 3", "n_handoff": 0, "n": 8}
+{"id": "math-train-00783", "dataset": "math", "level": "Level 5", "n_handoff": 3, "n": 8}
+{"id": "math-train-01770", "dataset": "math", "level": "Level 3", "n_handoff": 1, "n": 8}
+{"id": "math-train-03157", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-05976", "dataset": "math", "level": "Level 4", "n_handoff": 1, "n": 8}
+{"id": "math-train-00094", "dataset": "math", "level": "Level 2", "n_handoff": 1, "n": 8}
+{"id": "math-train-05303", "dataset": "math", "level": "Level 5", "n_handoff": 3, "n": 8}
+{"id": "math-train-02029", "dataset": "math", "level": "Level 4", "n_handoff": 4, "n": 8}
+{"id": "math-train-03261", "dataset": "math", "level": "Level 3", "n_handoff": 0, "n": 8}
+{"id": "math-train-06189", "dataset": "math", "level": "Level 3", "n_handoff": 3, "n": 8}
+{"id": "math-train-04721", "dataset": "math", "level": "Level 4", "n_handoff": 3, "n": 8}
+{"id": "math-train-02314", "dataset": "math", "level": "Level 1", "n_handoff": 2, "n": 8}
+{"id": "math-train-07008", "dataset": "math", "level": "Level 4", "n_handoff": 2, "n": 8}
+{"id": "math-train-04634", "dataset": "math", "level": "Level 3", "n_handoff": 0, "n": 8}
+{"id": "math-train-06282", "dataset": "math", "level": "Level 4", "n_handoff": 0, "n": 8}
+{"id": "math-train-03787", "dataset": "math", "level": "Level 4", "n_handoff": 2, "n": 8}
+{"id": "math-train-00308", "dataset": "math", "level": "Level 5", "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-02573", "dataset": "gsm8k", "level": null, "n_handoff": 3, "n": 8}
+{"id": "gsm8k-train-01911", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-07186", "dataset": "math", "level": "Level 2", "n_handoff": 1, "n": 8}
+{"id": "math-train-00313", "dataset": "math", "level": "Level 4", "n_handoff": 1, "n": 8}
+{"id": "math-train-04047", "dataset": "math", "level": "Level 2", "n_handoff": 2, "n": 8}
+{"id": "math-train-05847", "dataset": "math", "level": "Level 5", "n_handoff": 4, "n": 8}
+{"id": "gsm8k-train-03538", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-06151", "dataset": "math", "level": "Level 4", "n_handoff": 1, "n": 8}
+{"id": "math-train-00947", "dataset": "math", "level": "Level 2", "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-02824", "dataset": "gsm8k", "level": null, "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-01458", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-04621", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-04751", "dataset": "math", "level": "Level 3", "n_handoff": 5, "n": 8}
+{"id": "math-train-00052", "dataset": "math", "level": "Level 1", "n_handoff": 0, "n": 8}
+{"id": "math-train-07186", "dataset": "math", "level": "Level 2", "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-01500", "dataset": "gsm8k", "level": null, "n_handoff": 3, "n": 8}
+{"id": "math-train-02523", "dataset": "math", "level": "Level 4", "n_handoff": 3, "n": 8}
+{"id": "gsm8k-train-07206", "dataset": "gsm8k", "level": null, "n_handoff": 2, "n": 8}
+{"id": "math-train-06482", "dataset": "math", "level": "Level 3", "n_handoff": 0, "n": 8}
+{"id": "math-train-00798", "dataset": "math", "level": "Level 3", "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-00369", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "gsm8k-train-01532", "dataset": "gsm8k", "level": null, "n_handoff": 3, "n": 8}
+{"id": "math-train-06813", "dataset": "math", "level": "Level 4", "n_handoff": 3, "n": 8}
+{"id": "gsm8k-train-01119", "dataset": "gsm8k", "level": null, "n_handoff": 3, "n": 8}
+{"id": "gsm8k-train-05065", "dataset": "gsm8k", "level": null, "n_handoff": 4, "n": 8}
+{"id": "math-train-05597", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "gsm8k-train-02573", "dataset": "gsm8k", "level": null, "n_handoff": 3, "n": 8}
+{"id": "gsm8k-train-05674", "dataset": "gsm8k", "level": null, "n_handoff": 5, "n": 8}
+{"id": "math-train-02739", "dataset": "math", "level": "Level 5", "n_handoff": 6, "n": 8}
+{"id": "math-train-01660", "dataset": "math", "level": "Level 5", "n_handoff": 0, "n": 8}
+{"id": "math-train-06806", "dataset": "math", "level": "Level 3", "n_handoff": 0, "n": 8}
+{"id": "math-train-02233", "dataset": "math", "level": "Level 3", "n_handoff": 3, "n": 8}
+{"id": "math-train-02857", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-06505", "dataset": "math", "level": "Level 5", "n_handoff": 3, "n": 8}
+{"id": "gsm8k-train-00213", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "gsm8k-train-00636", "dataset": "gsm8k", "level": null, "n_handoff": 3, "n": 8}
+{"id": "math-train-02603", "dataset": "math", "level": "Level 4", "n_handoff": 6, "n": 8}
+{"id": "math-train-03734", "dataset": "math", "level": "Level 4", "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-04192", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-02568", "dataset": "math", "level": "Level 1", "n_handoff": 0, "n": 8}
+{"id": "math-train-01802", "dataset": "math", "level": "Level 5", "n_handoff": 4, "n": 8}
+{"id": "math-train-01826", "dataset": "math", "level": "Level 4", "n_handoff": 2, "n": 8}
+{"id": "math-train-07491", "dataset": "math", "level": "Level 3", "n_handoff": 6, "n": 8}
+{"id": "math-train-00366", "dataset": "math", "level": "Level 3", "n_handoff": 3, "n": 8}
+{"id": "math-train-05826", "dataset": "math", "level": "Level 3", "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-05270", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-06487", "dataset": "gsm8k", "level": null, "n_handoff": 4, "n": 8}
+{"id": "gsm8k-train-04567", "dataset": "gsm8k", "level": null, "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-05915", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-01941", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-05567", "dataset": "math", "level": "Level 2", "n_handoff": 2, "n": 8}
+{"id": "math-train-07313", "dataset": "math", "level": "Level 4", "n_handoff": 2, "n": 8}
+{"id": "math-train-04927", "dataset": "math", "level": "Level 2", "n_handoff": 2, "n": 8}
+{"id": "math-train-06423", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "gsm8k-train-00193", "dataset": "gsm8k", "level": null, "n_handoff": 3, "n": 8}
+{"id": "math-train-04688", "dataset": "math", "level": "Level 3", "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-05290", "dataset": "gsm8k", "level": null, "n_handoff": 4, "n": 8}
+{"id": "gsm8k-train-00968", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-07416", "dataset": "math", "level": "Level 4", "n_handoff": 0, "n": 8}
+{"id": "math-train-07172", "dataset": "math", "level": "Level 5", "n_handoff": 4, "n": 8}
+{"id": "gsm8k-train-00425", "dataset": "gsm8k", "level": null, "n_handoff": 2, "n": 8}
+{"id": "math-train-04010", "dataset": "math", "level": "Level 1", "n_handoff": 3, "n": 8}
+{"id": "gsm8k-train-03465", "dataset": "gsm8k", "level": null, "n_handoff": 2, "n": 8}
+{"id": "math-train-06198", "dataset": "math", "level": "Level 3", "n_handoff": 1, "n": 8}
+{"id": "gsm8k-train-04551", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "gsm8k-train-01911", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-00452", "dataset": "math", "level": "Level 2", "n_handoff": 4, "n": 8}
+{"id": "gsm8k-train-03877", "dataset": "gsm8k", "level": null, "n_handoff": 3, "n": 8}
+{"id": "gsm8k-train-07289", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-01352", "dataset": "math", "level": "Level 5", "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-01107", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-04327", "dataset": "math", "level": "Level 5", "n_handoff": 5, "n": 8}
+{"id": "math-train-04558", "dataset": "math", "level": "Level 5", "n_handoff": 6, "n": 8}
+{"id": "gsm8k-train-04165", "dataset": "gsm8k", "level": null, "n_handoff": 6, "n": 8}
+{"id": "math-train-05091", "dataset": "math", "level": "Level 2", "n_handoff": 1, "n": 8}
+{"id": "math-train-01463", "dataset": "math", "level": "Level 5", "n_handoff": 3, "n": 8}
+{"id": "math-train-06754", "dataset": "math", "level": "Level 5", "n_handoff": 2, "n": 8}
+{"id": "math-train-00713", "dataset": "math", "level": "Level 3", "n_handoff": 4, "n": 8}
+{"id": "math-train-01928", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-00947", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-06826", "dataset": "math", "level": "Level 2", "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-05412", "dataset": "gsm8k", "level": null, "n_handoff": 4, "n": 8}
+{"id": "math-train-05817", "dataset": "math", "level": "Level 3", "n_handoff": 0, "n": 8}
+{"id": "math-train-00094", "dataset": "math", "level": "Level 2", "n_handoff": 1, "n": 8}
+{"id": "math-train-03920", "dataset": "math", "level": "Level 3", "n_handoff": 0, "n": 8}
+{"id": "math-train-04688", "dataset": "math", "level": "Level 3", "n_handoff": 0, "n": 8}
+{"id": "math-train-05817", "dataset": "math", "level": "Level 3", "n_handoff": 1, "n": 8}
+{"id": "math-train-01822", "dataset": "math", "level": "Level 4", "n_handoff": 2, "n": 8}
+{"id": "math-train-05795", "dataset": "math", "level": "Level 2", "n_handoff": 1, "n": 8}
+{"id": "math-train-03652", "dataset": "math", "level": "Level 5", "n_handoff": 4, "n": 8}
+{"id": "gsm8k-train-01280", "dataset": "gsm8k", "level": null, "n_handoff": 2, "n": 8}
+{"id": "math-train-04629", "dataset": "math", "level": "Level 1", "n_handoff": 0, "n": 8}
+{"id": "math-train-04261", "dataset": "math", "level": "Level 3", "n_handoff": 0, "n": 8}
+{"id": "math-train-07255", "dataset": "math", "level": "Level 3", "n_handoff": 5, "n": 8}
+{"id": "math-train-03609", "dataset": "math", "level": "Level 5", "n_handoff": 5, "n": 8}
+{"id": "math-train-00190", "dataset": "math", "level": "Level 3", "n_handoff": 1, "n": 8}
+{"id": "math-train-02314", "dataset": "math", "level": "Level 1", "n_handoff": 1, "n": 8}
+{"id": "math-train-04223", "dataset": "math", "level": "Level 3", "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-04691", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-00713", "dataset": "math", "level": "Level 3", "n_handoff": 5, "n": 8}
+{"id": "math-train-01618", "dataset": "math", "level": "Level 4", "n_handoff": 1, "n": 8}
+{"id": "math-train-07301", "dataset": "math", "level": "Level 2", "n_handoff": 1, "n": 8}
+{"id": "math-train-03554", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-00195", "dataset": "math", "level": "Level 2", "n_handoff": 0, "n": 8}
+{"id": "math-train-06661", "dataset": "math", "level": "Level 3", "n_handoff": 0, "n": 8}
+{"id": "math-train-02568", "dataset": "math", "level": "Level 1", "n_handoff": 1, "n": 8}
+{"id": "math-train-07186", "dataset": "math", "level": "Level 2", "n_handoff": 2, "n": 8}
+{"id": "math-train-00968", "dataset": "math", "level": "Level 4", "n_handoff": 0, "n": 8}
+{"id": "math-train-00133", "dataset": "math", "level": "Level 5", "n_handoff": 0, "n": 8}
+{"id": "math-train-04688", "dataset": "math", "level": "Level 3", "n_handoff": 0, "n": 8}
+{"id": "math-train-03320", "dataset": "math", "level": "Level 3", "n_handoff": 5, "n": 8}
+{"id": "math-train-06754", "dataset": "math", "level": "Level 5", "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-06556", "dataset": "gsm8k", "level": null, "n_handoff": 2, "n": 8}
+{"id": "math-train-04564", "dataset": "math", "level": "Level 4", "n_handoff": 2, "n": 8}
+{"id": "math-train-04357", "dataset": "math", "level": "Level 3", "n_handoff": 5, "n": 8}
+{"id": "math-train-04705", "dataset": "math", "level": "Level 3", "n_handoff": 2, "n": 8}
+{"id": "math-train-02501", "dataset": "math", "level": "Level 3", "n_handoff": 0, "n": 8}
+{"id": "math-train-03081", "dataset": "math", "level": "Level 4", "n_handoff": 1, "n": 8}
+{"id": "math-train-04593", "dataset": "math", "level": "Level 5", "n_handoff": 5, "n": 8}
+{"id": "gsm8k-train-07289", "dataset": "gsm8k", "level": null, "n_handoff": 2, "n": 8}
+{"id": "math-train-00553", "dataset": "math", "level": "Level 3", "n_handoff": 0, "n": 8}
+{"id": "math-train-06182", "dataset": "math", "level": "Level 3", "n_handoff": 0, "n": 8}
+{"id": "math-train-05421", "dataset": "math", "level": "Level 3", "n_handoff": 3, "n": 8}
+{"id": "math-train-01934", "dataset": "math", "level": "Level 4", "n_handoff": 2, "n": 8}
+{"id": "math-train-07026", "dataset": "math", "level": "Level 2", "n_handoff": 1, "n": 8}
+{"id": "math-train-03420", "dataset": "math", "level": "Level 5", "n_handoff": 6, "n": 8}
+{"id": "gsm8k-train-04375", "dataset": "gsm8k", "level": null, "n_handoff": 0, "n": 8}
+{"id": "math-train-06747", "dataset": "math", "level": "Level 5", "n_handoff": 2, "n": 8}
+{"id": "gsm8k-train-07372", "dataset": "gsm8k", "level": null, "n_handoff": 1, "n": 8}
+{"id": "math-train-03420", "dataset": "math", "level": "Level 5", "n_handoff": 3, "n": 8}
+{"id": "math-train-00616", "dataset": "math", "level": "Level 3", "n_handoff": 0, "n": 8}
