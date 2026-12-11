@@ -18,3 +18,5 @@ Everything else was committed in browsable form: the per-run `rollout_stats.json
 and `train_summary.json` for all 20 runs, every verdict / selection / primary
 JSON, the 1,000-question final2 pool, the group-mix diagnostic, the warm-up gate
 files, and all 19 per-question held-out TEST outputs under `runs/main1/`.
+
+| `runs_dev_eval.tar.gz` | `runs/main1/eval_*.jsonl`, `devref_*.jsonl` | per-question DEV outputs for all 102 evaluated checkpoints, behind every DEV table; unpack into `runs/main1/` |
